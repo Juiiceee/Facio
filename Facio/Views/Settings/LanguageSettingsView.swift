@@ -15,7 +15,7 @@ struct LanguageSettingsView: View {
             SectionPanel(L10n.language(lang), systemImage: "globe") {
                 VStack(alignment: .leading, spacing: FacioLayout.space16) {
                     LabeledField(L10n.defaultLanguage(lang)) {
-                        Picker("", selection: Binding(
+                        Picker(L10n.defaultLanguage(lang), selection: Binding(
                             get: { company.langueParDefaut },
                             set: { company.langueParDefaut = $0; dataStore.companyUpdated() }
                         )) {
@@ -37,7 +37,7 @@ struct LanguageSettingsView: View {
             SectionPanel(L10n.dateFormat(lang), systemImage: "calendar") {
                 VStack(alignment: .leading, spacing: FacioLayout.space16) {
                     LabeledField(L10n.dateFormat(lang)) {
-                        Picker("", selection: Binding(
+                        Picker(L10n.dateFormat(lang), selection: Binding(
                             get: { company.formatDate },
                             set: { company.formatDate = $0; dataStore.companyUpdated() }
                         )) {
@@ -54,7 +54,7 @@ struct LanguageSettingsView: View {
             SectionPanel(L10n.numberFormat(lang), systemImage: "textformat.123") {
                 VStack(alignment: .leading, spacing: FacioLayout.space16) {
                     LabeledField(L10n.numberFormat(lang)) {
-                        Picker("", selection: Binding(
+                        Picker(L10n.numberFormat(lang), selection: Binding(
                             get: { company.formatNombre },
                             set: { company.formatNombre = $0; dataStore.companyUpdated() }
                         )) {

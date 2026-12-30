@@ -18,7 +18,7 @@ struct DefaultsSettingsView: View {
             SectionPanel(L10n.vatRate(lang), systemImage: "percent") {
                 VStack(alignment: .leading, spacing: FacioLayout.space16) {
                     LabeledField(L10n.defaultRate(lang)) {
-                        Picker("", selection: Binding(
+                        Picker(L10n.defaultRate(lang), selection: Binding(
                             get: { company.tauxTVAParDefaut },
                             set: { company.tauxTVAParDefaut = $0; dataStore.companyUpdated() }
                         )) {
@@ -36,7 +36,7 @@ struct DefaultsSettingsView: View {
             SectionPanel(L10n.currency(lang), systemImage: "dollarsign.circle") {
                 VStack(alignment: .leading, spacing: FacioLayout.space16) {
                     LabeledField(L10n.defaultCurrency(lang)) {
-                        Picker("", selection: Binding(
+                        Picker(L10n.defaultCurrency(lang), selection: Binding(
                             get: { company.deviseParDefaut },
                             set: { newValue in
                                 company.deviseParDefaut = newValue
@@ -53,7 +53,7 @@ struct DefaultsSettingsView: View {
                     }
 
                     LabeledField(L10n.accountingCurrencySetting(lang)) {
-                        Picker("", selection: Binding(
+                        Picker(L10n.accountingCurrencySetting(lang), selection: Binding(
                             get: { company.deviseComptable },
                             set: { company.deviseComptable = $0; dataStore.companyUpdated() }
                         )) {
@@ -69,7 +69,7 @@ struct DefaultsSettingsView: View {
                         let compatible = Blockchain.compatibleBlockchains(for: company.deviseParDefaut)
 
                         LabeledField(L10n.defaultBlockchain(lang)) {
-                            Picker("", selection: Binding(
+                            Picker(L10n.defaultBlockchain(lang), selection: Binding(
                                 get: { company.blockchainParDefaut ?? compatible.first ?? .solana },
                                 set: { company.blockchainParDefaut = $0; dataStore.companyUpdated() }
                             )) {

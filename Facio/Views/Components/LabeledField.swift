@@ -48,6 +48,7 @@ struct LabeledField<Content: View>: View {
             }
 
             content
+                .facioFieldName(label)
 
             if let hint, !hint.isEmpty {
                 Text(hint)

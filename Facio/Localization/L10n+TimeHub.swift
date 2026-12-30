@@ -1,6 +1,7 @@
 import Foundation
 
 extension L10n {
+    static func display(_ l: AppLanguage) -> String { l == .fr ? "Affichage" : "View" }
     static func timeHubOverview(_ l: AppLanguage) -> String { l == .fr ? "Vue d'ensemble" : "Overview" }
     static func timeHubTasks(_ l: AppLanguage) -> String { l == .fr ? "Tâches" : "Tasks" }
     static func timeHubCalendar(_ l: AppLanguage) -> String { l == .fr ? "Calendrier" : "Calendar" }

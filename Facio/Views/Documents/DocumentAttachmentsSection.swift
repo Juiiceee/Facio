@@ -206,6 +206,7 @@ private struct AttachmentRowView: View {
                     .frame(width: 24)
 
                 TextField(L10n.attachmentLabelPlaceholder(lang), text: $labelText)
+                    .accessibilityLabel(L10n.attachmentLabelPlaceholder(lang))
                     .textFieldStyle(.plain)
                     .font(FacioFont.rowTitle)
                     .focused($labelFocused)
@@ -237,7 +238,7 @@ private struct AttachmentRowView: View {
                 .format(numberFormat)
                 .frame(width: 110)
 
-                Picker("", selection: Binding(
+                Picker(L10n.attachmentAmount(lang), selection: Binding(
                     get: { attachment.montantEstTTC },
                     set: { newVal in update { $0.montantEstTTC = newVal } }
                 )) {

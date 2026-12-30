@@ -194,7 +194,7 @@ struct DocumentFilterPanel: View {
 
     private var periodControls: some View {
         VStack(alignment: .leading, spacing: FacioLayout.space8) {
-            Picker("", selection: $filter.datePreset) {
+            Picker(L10n.filterPeriod(lang), selection: $filter.datePreset) {
                 Text(L10n.periodAll(lang)).tag(DateFilterPreset.all)
                 Text(L10n.periodThisMonth(lang)).tag(DateFilterPreset.thisMonth)
                 Text(L10n.periodThisYear(lang)).tag(DateFilterPreset.thisYear)
@@ -206,9 +206,9 @@ struct DocumentFilterPanel: View {
             if filter.datePreset == .custom {
                 HStack(spacing: FacioLayout.space8) {
                     Text(L10n.filterFrom(lang)).font(FacioFont.captionSmall).foregroundStyle(Color.textSecondary)
-                    DatePicker("", selection: $filter.dateFrom, displayedComponents: .date).labelsHidden()
+                    DatePicker(L10n.filterFrom(lang), selection: $filter.dateFrom, displayedComponents: .date).labelsHidden()
                     Text(L10n.filterTo(lang)).font(FacioFont.captionSmall).foregroundStyle(Color.textSecondary)
-                    DatePicker("", selection: $filter.dateTo, displayedComponents: .date).labelsHidden()
+                    DatePicker(L10n.filterTo(lang), selection: $filter.dateTo, displayedComponents: .date).labelsHidden()
                 }
             }
         }

@@ -7,6 +7,17 @@ enum FacioFieldDensity {
     case compact
 }
 
+private struct FacioFieldNameKey: EnvironmentKey {
+    static let defaultValue: String? = nil
+}
+
+extension EnvironmentValues {
+    var facioFieldName: String? {
+        get { self[FacioFieldNameKey.self] }
+        set { self[FacioFieldNameKey.self] = newValue }
+    }
+}
+
 /// Chrome tokenisé d'un champ de saisie, appliqué à un `TextField`/`SecureField`
 /// natif via `.facioField(error:density:disabledReason:)` : fond `surfaceField`,
 /// bordure avec états focus/erreur, anneau de focus clavier, et message d'erreur
@@ -19,12 +30,14 @@ struct FacioFieldModifier: ViewModifier {
     /// « piloté par le minuteur » plutôt qu'un champ grisé et muet.
     var disabledReason: String?
 
+    @Environment(\.facioFieldName) private var name
     @FocusState private var isFocused: Bool
 
     func body(content: Content) -> some View {
         VStack(alignment: .leading, spacing: FacioLayout.space4) {
             content
                 .textFieldStyle(.plain)
+                .accessibilityLabel(name ?? "", isEnabled: name != nil)
                 .focused($isFocused)
                 .foregroundStyle(Color.textPrimary)
                 .padding(.horizontal, density == .regular ? FacioLayout.space12 : FacioLayout.space8)
@@ -68,6 +81,12 @@ struct FacioFieldModifier: ViewModifier {
 }
 
 extension View {
+    /// Nom annoncé par VoiceOver pour les champs `.facioField` contenus ici.
+    /// Un placeholder n'est pas un nom : il disparaît dès que le champ est rempli.
+    func facioFieldName(_ name: String) -> some View {
+        environment(\.facioFieldName, name)
+    }
+
     /// Applique le chrome de champ du design system à un champ de saisie natif.
     /// Remplace les `.textFieldStyle(.roundedBorder)` disséminés dans les vues.
     func facioField(

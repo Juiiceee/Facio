@@ -40,7 +40,7 @@ struct DocumentPaymentInfoView: View {
         HStack {
             Label(L10n.bankAccount(lang), systemImage: "building.columns")
                 .foregroundStyle(Color.textSecondary)
-            Picker("", selection: Binding(
+            Picker(L10n.bankAccount(lang), selection: Binding(
                 get: {
                     accounts.first { $0.id == document.selectedBankAccountId }?.id ?? accounts.first?.id ?? UUID()
                 },
@@ -134,7 +134,7 @@ struct DocumentPaymentInfoView: View {
         HStack {
             Label(L10n.wallet(lang), systemImage: "wallet.pass")
                 .foregroundStyle(Color.textSecondary)
-            Picker("", selection: Binding(
+            Picker(L10n.wallet(lang), selection: Binding(
                 get: {
                     wallets.first { $0.id == document.selectedWalletId }?.id ?? wallets.first?.id ?? UUID()
                 },

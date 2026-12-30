@@ -120,6 +120,7 @@ struct TimeHubView: View {
                 // Recherche + ajout manuel : pleine largeur sous la grille de filtres.
                 HStack(spacing: FacioLayout.space10) {
                     TextField(L10n.searchTimeHub(lang), text: $filters.searchText)
+                        .accessibilityLabel(L10n.searchTimeHub(lang))
                         .facioField()
 
                     Button {
@@ -153,7 +154,7 @@ struct TimeHubView: View {
 
     /// Sélecteur jour / semaine / mois, partagé entre les variantes du header.
     private var periodModePicker: some View {
-        Picker("", selection: $periodMode) {
+        Picker(L10n.period(lang), selection: $periodMode) {
             Text(L10n.periodDay(lang)).tag(TimeHubPeriodMode.day)
             Text(L10n.periodWeek(lang)).tag(TimeHubPeriodMode.week)
             Text(L10n.periodMonth(lang)).tag(TimeHubPeriodMode.month)
@@ -258,7 +259,7 @@ struct TimeHubView: View {
     }
 
     private var sectionPicker: some View {
-        Picker("", selection: $selectedSection) {
+        Picker(L10n.display(lang), selection: $selectedSection) {
             ForEach(TimeHubSection.allCases) { section in
                 Text(section.label(for: lang)).tag(section)
             }
@@ -507,7 +508,7 @@ struct TimeHubView: View {
     private func calendar(contexts: [TimeHubEntryContext], interval: DateInterval, now: Date) -> some View {
         SectionPanel(L10n.timeHubCalendar(lang), systemImage: "calendar") {
             VStack(alignment: .leading, spacing: FacioLayout.space16) {
-                Picker("", selection: $calendarMode) {
+                Picker(L10n.timeHubCalendar(lang), selection: $calendarMode) {
                     ForEach(TimeHubCalendarMode.allCases) { mode in
                         Text(mode.label(for: lang)).tag(mode)
                     }

@@ -70,7 +70,7 @@ struct SecuritySettingsView: View {
                 SectionPanel(L10n.autoLockSection(lang), systemImage: "timer") {
                     VStack(alignment: .leading, spacing: FacioLayout.space16) {
                         LabeledField(L10n.autoLockDelayLabel(lang)) {
-                            Picker("", selection: $lock.autoLockDelay) {
+                            Picker(L10n.autoLockDelayLabel(lang), selection: $lock.autoLockDelay) {
                                 ForEach(AutoLockDelay.allCases) { delay in
                                     Text(delay.label(for: lang)).tag(delay)
                                 }

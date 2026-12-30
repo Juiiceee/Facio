@@ -209,7 +209,7 @@ struct TimesheetListView: View {
             Text(L10n.newPeriod(lang))
                 .font(FacioFont.sectionTitle)
 
-            Picker("", selection: $newPeriodMode) {
+            Picker(L10n.newPeriod(lang), selection: $newPeriodMode) {
                 Text(L10n.monthlyPeriod(lang)).tag(NewTimesheetPeriodMode.month)
                 Text(L10n.customPeriod(lang)).tag(NewTimesheetPeriodMode.custom)
             }

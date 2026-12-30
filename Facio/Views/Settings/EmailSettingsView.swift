@@ -15,7 +15,7 @@ struct EmailSettingsView: View {
             SectionPanel(L10n.emailTemplateSection(lang), systemImage: "paperplane") {
                 VStack(alignment: .leading, spacing: FacioLayout.space16) {
                     LabeledField(L10n.emailTemplateLanguage(lang)) {
-                        Picker("", selection: $templateLang) {
+                        Picker(L10n.emailTemplateLanguage(lang), selection: $templateLang) {
                             ForEach(AppLanguage.allCases) { language in
                                 Text(language.label).tag(language)
                             }
@@ -32,6 +32,7 @@ struct EmailSettingsView: View {
 
                     LabeledField(L10n.emailBodyLabel(lang)) {
                         TextEditor(text: bodyBinding)
+                            .accessibilityLabel(L10n.emailBodyLabel(lang))
                             .font(FacioFont.body)
                             .frame(minHeight: 160)
                             .padding(FacioLayout.space4)

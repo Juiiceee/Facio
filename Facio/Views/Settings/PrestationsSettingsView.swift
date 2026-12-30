@@ -95,6 +95,7 @@ private struct PrestationRow: View {
                     }
                 ))
                 .facioField(density: .compact)
+                .facioFieldName(L10n.designationLabel(lang))
                 .frame(maxWidth: .infinity)
 
                 DecimalField(

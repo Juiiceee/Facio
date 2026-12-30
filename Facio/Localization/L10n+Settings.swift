@@ -78,6 +78,7 @@ extension L10n {
     static func bankAccount(_ l: AppLanguage) -> String { l == .fr ? "Compte bancaire" : "Bank account" }
     static func noBankAccountConfiguredShort(_ l: AppLanguage) -> String { l == .fr ? "Aucun compte bancaire configuré" : "No bank account configured" }
     static func addBankAccount(_ l: AppLanguage) -> String { l == .fr ? "Ajouter un compte bancaire" : "Add bank account" }
+    static func accountName(_ l: AppLanguage) -> String { l == .fr ? "Nom du compte" : "Account name" }
     static func bankAccountNamePlaceholder(_ l: AppLanguage) -> String { l == .fr ? "Nom (ex: Pro, Wise EUR...)" : "Name (e.g. Business, Wise EUR...)" }
     static func bankName(_ l: AppLanguage) -> String { l == .fr ? "Nom de la banque" : "Bank name" }
     static func bankNamePlaceholder(_ l: AppLanguage) -> String { l == .fr ? "Ex: Boursorama, BNP, Revolut..." : "Ex: Chase, Wise, Revolut..." }
@@ -89,6 +90,7 @@ extension L10n {
     static func cryptoWallets(_ l: AppLanguage) -> String { l == .fr ? "Wallets Crypto" : "Crypto wallets" }
     static func noWalletConfiguredShort(_ l: AppLanguage) -> String { l == .fr ? "Aucun wallet configuré" : "No wallet configured" }
     static func addWallet(_ l: AppLanguage) -> String { l == .fr ? "Ajouter un wallet" : "Add wallet" }
+    static func walletName(_ l: AppLanguage) -> String { l == .fr ? "Nom du wallet" : "Wallet name" }
     static func walletNamePlaceholder(_ l: AppLanguage) -> String { l == .fr ? "Nom (ex: Phantom, Ledger...)" : "Name (e.g. Phantom, Ledger...)" }
     static func walletAddressPlaceholder(_ l: AppLanguage) -> String { l == .fr ? "Adresse du wallet" : "Wallet address" }
     static func walletAddressRequired(_ l: AppLanguage) -> String { l == .fr ? "Adresse requise pour l'utiliser comme moyen de paiement" : "Address required before this can be used for payment" }
