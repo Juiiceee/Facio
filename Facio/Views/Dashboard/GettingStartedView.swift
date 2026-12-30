@@ -108,8 +108,17 @@ struct GettingStartedView: View {
                 FacioButton(L10n.startBackToSteps(lang), role: .secondary) { openStep = nil }
                     .keyboardShortcut(.cancelAction)
                 Spacer()
+                // Rien n'est obligatoire : tant que l'étape est incomplète, le
+                // bouton le dit au lieu de laisser croire à un passage forcé.
                 if let next = Step(rawValue: step.rawValue + 1) {
-                    FacioButton(next == .invoice ? actionTitle(next) : L10n.startNext(lang)) { open(next) }
+                    if !isComplete(step) {
+                        FacioButton(L10n.later(lang), role: .secondary) {
+                            // « Plus tard » ne crée jamais de facture.
+                            openStep = next == .invoice ? nil : next
+                        }
+                    } else {
+                        FacioButton(next == .invoice ? actionTitle(next) : L10n.startNext(lang)) { open(next) }
+                    }
                 }
             }
             .padding(.horizontal, FacioLayout.screenPadding)

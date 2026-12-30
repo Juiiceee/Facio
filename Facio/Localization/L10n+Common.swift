@@ -77,8 +77,8 @@ extension L10n {
     // Alertes app
     static func firstLaunchTitle(_ l: AppLanguage) -> String { l == .fr ? "Bienvenue sur Facio !" : "Welcome to Facio!" }
     static func firstLaunchMessage(_ l: AppLanguage) -> String {
-        l == .fr ? "Quelques étapes pour envoyer votre première facture. Vous pouvez les faire dans l'ordre que vous voulez."
-        : "A few steps to send your first invoice. You can do them in any order."
+        l == .fr ? "Quelques étapes pour envoyer votre première facture, à faire maintenant ou plus tard."
+        : "A few steps to send your first invoice, now or later."
     }
     static func startCompanyTitle(_ l: AppLanguage) -> String { l == .fr ? "Votre entreprise" : "Your company" }
     static func startCompanyHint(_ l: AppLanguage) -> String {
