@@ -91,7 +91,10 @@ extension L10n {
     static func searchClient(_ l: AppLanguage) -> String { l == .fr ? "Rechercher un client" : "Search client" }
 
     // Liste documents
-    static func convertToInvoice(_ l: AppLanguage) -> String { l == .fr ? "Convertir en Facture" : "Convert to Invoice" }
+    static func convertToInvoice(_ l: AppLanguage) -> String { l == .fr ? "Convertir en facture" : "Convert to invoice" }
+    static func invoiceCreatedToast(_ l: AppLanguage, number: String) -> String {
+        l == .fr ? "\(number) créée à partir du devis" : "\(number) created from the quote"
+    }
     static func searchByNumberOrClient(_ l: AppLanguage) -> String { l == .fr ? "Rechercher par numéro ou client" : "Search by number or client" }
     // Ces deux phrases s'accordent avec le nom qu'elles contiennent (« une
     // facture » vs « un devis », « an invoice » vs « a quote ») : on écrit donc

@@ -26,6 +26,8 @@ enum DocumentTransition: String, Identifiable, CaseIterable {
     /// Facture en retard : relancer le client. Ce n'est pas un changement
     /// d'état, c'est l'action qu'appelle cet état.
     case remind
+    /// Devis accepté : crée la facture. Le devis, lui, ne change pas d'état.
+    case convertToInvoice
     /// → Annulée.
     case cancelDocument
     /// Annulée → Brouillon.
@@ -45,7 +47,7 @@ enum DocumentTransition: String, Identifiable, CaseIterable {
         case .recordDeposit: return nil
         case .cancelDocument: return .annulee
         case .reopen: return .brouillon
-        case .remind: return nil
+        case .remind, .convertToInvoice: return nil
         }
     }
 
@@ -56,6 +58,7 @@ enum DocumentTransition: String, Identifiable, CaseIterable {
         case .markPaid: return "checkmark.circle"
         case .recordDeposit: return "circle.lefthalf.filled"
         case .remind: return "bell"
+        case .convertToInvoice: return "arrow.right.doc.on.clipboard"
         case .cancelDocument: return "xmark.circle"
         case .reopen: return "arrow.uturn.backward"
         }
@@ -70,6 +73,7 @@ enum DocumentTransition: String, Identifiable, CaseIterable {
         case .markPaid: return L10n.actionMarkPaid(lang)
         case .recordDeposit: return L10n.actionRecordDeposit(lang)
         case .remind: return L10n.actionRemind(lang)
+        case .convertToInvoice: return L10n.convertToInvoice(lang)
         case .cancelDocument: return L10n.actionCancelDocument(lang)
         case .reopen: return L10n.actionReopen(lang)
         }
@@ -83,7 +87,19 @@ enum DocumentTransition: String, Identifiable, CaseIterable {
 /// réellement attendu.
 enum DocumentStatusFlow {
     /// L'action attendue dans cet état. Elle donne son libellé au bandeau.
-    static func primary(for status: DocumentStatus, isOverdue: Bool) -> DocumentTransition? {
+    static func primary(
+        for status: DocumentStatus,
+        type: DocumentType = .facture,
+        isOverdue: Bool
+    ) -> DocumentTransition? {
+        // Un devis ne se paie pas : une fois envoyé, il devient une facture.
+        if type == .devis {
+            switch status {
+            case .brouillon: return .send
+            case .envoyee, .partiel, .payee: return .convertToInvoice
+            case .annulee: return nil
+            }
+        }
         switch status {
         case .brouillon: return .send
         // Une facture en retard n'appelle pas « marquer payée » : elle appelle
@@ -96,7 +112,19 @@ enum DocumentStatusFlow {
     }
 
     /// Les autres gestes possibles, dans l'ordre où on les propose.
-    static func secondary(for status: DocumentStatus, isOverdue: Bool) -> [DocumentTransition] {
+    static func secondary(
+        for status: DocumentStatus,
+        type: DocumentType = .facture,
+        isOverdue: Bool
+    ) -> [DocumentTransition] {
+        if type == .devis {
+            switch status {
+            case .brouillon: return [.markSent, .convertToInvoice, .cancelDocument]
+            case .envoyee: return [.remind, .cancelDocument]
+            // Un devis marqué payé avant que ce choix disparaisse.
+            case .partiel, .payee, .annulee: return [.reopen]
+            }
+        }
         switch status {
         case .brouillon:
             return [.markSent, .cancelDocument]
@@ -114,10 +142,14 @@ enum DocumentStatusFlow {
     }
 
     /// Toutes les transitions offertes dans cet état, primaire comprise.
-    static func all(for status: DocumentStatus, isOverdue: Bool) -> [DocumentTransition] {
+    static func all(
+        for status: DocumentStatus,
+        type: DocumentType = .facture,
+        isOverdue: Bool
+    ) -> [DocumentTransition] {
         var result: [DocumentTransition] = []
-        if let primary = primary(for: status, isOverdue: isOverdue) { result.append(primary) }
-        result.append(contentsOf: secondary(for: status, isOverdue: isOverdue).filter { !result.contains($0) })
+        if let primary = primary(for: status, type: type, isOverdue: isOverdue) { result.append(primary) }
+        result.append(contentsOf: secondary(for: status, type: type, isOverdue: isOverdue).filter { !result.contains($0) })
         return result
     }
 }

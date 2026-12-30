@@ -1279,6 +1279,15 @@ enum FacioRegressionSuite {
         // pas prétendre en être un.
         try expect(DocumentTransition.remind.target == nil, "a reminder must not change the status")
 
+        // Un devis ne se paie pas : il se convertit, à tout stade où il vit encore.
+        for status in DocumentStatus.allCases {
+            let quote = DocumentStatusFlow.all(for: status, type: .devis, isOverdue: false)
+            try expect(!quote.contains(.markPaid) && !quote.contains(.recordDeposit), "a \(status) quote must not offer a payment")
+            try expectEqual(quote.contains(.convertToInvoice), status != .annulee)
+            try expectEqual(Set(quote).count, quote.count)
+        }
+        try expectEqual(DocumentStatusFlow.primary(for: .envoyee, type: .devis, isOverdue: false), .convertToInvoice)
+
         // Un envoi hors email (courrier, portail) doit rester possible.
         try expect(DocumentStatusFlow.secondary(for: .brouillon, isOverdue: false).contains(.markSent), "a draft can be marked as sent without an email")
     }
