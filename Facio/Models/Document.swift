@@ -208,6 +208,32 @@ final class Document: Identifiable, Codable, Hashable {
         }
     }
 
+    /// Ce qu'un changement de statut peut effacer ou réécrire, à reprendre tel
+    /// quel pour l'annuler. Réaffecter `status` ne suffit pas : son setter vide
+    /// les versements en quittant « Partiel ».
+    struct PaymentState {
+        fileprivate let statusRawValue: String
+        fileprivate let datePaiement: Date?
+        fileprivate let paiementsPartiels: [PartialPayment]
+        fileprivate let paymentSnapshot: DocumentPaymentSnapshot?
+    }
+
+    var paymentState: PaymentState {
+        PaymentState(
+            statusRawValue: statusRawValue,
+            datePaiement: datePaiement,
+            paiementsPartiels: paiementsPartiels,
+            paymentSnapshot: paymentSnapshot
+        )
+    }
+
+    func restore(_ state: PaymentState) {
+        statusRawValue = state.statusRawValue
+        datePaiement = state.datePaiement
+        paiementsPartiels = state.paiementsPartiels
+        paymentSnapshot = state.paymentSnapshot
+    }
+
     /// Date rattachant le CA au bon mois : la date de paiement si renseignée,
     /// sinon la date de création (rétro-compatibilité avec les factures payées
     /// avant l'ajout du champ).

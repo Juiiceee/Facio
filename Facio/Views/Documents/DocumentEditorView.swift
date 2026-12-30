@@ -366,7 +366,7 @@ struct DocumentEditorView: View {
         }
 
         guard let target = transition.target else { return }
-        let previous = document.status
+        let previous = document.paymentState
 
         document.status = target
         if target == .envoyee {
@@ -380,7 +380,7 @@ struct DocumentEditorView: View {
             tone: target == .annulee ? .warning : .success,
             actionTitle: L10n.undo(lang)
         ) {
-            document.status = previous
+            document.restore(previous)
             saveDocument()
         }
     }

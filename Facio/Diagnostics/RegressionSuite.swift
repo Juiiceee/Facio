@@ -223,6 +223,7 @@ enum FacioRegressionSuite {
         RegressionCase(name: "month grid aligns days on weekdays", run: monthGridAlignsDaysOnWeekdays),
         RegressionCase(name: "payment date stamps on paid and feeds revenue month", run: paymentDateStampsOnPaidAndFeedsRevenueMonth),
         RegressionCase(name: "partial status computes reste à payer", run: partialStatusComputesResteAPayer),
+        RegressionCase(name: "undoing a status change restores payments", run: undoingAStatusChangeRestoresPayments),
         RegressionCase(name: "partial payments bucket cash by payment date", run: partialPaymentsBucketCashByPaymentDate),
         RegressionCase(name: "document decodes old payload without partial-payment fields", run: documentDecodesOldPayloadWithoutPartialPaymentFields),
         RegressionCase(name: "document filter status categories are mutually exclusive", run: documentFilterStatusCategoriesAreMutuallyExclusive),
@@ -559,6 +560,39 @@ enum FacioRegressionSuite {
     /// reste à payer (borné à [0, TTC]) et n'expose que la part reçue au CA.
     /// Solder en « Payée » vide le journal et re-horodate ; quitter un statut
     /// encaissé efface tout.
+    /// Annuler puis « Rétablir » une facture partielle effaçait ses versements.
+    private static func undoingAStatusChangeRestoresPayments() throws {
+        let doc = Document(type: .facture, number: "F1")
+        doc.ajouterLigne(LineItem(quantite: decimal("1"), prixUnitaire: decimal("6000")))
+        doc.status = .partiel
+        doc.paiementsPartiels = [
+            PartialPayment(montant: decimal("2000"), date: date("2026-12-05")),
+            PartialPayment(montant: decimal("1500"), date: date("2026-12-24")),
+        ]
+        let payments = doc.paiementsPartiels.map(\.id)
+
+        // Solder ajoute un versement, les autres statuts vident le journal.
+        for target in [DocumentStatus.annulee, .payee, .brouillon] {
+            let previous = doc.paymentState
+            doc.status = target
+            doc.restore(previous)
+            try expectEqual(doc.status, .partiel)
+            try expectEqual(doc.paiementsPartiels.map(\.id), payments)
+            try expectDecimal(doc.montantPaye, equals: "3500")
+            try expectEqual(doc.datePaiement, nil)
+        }
+
+        // Une facture payée en une fois retrouve sa date d'encaissement.
+        let paid = Document(type: .facture, number: "F2")
+        paid.status = .payee
+        paid.datePaiement = date("2026-11-20")
+        let previous = paid.paymentState
+        paid.status = .brouillon
+        paid.restore(previous)
+        try expectEqual(paid.status, .payee)
+        try expectEqual(paid.datePaiement, date("2026-11-20"))
+    }
+
     private static func partialStatusComputesResteAPayer() throws {
         let doc = Document(type: .facture, number: "F1")
         doc.ajouterLigne(LineItem(quantite: decimal("1000"), prixUnitaire: decimal("1")))
