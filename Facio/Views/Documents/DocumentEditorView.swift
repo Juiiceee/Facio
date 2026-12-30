@@ -312,6 +312,9 @@ struct DocumentEditorView: View {
                 ) {
                     request(primary)
                 }
+                // Le libellé ne se tronque jamais (« Envoy… ») : c'est la mise en
+                // page compacte qui prend le relais.
+                .fixedSize()
             }
 
             Menu {
