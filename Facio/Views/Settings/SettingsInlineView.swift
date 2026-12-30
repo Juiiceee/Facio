@@ -60,7 +60,7 @@ struct SettingsInlineView: View {
                 .font(FacioFont.screenTitle)
             Text(selectedTabInfo.help)
                 .font(FacioFont.screenSubtitle)
-                .foregroundStyle(.secondary)
+                .foregroundStyle(Color.textSecondary)
                 .fixedSize(horizontal: false, vertical: true)
         }
         .padding(.horizontal, FacioLayout.space24)

@@ -125,7 +125,7 @@ struct ClientPickerSheet: View {
                     if !client.ville.isEmpty {
                         Text("\(client.adresse.isEmpty ? "" : "\(client.adresse), ")\(client.codePostal) \(client.ville)")
                             .font(FacioFont.caption)
-                            .foregroundStyle(.secondary)
+                            .foregroundStyle(Color.textSecondary)
                     }
                     let identifiers = [
                         client.siret.isEmpty ? nil : "\(L10n.siret(lang)): \(client.siret)",
@@ -135,7 +135,7 @@ struct ClientPickerSheet: View {
                     if !identifiers.isEmpty {
                         Text(identifiers.joined(separator: " - "))
                             .font(FacioFont.captionSmall)
-                            .foregroundStyle(.tertiary)
+                            .foregroundStyle(Color.textTertiary)
                             .lineLimit(1)
                     }
                 }

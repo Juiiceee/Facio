@@ -14,10 +14,10 @@ struct PrestationsSettingsView: View {
             // Info
             HStack(spacing: FacioLayout.space8) {
                 Image(systemName: "info.circle")
-                    .foregroundStyle(.secondary)
+                    .foregroundStyle(Color.textSecondary)
                 Text(L10n.servicesInfo(lang))
                     .font(.subheadline)
-                    .foregroundStyle(.secondary)
+                    .foregroundStyle(Color.textSecondary)
             }
 
             // MARK: - Prestations
@@ -26,9 +26,9 @@ struct PrestationsSettingsView: View {
                     if company.prestations.isEmpty {
                         HStack {
                             Image(systemName: "tray")
-                                .foregroundStyle(.secondary)
+                                .foregroundStyle(Color.textSecondary)
                             Text(L10n.noServiceConfigured(lang))
-                                .foregroundStyle(.secondary)
+                                .foregroundStyle(Color.textSecondary)
                         }
                         .padding(.vertical, FacioLayout.space4)
                     }
@@ -45,7 +45,7 @@ struct PrestationsSettingsView: View {
                             Spacer().frame(width: 28)
                         }
                         .font(FacioFont.caption)
-                        .foregroundStyle(.secondary)
+                        .foregroundStyle(Color.textSecondary)
                         .padding(.horizontal, FacioLayout.space4)
 
                         Divider()

@@ -328,7 +328,7 @@ struct ClientRow: View {
                 if !address.isEmpty {
                     Text(address)
                         .font(FacioFont.caption)
-                        .foregroundStyle(.secondary)
+                        .foregroundStyle(Color.textSecondary)
                         .lineLimit(1)
                 }
                 let identifiers = [
@@ -339,7 +339,7 @@ struct ClientRow: View {
                 if !identifiers.isEmpty {
                     Text(identifiers.joined(separator: " - "))
                         .font(FacioFont.captionSmall)
-                        .foregroundStyle(.tertiary)
+                        .foregroundStyle(Color.textTertiary)
                         .lineLimit(1)
                 }
             }
@@ -417,7 +417,7 @@ struct ClientDetailView: View {
                 if !client.email.isEmpty {
                     Text(client.email)
                         .font(FacioFont.screenSubtitle)
-                        .foregroundStyle(.secondary)
+                        .foregroundStyle(Color.textSecondary)
                         .textSelection(.enabled)
                 }
             }
@@ -521,7 +521,7 @@ struct ClientDetailView: View {
         SectionPanel(L10n.clientTimeline(lang), systemImage: "timeline.selection") {
             if relatedDocuments.isEmpty {
                 Text(L10n.noClientActivity(lang))
-                    .foregroundStyle(.secondary)
+                    .foregroundStyle(Color.textSecondary)
                     .frame(maxWidth: .infinity, alignment: .leading)
             } else {
                 VStack(spacing: FacioLayout.space8) {
@@ -549,7 +549,7 @@ struct ClientDetailView: View {
                         .fontWeight(.medium)
                     Text(document.dateCreation.formattedDate(for: dataStore.companyInfo.formatDate))
                         .font(FacioFont.caption)
-                        .foregroundStyle(.secondary)
+                        .foregroundStyle(Color.textSecondary)
                 }
                 Spacer()
                 MoneyText(amount: document.totalTTC, currency: document.currency, lang: numberFormat)
@@ -557,7 +557,7 @@ struct ClientDetailView: View {
                 StatusBadge(status: document.status, isOverdue: document.isOverdue, paidViaInstallments: document.isPaidViaInstallments)
                 Image(systemName: "chevron.right")
                     .font(.caption)
-                    .foregroundStyle(.tertiary)
+                    .foregroundStyle(Color.textTertiary)
             }
         }
     }

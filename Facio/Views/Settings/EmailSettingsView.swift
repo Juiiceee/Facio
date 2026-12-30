@@ -43,13 +43,13 @@ struct EmailSettingsView: View {
 
                     Text(L10n.emailPlaceholdersHelp(lang))
                         .font(FacioFont.caption)
-                        .foregroundStyle(.secondary)
+                        .foregroundStyle(Color.textSecondary)
                         .fixedSize(horizontal: false, vertical: true)
 
                     Button(L10n.emailResetTemplate(lang)) {
                         resetTemplate()
                     }
-                    .foregroundStyle(.secondary)
+                    .foregroundStyle(Color.textSecondary)
                 }
             }
 

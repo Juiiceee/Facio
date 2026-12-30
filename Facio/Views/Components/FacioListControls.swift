@@ -66,7 +66,7 @@ struct FacioListControls<FilterPanel: View>: View {
                 Text(currentSortLabel).lineLimit(1)
                 Image(systemName: sortAscending ? "arrow.up" : "arrow.down")
                     .font(.system(size: 9, weight: .bold))
-                    .foregroundStyle(.secondary)
+                    .foregroundStyle(Color.textSecondary)
             }
         }
         .menuStyle(.borderlessButton)
@@ -110,7 +110,7 @@ struct FacioListControls<FilterPanel: View>: View {
         }
         .font(FacioFont.captionSmall)
         .fontWeight(.medium)
-        .foregroundStyle(active ? accent : Color.primary)
+        .foregroundStyle(active ? accent : Color.textPrimary)
         .padding(.horizontal, FacioLayout.space10)
         .padding(.vertical, FacioLayout.space6)
         .background((active ? accent : Color.secondary).opacity(active ? 0.16 : 0.12))

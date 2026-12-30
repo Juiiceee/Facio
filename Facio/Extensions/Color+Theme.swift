@@ -361,6 +361,10 @@ extension Color {
     /// Olive de marque en marque colorée sans texte (pastille, icône, filet).
     static var accentGlyph: Color { dynamic(srgb(0x599234), srgb(0xA9C68C)) }
 
+    /// Barre d'un mois passé : l'olive atténué, visible (3:1 sur un panneau)
+    /// sans disputer l'œil au mois en cours, qui porte `accent`.
+    static var chartBarMuted: Color { dynamic(srgb(0x839A6E), srgb(0x6F8359)) }
+
     /// Intention portant l'accent de marque — ou la couleur choisie par
     /// l'utilisateur. Une couleur personnalisée n'a ni teinte pâle ni glyphe
     /// mesurés : on la sert telle quelle en marque et en texte sur `tint`, et

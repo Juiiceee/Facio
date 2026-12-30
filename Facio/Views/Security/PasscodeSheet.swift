@@ -164,14 +164,14 @@ struct PasscodeSheet: View {
                 .font(FacioFont.screenTitle)
             Text(stepTitle)
                 .font(FacioFont.caption)
-                .foregroundStyle(.secondary)
+                .foregroundStyle(Color.textSecondary)
             // « Étape 2 sur 3 » : la feuille enchaînait jusqu'à trois saisies
             // de six chiffres sans jamais dire combien il en restait, et une
             // erreur pouvait renvoyer en arrière sans que ça se voie.
             if totalSteps > 1 {
                 Text(L10n.codeStepProgress(lang, step: stepIndex, total: totalSteps))
                     .font(FacioFont.label)
-                    .foregroundStyle(.tertiary)
+                    .foregroundStyle(Color.textTertiary)
                     .accessibilityLabel(L10n.codeStepProgress(lang, step: stepIndex, total: totalSteps))
             }
         }
@@ -210,7 +210,7 @@ struct PasscodeSheet: View {
                 ProgressView().scaleEffect(0.6)
                 Text(L10n.verifying(lang))
                     .font(FacioFont.caption)
-                    .foregroundStyle(.secondary)
+                    .foregroundStyle(Color.textSecondary)
             }
         } else if let errorMessage {
             InlineWarning(text: errorMessage, tone: .danger)

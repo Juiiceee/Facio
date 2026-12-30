@@ -25,7 +25,7 @@ struct DocumentAttachmentsSection: View {
                 if document.attachments.isEmpty {
                     Text(L10n.noAttachmentsHint(lang))
                         .font(FacioFont.caption)
-                        .foregroundStyle(.tertiary)
+                        .foregroundStyle(Color.textTertiary)
                         .fixedSize(horizontal: false, vertical: true)
                 } else {
                     VStack(alignment: .leading, spacing: FacioLayout.space4) {
@@ -97,15 +97,15 @@ struct DocumentAttachmentsSection: View {
                 .fill(isDropTargeted ? Color.appPrimary(from: dataStore.companyInfo).opacity(0.06) : .clear)
             RoundedRectangle(cornerRadius: FacioLayout.radiusPanel)
                 .strokeBorder(style: StrokeStyle(lineWidth: 2, dash: [6]))
-                .foregroundStyle(isDropTargeted ? Color.intentInfo : .secondary.opacity(0.4))
+                .foregroundStyle(isDropTargeted ? Color.intentInfo : Color.textSecondary.opacity(0.4))
 
             VStack(spacing: FacioLayout.space4) {
                 Image(systemName: "paperclip.badge.ellipsis")
                     .font(.title3)
-                    .foregroundStyle(.secondary)
+                    .foregroundStyle(Color.textSecondary)
                 Text(L10n.dropAttachmentHere(lang))
                     .font(FacioFont.caption)
-                    .foregroundStyle(.secondary)
+                    .foregroundStyle(Color.textSecondary)
             }
         }
         .frame(height: 60)
@@ -280,7 +280,7 @@ private struct AttachmentRowView: View {
                 Text(attachment.formattedSize)
             }
             .font(FacioFont.captionSmall)
-            .foregroundStyle(.secondary)
+            .foregroundStyle(Color.textSecondary)
             .padding(.leading, contentInset)
         }
         .padding(.vertical, FacioLayout.space4)

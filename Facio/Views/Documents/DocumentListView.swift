@@ -320,7 +320,7 @@ struct DocumentRowView: View {
 
                 Text(document.clientNom.isEmpty ? L10n.noClient(lang) : document.clientNom)
                     .font(.subheadline)
-                    .foregroundStyle(document.clientNom.isEmpty ? .tertiary : .secondary)
+                    .foregroundStyle(document.clientNom.isEmpty ? Color.textTertiary : Color.textSecondary)
                     .lineLimit(1)
 
                 HStack(spacing: FacioLayout.space8) {
@@ -328,7 +328,7 @@ struct DocumentRowView: View {
                     Spacer(minLength: 0)
                     Text(dateSummary)
                         .font(FacioFont.caption)
-                        .foregroundStyle(.secondary)
+                        .foregroundStyle(Color.textSecondary)
                         .lineLimit(1)
                 }
             }

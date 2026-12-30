@@ -107,7 +107,7 @@ struct AppLockView: View {
             if let storageError = lock.storageError {
                 Text(storageError)
                     .font(FacioFont.captionSmall)
-                    .foregroundStyle(.tertiary)
+                    .foregroundStyle(Color.textTertiary)
                     .multilineTextAlignment(.center)
                     .fixedSize(horizontal: false, vertical: true)
             }
@@ -197,7 +197,7 @@ struct AppLockView: View {
                 ProgressView().scaleEffect(0.6)
                 Text(L10n.verifying(lang))
                     .font(FacioFont.caption)
-                    .foregroundStyle(.secondary)
+                    .foregroundStyle(Color.textSecondary)
             }
         } else if showsError {
             VStack(spacing: FacioLayout.space4) {
@@ -245,7 +245,7 @@ struct AppLockView: View {
             }
             .buttonStyle(.borderless)
             .font(FacioFont.caption)
-            .foregroundStyle(.secondary)
+            .foregroundStyle(Color.textSecondary)
 
             if showsRecovery {
                 InlineWarning(text: L10n.forgotCodeExplanation(lang), tone: .info)

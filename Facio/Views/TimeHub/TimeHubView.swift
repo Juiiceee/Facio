@@ -139,7 +139,7 @@ struct TimeHubView: View {
                 .font(FacioFont.screenTitle)
             Text(periodTitle(interval))
                 .font(FacioFont.screenSubtitle)
-                .foregroundStyle(.secondary)
+                .foregroundStyle(Color.textSecondary)
         }
     }
 
@@ -473,7 +473,7 @@ struct TimeHubView: View {
                         .lineLimit(2)
                     Text([group.clientName, group.projectName].filter { !$0.isEmpty }.joined(separator: " / "))
                         .font(FacioFont.caption)
-                        .foregroundStyle(.secondary)
+                        .foregroundStyle(Color.textSecondary)
                         .lineLimit(1)
                 }
                 Spacer()
@@ -492,7 +492,7 @@ struct TimeHubView: View {
                 Spacer()
                 MoneyText(amount: group.stats.estimatedAmount, currency: currency, lang: numberFormat)
                     .font(FacioFont.metaValue)
-                    .foregroundStyle(.secondary)
+                    .foregroundStyle(Color.textSecondary)
             }
             .font(FacioFont.caption)
 
@@ -548,7 +548,7 @@ struct TimeHubView: View {
             ForEach(Array(MonthGrid.weekdaySymbols().enumerated()), id: \.offset) { _, symbol in
                 Text(symbol)
                     .font(FacioFont.captionSmall)
-                    .foregroundStyle(.secondary)
+                    .foregroundStyle(Color.textSecondary)
                     .frame(maxWidth: .infinity)
             }
             ForEach(Array(0..<leadingBlanks), id: \.self) { _ in
@@ -568,7 +568,7 @@ struct TimeHubView: View {
                 .fontWeight(.semibold)
             Text(formatDuration(stats.totalSeconds))
                 .font(FacioFont.metaValue)
-                .foregroundStyle(.secondary)
+                .foregroundStyle(Color.textSecondary)
             ForEach(contexts.prefix(4)) { context in
                 calendarBlock(context, now: now)
             }
@@ -629,7 +629,7 @@ struct TimeHubView: View {
                 .lineLimit(2)
             Text("\(timeRange(context.entry)) - \(formatDuration(context.durationSeconds(at: now)))")
                 .font(.caption2.monospacedDigit())
-                .foregroundStyle(.secondary)
+                .foregroundStyle(Color.textSecondary)
         }
         .padding(FacioLayout.space6)
         .frame(maxWidth: .infinity, alignment: .leading)
@@ -659,13 +659,13 @@ struct TimeHubView: View {
                                     .font(FacioFont.sectionTitle)
                                 Text(formatDuration(group.stats.totalSeconds))
                                     .font(FacioFont.rowValue)
-                                    .foregroundStyle(.secondary)
+                                    .foregroundStyle(Color.textSecondary)
                                 MoneyText(amount: group.stats.estimatedAmount, currency: currency, lang: numberFormat)
                                     .font(FacioFont.rowValue)
-                                    .foregroundStyle(.secondary)
+                                    .foregroundStyle(Color.textSecondary)
                                 Spacer()
                                 if group.stats.uninvoicedSeconds > 0 {
-                                    statusBadge(L10n.notInvoiced(lang), color: .intentWarning)
+                                    statusBadge(L10n.notInvoiced(lang), intent: .warning)
                                 }
                             }
                             ForEach(group.contexts) { context in
@@ -726,13 +726,13 @@ struct TimeHubView: View {
                     .lineLimit(1)
                 Text([context.clientName, context.entry.displayProject, context.entry.displayTask].filter { !$0.isEmpty }.joined(separator: " / "))
                     .font(FacioFont.caption)
-                    .foregroundStyle(.secondary)
+                    .foregroundStyle(Color.textSecondary)
                     .lineLimit(1)
             }
             Spacer()
             Text(formatDuration(context.durationSeconds(at: now)))
                 .font(FacioFont.metaValue)
-            statusBadge(context.entry.isBillable ? L10n.billable(lang) : L10n.nonBillable(lang), color: context.entry.isBillable ? .intentSuccess : .secondary)
+            statusBadge(context.entry.isBillable ? L10n.billable(lang) : L10n.nonBillable(lang), intent: context.entry.isBillable ? .success : .neutral)
         }
         .padding(FacioLayout.space8)
         .background(Color.surfaceRow)
@@ -747,7 +747,7 @@ struct TimeHubView: View {
                     .lineLimit(1)
                 Text(subtitle)
                     .font(FacioFont.caption)
-                    .foregroundStyle(.secondary)
+                    .foregroundStyle(Color.textSecondary)
                     .lineLimit(1)
             }
             Spacer()
@@ -757,7 +757,7 @@ struct TimeHubView: View {
                     .fontWeight(.semibold)
                 MoneyText(amount: stats.estimatedAmount, currency: currency, lang: numberFormat)
                     .font(FacioFont.metaValue)
-                    .foregroundStyle(.secondary)
+                    .foregroundStyle(Color.textSecondary)
             }
         }
         .padding(FacioLayout.space8)
@@ -767,7 +767,7 @@ struct TimeHubView: View {
 
     private func emptyText(_ value: String) -> some View {
         Text(value)
-            .foregroundStyle(.secondary)
+            .foregroundStyle(Color.textSecondary)
             .frame(maxWidth: .infinity, alignment: .leading)
             .padding(.vertical, FacioLayout.space10)
     }
@@ -838,13 +838,13 @@ struct TimeHubView: View {
         return "\(start) - \(endedAt.formatted(date: .omitted, time: .shortened))"
     }
 
-    private func statusBadge(_ text: String, color: Color) -> some View {
+    private func statusBadge(_ text: String, intent: FacioIntent) -> some View {
         Text(text)
             .font(FacioFont.captionSmall)
             .padding(.horizontal, FacioLayout.space6)
             .padding(.vertical, FacioLayout.space4)
-            .background(color.opacity(0.12))
-            .foregroundStyle(color)
+            .background(intent.tint)
+            .foregroundStyle(intent.onTint)
             .clipShape(RoundedRectangle(cornerRadius: FacioLayout.radiusBadge))
     }
 }
@@ -863,19 +863,19 @@ private struct TimeHubEntryRow: View {
     var body: some View {
         HStack(spacing: FacioLayout.space12) {
             Image(systemName: context.entry.isRunning ? "timer" : "clock")
-                .foregroundStyle(context.entry.isRunning ? Color.intentSuccess : .secondary)
+                .foregroundStyle(context.entry.isRunning ? Color.intentSuccess : Color.textSecondary)
                 .frame(width: 22)
             VStack(alignment: .leading, spacing: FacioLayout.space4) {
                 Text(title)
                     .font(FacioFont.rowTitle)
                 Text([context.clientName, context.entry.displayProject, context.entry.displayTask].filter { !$0.isEmpty }.joined(separator: " / "))
                     .font(FacioFont.caption)
-                    .foregroundStyle(.secondary)
+                    .foregroundStyle(Color.textSecondary)
                 HStack(spacing: FacioLayout.space6) {
-                    badge(context.entry.isBillable ? L10n.billable(lang) : L10n.nonBillable(lang), color: context.entry.isBillable ? .intentSuccess : .secondary)
-                    badge(context.entry.isInvoiced ? L10n.invoiced(lang) : L10n.notInvoiced(lang), color: context.entry.isInvoiced ? .intentSuccess : .intentWarning)
+                    badge(context.entry.isBillable ? L10n.billable(lang) : L10n.nonBillable(lang), intent: context.entry.isBillable ? .success : .neutral)
+                    badge(context.entry.isInvoiced ? L10n.invoiced(lang) : L10n.notInvoiced(lang), intent: context.entry.isInvoiced ? .success : .warning)
                     ForEach(context.entry.tags.prefix(3), id: \.self) { tag in
-                        badge(tag, color: .intentInfo)
+                        badge(tag, intent: .info)
                     }
                 }
             }
@@ -887,7 +887,7 @@ private struct TimeHubEntryRow: View {
                 if context.entry.isBillable {
                     MoneyText(amount: context.estimatedAmount(at: now), currency: context.entry.currencySnapshot ?? defaultCurrency, lang: numberFormat)
                         .font(FacioFont.metaValue)
-                        .foregroundStyle(.secondary)
+                        .foregroundStyle(Color.textSecondary)
                 }
             }
             HStack(spacing: FacioLayout.space4) {
@@ -927,13 +927,13 @@ private struct TimeHubEntryRow: View {
         return task == "untitled" ? L10n.untitledTask(lang) : task
     }
 
-    private func badge(_ text: String, color: Color) -> some View {
+    private func badge(_ text: String, intent: FacioIntent) -> some View {
         Text(text)
             .font(FacioFont.captionSmall)
             .padding(.horizontal, FacioLayout.space6)
             .padding(.vertical, FacioLayout.space4)
-            .background(color.opacity(0.12))
-            .foregroundStyle(color)
+            .background(intent.tint)
+            .foregroundStyle(intent.onTint)
             .clipShape(RoundedRectangle(cornerRadius: FacioLayout.radiusBadge))
     }
 }

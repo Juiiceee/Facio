@@ -231,7 +231,7 @@ struct DashboardView: View {
                     .font(FacioFont.screenTitle)
                 Text(L10n.dashboardSubtitle(lang))
                     .font(FacioFont.screenSubtitle)
-                    .foregroundStyle(.secondary)
+                    .foregroundStyle(Color.textSecondary)
             }
             Spacer()
             HStack(spacing: FacioLayout.space8) {
@@ -303,7 +303,7 @@ struct DashboardView: View {
                                             .lineLimit(1)
                                         Text(row.document.clientNom)
                                             .font(FacioFont.caption)
-                                            .foregroundStyle(.secondary)
+                                            .foregroundStyle(Color.textSecondary)
                                             .lineLimit(1)
                                     }
                                     Spacer(minLength: FacioLayout.space10)
@@ -445,11 +445,11 @@ struct DashboardView: View {
                     .lineLimit(1)
                 Text(doc.clientNom)
                     .font(FacioFont.caption)
-                    .foregroundStyle(.secondary)
+                    .foregroundStyle(Color.textSecondary)
                     .lineLimit(1)
                 Text(documentRowDetail(doc))
                     .font(FacioFont.captionSmall)
-                    .foregroundStyle(.tertiary)
+                    .foregroundStyle(Color.textTertiary)
                     .lineLimit(1)
             }
             .layoutPriority(1)
@@ -472,7 +472,7 @@ struct DashboardView: View {
                 .frame(width: FacioLayout.rowStatusWidth, alignment: .leading)
             Image(systemName: "chevron.right")
                 .font(.caption)
-                .foregroundStyle(.tertiary)
+                .foregroundStyle(Color.textTertiary)
         }
         .frame(maxWidth: .infinity, alignment: .leading)
     }
@@ -486,7 +486,7 @@ struct DashboardView: View {
                     .lineLimit(1)
                 Text(timesheet.clientDisplayName.isEmpty ? L10n.noClient(lang) : timesheet.clientDisplayName)
                     .font(FacioFont.caption)
-                    .foregroundStyle(.secondary)
+                    .foregroundStyle(Color.textSecondary)
                     .lineLimit(1)
             }
             .layoutPriority(1)
@@ -498,7 +498,7 @@ struct DashboardView: View {
                 .lineLimit(1)
             Image(systemName: "chevron.right")
                 .font(.caption)
-                .foregroundStyle(.tertiary)
+                .foregroundStyle(Color.textTertiary)
         }
         .frame(maxWidth: .infinity, alignment: .leading)
     }
@@ -506,7 +506,7 @@ struct DashboardView: View {
     private func overflowRow(count: Int) -> some View {
         Text(L10n.moreItems(lang, count: count))
             .font(FacioFont.caption)
-            .foregroundStyle(.secondary)
+            .foregroundStyle(Color.textSecondary)
             .padding(.horizontal, FacioLayout.space10)
             .padding(.vertical, FacioLayout.space4)
     }

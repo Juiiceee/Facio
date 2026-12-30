@@ -29,8 +29,7 @@ struct RevenueChartView: View {
 
     /// Le mois survolé prime sur le mois courant : c'est lui que l'œil suit.
     private func barStyle(for month: RevenueMonth) -> Color {
-        if hovered?.id == month.id { return FacioIntent.info.glyph }
-        return month.isCurrent ? FacioIntent.info.glyph : Color.accentTint
+        hovered?.id == month.id || month.isCurrent ? .accent : .chartBarMuted
     }
 
     /// Le mois sous le pointeur, ou `nil` hors de la zone traçable.

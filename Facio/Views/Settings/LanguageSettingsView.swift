@@ -29,7 +29,7 @@ struct LanguageSettingsView: View {
 
                     Text(L10n.defaultLanguageHint(lang))
                         .font(FacioFont.caption)
-                        .foregroundStyle(.secondary)
+                        .foregroundStyle(Color.textSecondary)
                 }
             }
 

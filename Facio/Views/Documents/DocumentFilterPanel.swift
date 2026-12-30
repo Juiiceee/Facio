@@ -138,7 +138,7 @@ struct DocumentFilterPanel: View {
         VStack(alignment: .leading, spacing: FacioLayout.space6) {
             Text(title.uppercased())
                 .font(FacioFont.captionSmall)
-                .foregroundStyle(.secondary)
+                .foregroundStyle(Color.textSecondary)
             content()
         }
     }
@@ -169,7 +169,7 @@ struct DocumentFilterPanel: View {
                 .frame(maxWidth: .infinity)
                 .padding(.horizontal, FacioLayout.space8)
                 .padding(.vertical, FacioLayout.space4)
-                .foregroundStyle(isOn ? tone : Color.secondary)
+                .foregroundStyle(isOn ? tone : Color.textSecondary)
                 .background((isOn ? tone : Color.secondary).opacity(isOn ? 0.16 : 0.08), in: Capsule())
                 .overlay(Capsule().strokeBorder(tone.opacity(isOn ? 0.5 : 0), lineWidth: 1))
         }
@@ -183,7 +183,7 @@ struct DocumentFilterPanel: View {
             DecimalField(placeholder: L10n.filterMin(lang), value: $filter.amountMin, maximumFractionDigits: 2)
                 .format(numberFormat)
                 .density(.regular)
-            Text("–").foregroundStyle(.secondary)
+            Text("–").foregroundStyle(Color.textSecondary)
             DecimalField(placeholder: L10n.filterMax(lang), value: $filter.amountMax, maximumFractionDigits: 2)
                 .format(numberFormat)
                 .density(.regular)
@@ -205,9 +205,9 @@ struct DocumentFilterPanel: View {
 
             if filter.datePreset == .custom {
                 HStack(spacing: FacioLayout.space8) {
-                    Text(L10n.filterFrom(lang)).font(FacioFont.captionSmall).foregroundStyle(.secondary)
+                    Text(L10n.filterFrom(lang)).font(FacioFont.captionSmall).foregroundStyle(Color.textSecondary)
                     DatePicker("", selection: $filter.dateFrom, displayedComponents: .date).labelsHidden()
-                    Text(L10n.filterTo(lang)).font(FacioFont.captionSmall).foregroundStyle(.secondary)
+                    Text(L10n.filterTo(lang)).font(FacioFont.captionSmall).foregroundStyle(Color.textSecondary)
                     DatePicker("", selection: $filter.dateTo, displayedComponents: .date).labelsHidden()
                 }
             }
@@ -256,7 +256,7 @@ struct DocumentFilterPanel: View {
         HStack {
             Text(text).lineLimit(1)
             Spacer()
-            Image(systemName: "chevron.up.chevron.down").font(.system(size: 10)).foregroundStyle(.secondary)
+            Image(systemName: "chevron.up.chevron.down").font(.system(size: 10)).foregroundStyle(Color.textSecondary)
         }
         .font(FacioFont.captionSmall)
         .padding(.horizontal, FacioLayout.space10)

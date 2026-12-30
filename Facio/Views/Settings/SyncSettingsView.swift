@@ -31,7 +31,7 @@ struct SyncSettingsView: View {
                     if isEnabled {
                         Text(L10n.syncDescription(lang))
                             .font(FacioFont.caption)
-                            .foregroundStyle(.secondary)
+                            .foregroundStyle(Color.textSecondary)
                     }
                 }
             }
@@ -47,7 +47,7 @@ struct SyncSettingsView: View {
                                     .fill(Color.intentSuccess)
                                     .frame(width: 8, height: 8)
                                 Text(L10n.connected(lang, email: authService.userEmail))
-                                    .foregroundStyle(.secondary)
+                                    .foregroundStyle(Color.textSecondary)
                                 Spacer()
                                 Button(L10n.signOut(lang)) { authService.signOut() }
                                     .foregroundStyle(Color.intentDanger)
@@ -92,21 +92,21 @@ struct SyncSettingsView: View {
                                     otpCode = ""
                                 }
                                 .buttonStyle(.borderless)
-                                .foregroundStyle(.secondary)
+                                .foregroundStyle(Color.textSecondary)
                             }
 
                             if authService.isLoading {
                                 HStack {
                                     ProgressView().scaleEffect(0.7)
                                     Text(L10n.verifying(lang))
-                                        .foregroundStyle(.secondary)
+                                        .foregroundStyle(Color.textSecondary)
                                 }
                             }
                         } else {
                             // Step 1: Enter email
                             Text(L10n.emailLoginPrompt(lang))
                                 .font(FacioFont.caption)
-                                .foregroundStyle(.secondary)
+                                .foregroundStyle(Color.textSecondary)
 
                             LabeledField(L10n.email(lang)) {
                                 TextField(L10n.emailPlaceholder(lang), text: $email)
@@ -123,7 +123,7 @@ struct SyncSettingsView: View {
                                 HStack {
                                     ProgressView().scaleEffect(0.7)
                                     Text(L10n.sendingCode(lang))
-                                        .foregroundStyle(.secondary)
+                                        .foregroundStyle(Color.textSecondary)
                                 }
                             }
                         }
@@ -143,14 +143,14 @@ struct SyncSettingsView: View {
                             HStack {
                                 ProgressView().scaleEffect(0.7)
                                 Text(L10n.syncing(lang))
-                                    .foregroundStyle(.secondary)
+                                    .foregroundStyle(Color.textSecondary)
                             }
                         }
 
                         if let lastSync = syncService.lastSyncDate {
                             HStack {
                                 Text(L10n.lastSync(lang))
-                                    .foregroundStyle(.secondary)
+                                    .foregroundStyle(Color.textSecondary)
                                 Spacer()
                                 Text(lastSync.formattedDate(for: lang))
                             }
@@ -245,7 +245,7 @@ struct SyncSettingsView: View {
                                 .buttonStyle(.borderless)
                             }
                             .font(FacioFont.caption)
-                            .foregroundStyle(.secondary)
+                            .foregroundStyle(Color.textSecondary)
                         }
                     }
                 }

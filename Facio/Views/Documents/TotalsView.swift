@@ -63,11 +63,11 @@ struct TotalsView: View {
         HStack {
             Text(label)
                 .font(isDetail ? FacioFont.caption : FacioFont.body)
-                .foregroundStyle(isDetail ? .secondary : .primary)
+                .foregroundStyle(isDetail ? Color.textSecondary : Color.textPrimary)
             Spacer()
             Text(value)
                 .font(isDetail ? FacioFont.metaValue : FacioFont.amount)
-                .foregroundStyle(isDetail ? .secondary : .primary)
+                .foregroundStyle(isDetail ? Color.textSecondary : Color.textPrimary)
         }
     }
 }

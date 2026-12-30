@@ -17,9 +17,9 @@ struct PaymentSettingsView: View {
                     if company.bankAccounts.isEmpty {
                         HStack {
                             Image(systemName: "info.circle")
-                                .foregroundStyle(.secondary)
+                                .foregroundStyle(Color.textSecondary)
                             Text(L10n.noBankAccountConfiguredShort(lang))
-                                .foregroundStyle(.secondary)
+                                .foregroundStyle(Color.textSecondary)
                         }
                         .padding(.vertical, FacioLayout.space4)
                     }
@@ -42,9 +42,9 @@ struct PaymentSettingsView: View {
                     if company.wallets.isEmpty {
                         HStack {
                             Image(systemName: "info.circle")
-                                .foregroundStyle(.secondary)
+                                .foregroundStyle(Color.textSecondary)
                             Text(L10n.noWalletConfiguredShort(lang))
-                                .foregroundStyle(.secondary)
+                                .foregroundStyle(Color.textSecondary)
                         }
                         .padding(.vertical, FacioLayout.space4)
                     }
