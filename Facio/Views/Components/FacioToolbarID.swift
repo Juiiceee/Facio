@@ -19,20 +19,14 @@ enum FacioToolbarID {
     static let shellPrivacy = "facio.shell.privacy"
     static let shellLock = "facio.shell.lock"
 
-    // Colonne liste — un par section listable.
-    static let documentsNew = "facio.documents.new"
-    static let clientsNew = "facio.clients.new"
-    static let timesheetsNew = "facio.timesheets.new"
-
     // Colonne détail.
-    static let editorActions = "facio.editor.actions"
+    static let editorInspector = "facio.editor.inspector"
     static let timesheetInvoice = "facio.timesheet.invoice"
 
     /// Tous les identifiants déclarés. Toute nouvelle entrée doit figurer ici :
     /// c'est cette liste que la régression contrôle.
     static let all: [String] = [
         shellNew, shellPalette, shellPrivacy, shellLock,
-        documentsNew, clientsNew, timesheetsNew,
-        editorActions, timesheetInvoice,
+        editorInspector, timesheetInvoice,
     ]
 }

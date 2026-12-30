@@ -39,6 +39,7 @@ struct ContentView: View {
     /// Entrée « Toute l'activité » en tête de la liste des périodes : c'est
     /// l'agrégation qui vivait dans une seconde section de la barre latérale.
     @State private var timeShowsAllActivity = false
+    @State private var showNewPeriod = false
 
     private var lang: AppLanguage { dataStore.companyInfo.langueParDefaut }
 
@@ -191,10 +192,37 @@ struct ContentView: View {
             } label: {
                 Label(L10n.quickCreateClient(lang), systemImage: "person.crop.circle.badge.plus")
             }
+            Button {
+                newPeriod()
+            } label: {
+                Label(L10n.newPeriod(lang), systemImage: "clock.badge")
+            }
         } label: {
-            Label(L10n.new(lang), systemImage: "plus")
+            Label(newItemTitle, systemImage: "plus")
+        } primaryAction: {
+            newItem()
         }
-        .help(L10n.new(lang))
+        .help(newItemTitle)
+    }
+
+    /// Le clic direct sur « + » crée ce que liste la section affichée ; la
+    /// flèche ouvre le menu complet. Un seul « + », partout à la même place.
+    private var newItemTitle: String {
+        switch selectedSection {
+        case .ventes: salesType == .devis ? L10n.quickCreateQuote(lang) : L10n.quickCreateInvoice(lang)
+        case .clients: L10n.quickCreateClient(lang)
+        case .temps: L10n.newPeriod(lang)
+        case .dashboard, .parametres, .none: L10n.quickCreateInvoice(lang)
+        }
+    }
+
+    private func newItem() {
+        switch selectedSection {
+        case .ventes: newDocument(salesType)
+        case .clients: newClient()
+        case .temps: newPeriod()
+        case .dashboard, .parametres, .none: newDocument(.facture)
+        }
     }
 
     private var commandPaletteButton: some View {
@@ -302,7 +330,7 @@ struct ContentView: View {
 
             Divider()
 
-            TimesheetListView(selectedTimesheetId: $selectedTimesheetId) { invoice in
+            TimesheetListView(selectedTimesheetId: $selectedTimesheetId, showNewPeriod: $showNewPeriod) { invoice in
                 openInvoice(invoice)
             }
         }
@@ -402,6 +430,11 @@ struct ContentView: View {
     private func newDocument(_ type: DocumentType) {
         let document = dataStore.createDocument(type: type)
         openDocument(document)
+    }
+
+    private func newPeriod() {
+        selectedSection = .temps
+        showNewPeriod = true
     }
 
     private func newClient() {

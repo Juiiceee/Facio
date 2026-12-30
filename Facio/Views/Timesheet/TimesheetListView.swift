@@ -9,10 +9,11 @@ private enum NewTimesheetPeriodMode: String, CaseIterable, Identifiable {
 
 struct TimesheetListView: View {
     @Binding var selectedTimesheetId: UUID?
+    /// Demandé par le « + » de la barre d'outils ou par l'état vide.
+    @Binding var showNewPeriod: Bool
     var onOpenInvoice: (Document) -> Void = { _ in }
 
     @Environment(DataStore.self) private var dataStore
-    @State private var showNewPeriod = false
     @State private var timesheetPendingDeletion: TimesheetPeriod?
     @State private var showInvoiceDetailOptions = false
     @State private var newPeriodMode: NewTimesheetPeriodMode = .month
@@ -119,17 +120,11 @@ struct TimesheetListView: View {
         }
         .id(timesheets.count)
         .navigationTitle(L10n.sidebarTime(lang))
-        .toolbar {
-            ToolbarItem(id: FacioToolbarID.timesheetsNew, placement: .primaryAction) {
-                Button {
-                    presentNewPeriod()
-                } label: {
-                    Label(L10n.newPeriod(lang), systemImage: "plus")
-                }
-                .popover(isPresented: $showNewPeriod) {
-                    newPeriodPopover
-                }
-            }
+        .onChange(of: showNewPeriod, initial: true) { _, isShown in
+            if isShown { resetNewPeriodDraft() }
+        }
+        .sheet(isPresented: $showNewPeriod) {
+            newPeriodSheet
         }
         .confirmationDialog(
             L10n.invoiceDetailMode(lang),
@@ -181,16 +176,15 @@ struct TimesheetListView: View {
                     message: L10n.clickToCreatePeriod(lang)
                 ) {
                     FacioButton(L10n.newPeriod(lang), systemImage: "plus") {
-                        presentNewPeriod()
+                        showNewPeriod = true
                     }
                 }
             }
         }
     }
 
-    /// Réinitialise le brouillon de période (mois courant) puis ouvre le popover.
-    /// Partagé entre le bouton de toolbar et le CTA de l'état vide.
-    private func presentNewPeriod() {
+    /// Réinitialise le brouillon de période (mois courant) à chaque ouverture.
+    private func resetNewPeriodDraft() {
         let cal = Calendar.current
         let now = Date()
         newPeriodMode = .month
@@ -199,12 +193,11 @@ struct TimesheetListView: View {
         selectedStartDate = now
         selectedEndDate = now
         selectedClientId = nil
-        showNewPeriod = true
     }
 
-    // MARK: - Popover nouvelle periode
+    // MARK: - Feuille nouvelle periode
 
-    private var newPeriodPopover: some View {
+    private var newPeriodSheet: some View {
         VStack(spacing: FacioLayout.space16) {
             Text(L10n.newPeriod(lang))
                 .font(FacioFont.sectionTitle)
@@ -299,7 +292,7 @@ struct TimesheetListView: View {
             }
         }
         .padding(FacioLayout.space20)
-        // Largeur souple : le popover se resserre sur les petites fenêtres.
+        // Largeur souple : la feuille se resserre sur les petites fenêtres.
         .frame(minWidth: 360, idealWidth: 400, maxWidth: 440)
     }
 
