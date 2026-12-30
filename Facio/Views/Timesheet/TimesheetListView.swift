@@ -357,7 +357,7 @@ private struct TimesheetRowView: View {
         let heuresSup = timesheet.totalHeuresSupCrossPeriod(adjacentHours: adjacentHours)
         let brut = timesheet.totalBrutCrossPeriod(adjacentHours: adjacentHours)
 
-        FacioListRow(tone: timesheet.hasGeneratedInvoice ? .intentSuccess : .intentWarning) {
+        FacioListRow {
             VStack(alignment: .leading, spacing: FacioLayout.space4) {
                 HStack {
                     Text(timesheet.periodLabel(for: lang))
@@ -371,11 +371,11 @@ private struct TimesheetRowView: View {
                             .foregroundStyle(Color.textSecondary)
                     }
                 }
+                Text(timesheet.clientDisplayName.isEmpty ? L10n.noClient(lang) : timesheet.clientDisplayName)
+                    .font(FacioFont.caption)
+                    .foregroundStyle(timesheet.clientDisplayName.isEmpty ? Color.textTertiary : Color.textSecondary)
+                    .lineLimit(1)
                 HStack(spacing: FacioLayout.space8) {
-                    Text(timesheet.clientDisplayName.isEmpty ? L10n.noClient(lang) : timesheet.clientDisplayName)
-                        .font(FacioFont.caption)
-                        .foregroundStyle(timesheet.clientDisplayName.isEmpty ? Color.textTertiary : Color.textSecondary)
-                        .lineLimit(1)
                     Text("\(heuresMois.formatted2Decimals(for: numberFormat))h")
                         .font(FacioFont.metaValue)
                         .foregroundStyle(Color.textSecondary)

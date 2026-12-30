@@ -298,7 +298,7 @@ struct ClientRow: View {
     private var lang: AppLanguage { dataStore.companyInfo.langueParDefaut }
 
     var body: some View {
-        FacioListRow(tone: Color.appPrimary(from: dataStore.companyInfo)) {
+        FacioListRow {
             VStack(alignment: .leading, spacing: FacioLayout.space2) {
                 Text(client.displayName.isEmpty ? L10n.noClient(lang) : client.displayName)
                     .fontWeight(.medium)
@@ -408,27 +408,21 @@ struct ClientDetailView: View {
     }
 
     private var clientMetrics: some View {
-        LazyVGrid(columns: [
-            GridItem(.adaptive(minimum: 160, maximum: 260))
-        ], spacing: FacioLayout.space12) {
-            MetricTile(
-                title: L10n.clientRevenue(lang),
-                value: privacy.format(totalInvoiced, dataStore.companyInfo.deviseComptable, lang: numberFormat),
-                systemImage: "doc.text",
-                intent: .info
-            )
-            MetricTile(
-                title: L10n.clientPaid(lang),
-                value: privacy.format(totalPaid, dataStore.companyInfo.deviseComptable, lang: numberFormat),
-                systemImage: "checkmark.circle",
-                intent: .success
-            )
-            MetricTile(
-                title: L10n.recentWork(lang),
-                value: "\(relatedDocuments.count)",
-                systemImage: "clock.arrow.circlepath",
-                intent: .warning
-            )
+        SectionPanel {
+            MetricGrid {
+                MetricTile(
+                    title: L10n.clientRevenue(lang),
+                    value: privacy.format(totalInvoiced, dataStore.companyInfo.deviseComptable, lang: numberFormat)
+                )
+                MetricTile(
+                    title: L10n.clientPaid(lang),
+                    value: privacy.format(totalPaid, dataStore.companyInfo.deviseComptable, lang: numberFormat)
+                )
+                MetricTile(
+                    title: L10n.recentWork(lang),
+                    value: "\(relatedDocuments.count)"
+                )
+            }
         }
     }
 
@@ -521,7 +515,7 @@ struct ClientDetailView: View {
     }
 
     private func documentTimelineRow(_ document: Document) -> some View {
-        FacioListRow(tone: timelineRowTone(for: document)) {
+        FacioListRow {
             HStack(spacing: FacioLayout.space12) {
                 Image(systemName: document.type == .facture ? "doc.text" : "doc.text.magnifyingglass")
                     .foregroundStyle(Color.appPrimary(from: dataStore.companyInfo))
@@ -542,10 +536,6 @@ struct ClientDetailView: View {
                     .foregroundStyle(Color.textTertiary)
             }
         }
-    }
-
-    private func timelineRowTone(for document: Document) -> Color {
-        document.isOverdue ? .intentDanger : Color.statusColor(for: document.status)
     }
 
     private func documentMatchesClient(_ document: Document) -> Bool {

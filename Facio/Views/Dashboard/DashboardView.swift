@@ -154,44 +154,36 @@ struct DashboardView: View {
 
     /// Les chiffres clés.
     private var kpiSection: some View {
-                LazyVGrid(columns: [
-                    GridItem(.adaptive(minimum: 180, maximum: 300))
-                ], spacing: FacioLayout.space16) {
-                    MetricTile(
-                        title: L10n.revenueThisMonth(lang),
-                        value: privacy.format(caMoisEnCours.total, accountingCurrency, lang: numberFormat),
-                        subtitle: missingConversionSubtitle(caMoisEnCours)
-                            ?? L10n.basisCollected(lang, currency: accountingCurrency.rawValue),
-                        systemImage: "chart.line.uptrend.xyaxis",
-                        intent: .info
-                    )
-                    MetricTile(
-                        title: L10n.revenueThisYear(lang),
-                        value: privacy.format(caAnneeEnCours.total, accountingCurrency, lang: numberFormat),
-                        subtitle: missingConversionSubtitle(caAnneeEnCours)
-                            ?? L10n.basisCollected(lang, currency: accountingCurrency.rawValue),
-                        systemImage: "chart.bar.fill",
-                        intent: .info
-                    )
-                    MetricTile(
-                        title: L10n.pending(lang),
-                        value: privacy.format(montantEnAttente.total, accountingCurrency, lang: numberFormat),
-                        subtitle: pendingSubtitle,
-                        systemImage: "clock.fill",
-                        intent: .warning
-                    )
-                    // « Devis en cours » comptait exactement le même filtre que
-                    // le groupe « Devis à relancer » juste dessous : le même
-                    // ensemble, montré deux fois sous deux noms. La TVA
-                    // collectée, elle, a une échéance.
-                    MetricTile(
-                        title: L10n.vatCollected(lang, quarter: RevenueSeriesService.quarterNumber(of: Date())),
-                        value: privacy.format(vatCollectedThisQuarter, accountingCurrency, lang: numberFormat),
-                        subtitle: L10n.basisCollected(lang, currency: accountingCurrency.rawValue),
-                        systemImage: "percent",
-                        intent: .warning
-                    )
-                }
+        SectionPanel {
+            MetricGrid {
+                MetricTile(
+                    title: L10n.revenueThisMonth(lang),
+                    value: privacy.format(caMoisEnCours.total, accountingCurrency, lang: numberFormat),
+                    subtitle: missingConversionSubtitle(caMoisEnCours)
+                        ?? L10n.basisCollected(lang, currency: accountingCurrency.rawValue)
+                )
+                MetricTile(
+                    title: L10n.revenueThisYear(lang),
+                    value: privacy.format(caAnneeEnCours.total, accountingCurrency, lang: numberFormat),
+                    subtitle: missingConversionSubtitle(caAnneeEnCours)
+                        ?? L10n.basisCollected(lang, currency: accountingCurrency.rawValue)
+                )
+                MetricTile(
+                    title: L10n.pending(lang),
+                    value: privacy.format(montantEnAttente.total, accountingCurrency, lang: numberFormat),
+                    subtitle: pendingSubtitle
+                )
+                // « Devis en cours » comptait exactement le même filtre que
+                // le groupe « Devis à relancer » juste dessous : le même
+                // ensemble, montré deux fois sous deux noms. La TVA
+                // collectée, elle, a une échéance.
+                MetricTile(
+                    title: L10n.vatCollected(lang, quarter: RevenueSeriesService.quarterNumber(of: Date())),
+                    value: privacy.format(vatCollectedThisQuarter, accountingCurrency, lang: numberFormat),
+                    subtitle: L10n.basisCollected(lang, currency: accountingCurrency.rawValue)
+                )
+            }
+        }
     }
 
     /// Les douze derniers mois d'encaissements.
@@ -296,7 +288,7 @@ struct DashboardView: View {
                                 selectedMonth = nil
                                 onSelectDocument(row.document)
                             } label: {
-                                FacioListRow(tone: Color.statusColor(for: row.document.status)) {
+                                FacioListRow {
                                     VStack(alignment: .leading, spacing: FacioLayout.space2) {
                                         Text(row.document.number)
                                             .fontWeight(.medium)
@@ -340,9 +332,7 @@ struct DashboardView: View {
 
     private var recentSection: some View {
         SectionPanel(L10n.recentWork(lang), systemImage: "clock.arrow.circlepath") {
-            LazyVGrid(columns: [
-                GridItem(.adaptive(minimum: 320, maximum: 520), alignment: .top)
-            ], spacing: FacioLayout.space16) {
+            HStack(alignment: .top, spacing: FacioLayout.space16) {
                 recentDocumentList(title: L10n.latestInvoices(lang), empty: L10n.noInvoicesYet(lang), documents: Array(factures.prefix(5)))
                 recentDocumentList(title: L10n.latestQuotes(lang), empty: L10n.noQuotesYet(lang), documents: Array(devis.prefix(5)))
             }
@@ -373,6 +363,7 @@ struct DashboardView: View {
                 Label(title, systemImage: icon)
                     .font(FacioFont.subsectionTitle)
                     .foregroundStyle(tone.color)
+                    .padding(.leading, FacioLayout.rowPadding)
                 ForEach(documents.prefix(4)) { doc in
                     Button {
                         onSelectDocument(doc)
@@ -396,6 +387,7 @@ struct DashboardView: View {
                 Label(title, systemImage: icon)
                     .font(FacioFont.subsectionTitle)
                     .foregroundStyle(tone.color)
+                    .padding(.leading, FacioLayout.rowPadding)
                 ForEach(timesheets.prefix(4)) { timesheet in
                     Button {
                         onSelectTimesheet(timesheet)
@@ -414,12 +406,10 @@ struct DashboardView: View {
 
     private func recentDocumentList(title: String, empty: String, documents: [Document]) -> some View {
         VStack(alignment: .leading, spacing: FacioLayout.space10) {
-            // Le titre s'aligne sur le TEXTE des lignes, pas sur le bord du
-            // panneau : une ligne commence par son filet de 3 pt puis son
-            // gouttière, le titre était donc décalé de la colonne qu'il coiffe.
+            // Le titre s'aligne sur le TEXTE des lignes, pas sur le bord du panneau.
             Text(title)
                 .font(FacioFont.sectionTitle)
-                .padding(.leading, FacioLayout.rowPadding + FacioLayout.space12 + 3)
+                .padding(.leading, FacioLayout.rowPadding)
             if documents.isEmpty {
                 FacioEmptyState(title: empty, systemImage: "tray")
                     .frame(maxWidth: .infinity, minHeight: 120)
@@ -428,7 +418,7 @@ struct DashboardView: View {
                     Button {
                         onSelectDocument(doc)
                     } label: {
-                        documentRow(doc)
+                        recentDocumentRow(doc)
                     }
                     .buttonStyle(.plain)
                 }
@@ -437,8 +427,37 @@ struct DashboardView: View {
         .frame(maxWidth: .infinity, alignment: .topLeading)
     }
 
+    /// Deux colonnes côte à côte : une ligne unique n'y laissait au numéro que
+    /// la place de « F… ».
+    private func recentDocumentRow(_ doc: Document) -> some View {
+        FacioListRow {
+            VStack(alignment: .leading, spacing: FacioLayout.space4) {
+                HStack(spacing: FacioLayout.space8) {
+                    Text(doc.number)
+                        .fontWeight(.medium)
+                        .lineLimit(1)
+                        .truncationMode(.middle)
+                    Spacer(minLength: 0)
+                    MoneyText(amount: doc.totalTTC, currency: doc.currency, lang: numberFormat)
+                        .font(FacioFont.amount)
+                        .lineLimit(1)
+                        .layoutPriority(1)
+                }
+                HStack(spacing: FacioLayout.space8) {
+                    Text(doc.clientNom)
+                        .font(FacioFont.caption)
+                        .foregroundStyle(Color.textSecondary)
+                        .lineLimit(1)
+                    Spacer(minLength: 0)
+                    StatusBadge(status: doc.status, isOverdue: doc.isOverdue, paidViaInstallments: doc.isPaidViaInstallments)
+                        .fixedSize()
+                }
+            }
+        }
+    }
+
     private func documentRow(_ doc: Document) -> some View {
-        FacioListRow(tone: doc.isOverdue ? Color.intentDanger : Color.statusColor(for: doc.status)) {
+        FacioListRow {
             VStack(alignment: .leading) {
                 Text(doc.number)
                     .fontWeight(.medium)
@@ -479,7 +498,7 @@ struct DashboardView: View {
 
     private func timesheetRow(_ timesheet: TimesheetPeriod) -> some View {
         let hours = timesheet.totalHeuresDuMois().formatted2Decimals(for: numberFormat)
-        return FacioListRow(tone: Color.intentSuccess) {
+        return FacioListRow {
             VStack(alignment: .leading, spacing: FacioLayout.space2) {
                 Text(timesheet.periodLabel(for: lang))
                     .fontWeight(.medium)
@@ -495,7 +514,7 @@ struct DashboardView: View {
 
             Text("\(hours)h")
                 .font(FacioFont.amount)
-                .lineLimit(1)
+                .fixedSize()
             Image(systemName: "chevron.right")
                 .font(.caption)
                 .foregroundStyle(Color.textTertiary)
