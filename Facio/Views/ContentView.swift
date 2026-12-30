@@ -1,5 +1,25 @@
 import SwiftUI
 
+/// Ce que la barre de menus peut demander à la fenêtre active. Absent quand
+/// l'app est verrouillée ou sans fenêtre : les commandes se grisent.
+struct ShellActions {
+    let newDocument: (DocumentType) -> Void
+    let newClient: () -> Void
+    let show: (SidebarSection) -> Void
+    let openCommandPalette: () -> Void
+}
+
+private struct ShellActionsKey: FocusedValueKey {
+    typealias Value = ShellActions
+}
+
+extension FocusedValues {
+    var shellActions: ShellActions? {
+        get { self[ShellActionsKey.self] }
+        set { self[ShellActionsKey.self] = newValue }
+    }
+}
+
 struct ContentView: View {
     @Environment(DataStore.self) private var dataStore
     @Environment(PrivacyMode.self) private var privacy
@@ -66,6 +86,13 @@ struct ContentView: View {
                 .facioResponsiveContainer()
         }
         .navigationSplitViewStyle(.balanced)
+        // Rien derrière la palette ouverte : elle porte ses propres actions.
+        .focusedSceneValue(\.shellActions, showCommandPalette ? nil : ShellActions(
+            newDocument: { newDocument($0) },
+            newClient: { newClient() },
+            show: { selectedSection = $0 },
+            openCommandPalette: { showCommandPalette = true }
+        ))
         .facioToastHost()
         // Les erreurs de persistance (risque de perte de données, chemin de
         // backup à noter) sont persistantes : bannière pilotée par l'état —
@@ -176,7 +203,7 @@ struct ContentView: View {
         } label: {
             Label(L10n.commandPaletteTitle(lang), systemImage: "magnifyingglass")
         }
-        .keyboardShortcut("k", modifiers: .command)
+        // ⌘K est porté par le menu Présentation (ShellCommands).
         .help(L10n.commandPaletteTitle(lang))
     }
 
@@ -192,7 +219,7 @@ struct ContentView: View {
                 systemImage: privacy.hideAmounts ? "eye.slash" : "eye"
             )
         }
-        .keyboardShortcut("h", modifiers: [.command, .shift])
+        // ⇧⌘H est porté par le menu Présentation (ShellCommands).
         .help(privacy.hideAmounts ? L10n.privacyShow(lang) : L10n.privacyHide(lang))
     }
 
