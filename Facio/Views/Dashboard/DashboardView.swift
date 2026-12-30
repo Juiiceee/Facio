@@ -114,6 +114,26 @@ struct DashboardView: View {
     }
 
     var body: some View {
+        Group {
+            // Sans document ni période, le tableau de bord n'aurait que des
+            // zéros à montrer : il guide vers la première facture.
+            if dataStore.documents.isEmpty && dataStore.timesheets.isEmpty {
+                GettingStartedView {
+                    onSelectDocument(dataStore.createDocument(type: .facture))
+                }
+            } else {
+                dashboard
+            }
+        }
+        .sheet(item: Binding(
+            get: { selectedMonth.map(MonthSelection.init(start:)) },
+            set: { selectedMonth = $0?.start }
+        )) { selection in
+            monthCollectionsSheet(selection.start)
+        }
+    }
+
+    private var dashboard: some View {
         ScrollView {
             VStack(alignment: .leading, spacing: FacioLayout.sectionSpacing) {
                 dashboardHeader
@@ -125,12 +145,6 @@ struct DashboardView: View {
                 }
             }
             .padding(FacioLayout.screenPadding)
-        }
-        .sheet(item: Binding(
-            get: { selectedMonth.map(MonthSelection.init(start:)) },
-            set: { selectedMonth = $0?.start }
-        )) { selection in
-            monthCollectionsSheet(selection.start)
         }
     }
 

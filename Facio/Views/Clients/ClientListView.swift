@@ -374,7 +374,7 @@ struct ClientDetailView: View {
                 clientHeader
                 clientMetrics
                 quickActions
-                informationSection
+                ClientInformationSection(client: client)
                 timelineSection
             }
             .frame(maxWidth: FacioLayout.formMaxWidth)
@@ -448,51 +448,6 @@ struct ClientDetailView: View {
         }
     }
 
-    private var informationSection: some View {
-        SectionPanel(L10n.information(lang), systemImage: "person.text.rectangle") {
-            VStack(alignment: .leading, spacing: FacioLayout.space12) {
-                LabeledField(L10n.name(lang)) {
-                    TextField(L10n.name(lang), text: Bindable(client).nom)
-                        .facioField()
-                }
-                LabeledField(L10n.address(lang)) {
-                    TextField(L10n.address(lang), text: Bindable(client).adresse)
-                        .facioField()
-                }
-                HStack(spacing: FacioLayout.space12) {
-                    LabeledField(L10n.postalCode(lang)) {
-                        TextField(L10n.postalCode(lang), text: Bindable(client).codePostal)
-                            .facioField()
-                    }
-                    .frame(maxWidth: 140)
-
-                    LabeledField(L10n.city(lang)) {
-                        TextField(L10n.city(lang), text: Bindable(client).ville)
-                            .facioField()
-                    }
-                }
-                LabeledField(L10n.email(lang)) {
-                    TextField(L10n.email(lang), text: Bindable(client).email)
-                        .facioField()
-                }
-                HStack(spacing: FacioLayout.space12) {
-                    LabeledField(L10n.siret(lang)) {
-                        TextField(L10n.clientSiretPlaceholder(lang), text: Bindable(client).siret)
-                            .facioField()
-                    }
-                    LabeledField(L10n.vatNumber(lang)) {
-                        TextField(L10n.clientTvaPlaceholder(lang), text: Bindable(client).tva)
-                            .facioField()
-                    }
-                    LabeledField(L10n.apeCode(lang)) {
-                        TextField(L10n.apeCode(lang), text: Bindable(client).ape)
-                            .facioField()
-                    }
-                }
-            }
-        }
-    }
-
     private var timelineSection: some View {
         SectionPanel(L10n.clientTimeline(lang), systemImage: "timeline.selection") {
             if relatedDocuments.isEmpty {
@@ -542,4 +497,60 @@ struct ClientDetailView: View {
         client.matches(document)
     }
 
+}
+
+// MARK: - Formulaire
+
+/// Coordonnées d'un client, partagées par sa fiche et l'accueil.
+struct ClientInformationSection: View {
+    var client: ClientInfo
+
+    @Environment(DataStore.self) private var dataStore
+
+    private var lang: AppLanguage { dataStore.companyInfo.langueParDefaut }
+
+    var body: some View {
+        SectionPanel(L10n.information(lang), systemImage: "person.text.rectangle") {
+            VStack(alignment: .leading, spacing: FacioLayout.space12) {
+                LabeledField(L10n.name(lang)) {
+                    TextField(L10n.name(lang), text: Bindable(client).nom)
+                        .facioField()
+                }
+                LabeledField(L10n.address(lang)) {
+                    TextField(L10n.address(lang), text: Bindable(client).adresse)
+                        .facioField()
+                }
+                HStack(spacing: FacioLayout.space12) {
+                    LabeledField(L10n.postalCode(lang)) {
+                        TextField(L10n.postalCode(lang), text: Bindable(client).codePostal)
+                            .facioField()
+                    }
+                    .frame(maxWidth: 140)
+
+                    LabeledField(L10n.city(lang)) {
+                        TextField(L10n.city(lang), text: Bindable(client).ville)
+                            .facioField()
+                    }
+                }
+                LabeledField(L10n.email(lang)) {
+                    TextField(L10n.email(lang), text: Bindable(client).email)
+                        .facioField()
+                }
+                HStack(spacing: FacioLayout.space12) {
+                    LabeledField(L10n.siret(lang)) {
+                        TextField(L10n.clientSiretPlaceholder(lang), text: Bindable(client).siret)
+                            .facioField()
+                    }
+                    LabeledField(L10n.vatNumber(lang)) {
+                        TextField(L10n.clientTvaPlaceholder(lang), text: Bindable(client).tva)
+                            .facioField()
+                    }
+                    LabeledField(L10n.apeCode(lang)) {
+                        TextField(L10n.apeCode(lang), text: Bindable(client).ape)
+                            .facioField()
+                    }
+                }
+            }
+        }
+    }
 }

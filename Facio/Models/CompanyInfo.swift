@@ -228,6 +228,14 @@ final class CompanyInfo: Identifiable, Codable {
         return NSColor.fromHex(hex) ?? NSColor(srgbRed: 0x4A / 255.0, green: 0x7A / 255.0, blue: 0x2B / 255.0, alpha: 1.0)
     }
 
+    /// Mentions sans lesquelles une facture française n'est pas valide — et sans
+    /// lesquelles l'export Factur-X est refusé.
+    var missingLegalDetails: Int {
+        [nom, adresse, siret]
+            .filter { $0.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty }
+            .count
+    }
+
     var langueParDefaut: AppLanguage {
         get { AppLanguage(rawValue: langueParDefautRawValue) ?? .fr }
         set { langueParDefautRawValue = newValue.rawValue }

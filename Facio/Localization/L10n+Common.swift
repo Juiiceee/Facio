@@ -77,9 +77,33 @@ extension L10n {
     // Alertes app
     static func firstLaunchTitle(_ l: AppLanguage) -> String { l == .fr ? "Bienvenue sur Facio !" : "Welcome to Facio!" }
     static func firstLaunchMessage(_ l: AppLanguage) -> String {
-        l == .fr ? "Vous pouvez supprimer le fichier DMG de vos téléchargements, Facio est installé."
-        : "You can delete the DMG file from Downloads. Facio is installed."
+        l == .fr ? "Quelques étapes pour envoyer votre première facture, à faire maintenant ou plus tard."
+        : "A few steps to send your first invoice, now or later."
     }
+    static func startCompanyTitle(_ l: AppLanguage) -> String { l == .fr ? "Votre entreprise" : "Your company" }
+    static func startCompanyHint(_ l: AppLanguage) -> String {
+        l == .fr ? "Nom, adresse et SIRET, obligatoires sur vos factures." : "Name, address and SIRET, required on your invoices."
+    }
+    static func startPaymentTitle(_ l: AppLanguage) -> String { l == .fr ? "Vos coordonnées de paiement" : "Your payment details" }
+    static func startPaymentHint(_ l: AppLanguage) -> String {
+        l == .fr ? "L'IBAN ou le wallet où vos clients vous paient." : "The IBAN or wallet where your clients pay you."
+    }
+    static func startClientTitle(_ l: AppLanguage) -> String { l == .fr ? "Votre premier client" : "Your first client" }
+    static func startClientHint(_ l: AppLanguage) -> String {
+        l == .fr ? "Ses coordonnées seront reprises sur ses factures et devis." : "Their details are reused on their invoices and quotes."
+    }
+    static func startInvoiceTitle(_ l: AppLanguage) -> String { l == .fr ? "Votre première facture" : "Your first invoice" }
+    static func startInvoiceHint(_ l: AppLanguage) -> String {
+        l == .fr ? "Elle reste en brouillon tant que vous ne l'envoyez pas." : "It stays a draft until you send it."
+    }
+    static func startFillIn(_ l: AppLanguage) -> String { l == .fr ? "Renseigner" : "Fill in" }
+    static func startEdit(_ l: AppLanguage) -> String { l == .fr ? "Modifier" : "Edit" }
+    static func startStepDone(_ l: AppLanguage) -> String { l == .fr ? "Fait" : "Done" }
+    static func startStepCount(_ l: AppLanguage, step: Int, total: Int) -> String {
+        l == .fr ? "Étape \(step) sur \(total)" : "Step \(step) of \(total)"
+    }
+    static func startNext(_ l: AppLanguage) -> String { l == .fr ? "Suivant" : "Next" }
+    static func startBackToSteps(_ l: AppLanguage) -> String { l == .fr ? "Retour aux étapes" : "Back to steps" }
     static func updateAvailableTitle(_ l: AppLanguage) -> String { l == .fr ? "Nouvelle version disponible" : "New version available" }
     static func updateAvailableMessage(_ l: AppLanguage, version: String) -> String {
         l == .fr ? "Facio \(version) est disponible. Téléchargez la dernière version sur GitHub."
