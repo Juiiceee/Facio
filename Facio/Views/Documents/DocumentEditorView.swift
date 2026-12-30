@@ -220,10 +220,18 @@ struct DocumentEditorView: View {
         VStack(alignment: .leading, spacing: FacioLayout.space12) {
             heroIdentity
 
-            HStack(alignment: .bottom, spacing: FacioLayout.space16) {
-                heroTotal
-                Spacer()
-                heroActions
+            // Le bouton principal ne se comprime pas : faute de place à côté du
+            // total, il passe dessous plutôt que de se réduire à son icône.
+            ViewThatFits(in: .horizontal) {
+                HStack(alignment: .bottom, spacing: FacioLayout.space16) {
+                    heroTotal
+                    Spacer()
+                    heroActions
+                }
+                VStack(alignment: .leading, spacing: FacioLayout.space12) {
+                    heroTotal
+                    heroActions
+                }
             }
         }
     }
@@ -746,7 +754,9 @@ struct DocumentEditorView: View {
     private var deviseSection: some View {
         VStack(alignment: .leading, spacing: FacioLayout.space12) {
             subsectionHeader(L10n.currencyPayment(lang))
-            HStack(spacing: FacioLayout.space24) {
+            // Côte à côte, les deux menus demandent 508 pt : à la taille minimale
+            // de la fenêtre, ils poussaient tout l'éditeur hors de l'écran.
+            AdaptiveStack(hSpacing: FacioLayout.space24) {
                 CurrencyPicker(selection: Binding(
                     get: { document.currency },
                     set: {

@@ -104,6 +104,8 @@ struct LineItemRowView: View {
                         .foregroundStyle(.secondary)
                     totalTTCText(for: currentLigne)
                 }
+                .lineLimit(1)
+                .minimumScaleFactor(0.75)
             }
         }
     }
@@ -224,6 +226,10 @@ struct LineItemRowView: View {
                 .contentShape(Rectangle())
         }
         .menuStyle(.borderlessButton)
+        .menuIndicator(.hidden)
+        // La largeur se pose sur le MENU : posée sur l'icône seule, il s'étirait
+        // et décalait toutes les colonnes par rapport à l'en-tête.
+        .frame(width: LineItemColumns.actions)
         .help(L10n.businessActions(lang))
     }
 

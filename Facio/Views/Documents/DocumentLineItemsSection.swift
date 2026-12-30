@@ -56,7 +56,7 @@ struct DocumentLineItemsSection: View {
             Text(L10n.unitPrice(lang))
                 .frame(width: LineItemColumns.unitPrice, alignment: .trailing)
             Text(L10n.vatLabel(lang))
-                .frame(width: LineItemColumns.vat, alignment: .center)
+                .frame(width: LineItemColumns.vat, alignment: .trailing)
             Text(L10n.totalHTLabel(lang))
                 .frame(width: LineItemColumns.totalHT, alignment: .trailing)
             Text(L10n.totalTTCLabel(lang))
@@ -77,7 +77,7 @@ struct DocumentLineItemsSection: View {
             Text(L10n.unitPrice(lang))
                 .frame(width: LineItemColumns.compactUnitPrice, alignment: .trailing)
             Text(L10n.vatLabel(lang))
-                .frame(width: LineItemColumns.compactVat, alignment: .center)
+                .frame(width: LineItemColumns.compactVat, alignment: .trailing)
             Spacer()
             Text(L10n.totalTTCLabel(lang))
         }
@@ -168,6 +168,7 @@ struct DocumentLineItemsSection: View {
                     Label(L10n.favoriteService(lang), systemImage: "star.fill")
                 }
                 .menuStyle(.borderlessButton)
+                .fixedSize()
             }
         }
     }
