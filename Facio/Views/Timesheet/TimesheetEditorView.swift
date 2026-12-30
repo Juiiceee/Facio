@@ -655,7 +655,12 @@ struct TimesheetEditorView: View {
                 }
             }
             // 4 décimales : le coefficient par défaut est 0,756.
-            DecimalField(placeholder: placeholder, value: value, maximumFractionDigits: 4)
+            DecimalField(
+                placeholder: numberFormat == .fr ? placeholder : placeholder.replacingOccurrences(of: ",", with: "."),
+                value: value,
+                maximumFractionDigits: 4,
+                format: numberFormat
+            )
                 .density(.regular)
                 .facioFieldName(label)
         }

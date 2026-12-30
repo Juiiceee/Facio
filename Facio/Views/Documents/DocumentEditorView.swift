@@ -57,6 +57,8 @@ struct DocumentEditorView: View {
     }
 
     private func saveDocument() {
+        saveTask?.cancel()
+        saveTask = nil
         dataStore.documentUpdated(document)
     }
 
@@ -119,9 +121,10 @@ struct DocumentEditorView: View {
         // L'enregistrement est différé de 500 ms ; si la vue disparaît entre
         // deux (verrouillage de l'app, changement de section), la tâche est
         // annulée et la dernière frappe ne serait jamais écrite sur disque.
+        // Sans frappe en attente, on n'écrit rien : quitter une facture ne la
+        // marque pas comme modifiée.
         .onDisappear {
-            saveTask?.cancel()
-            saveDocument()
+            if saveTask != nil { saveDocument() }
         }
         .sheet(isPresented: $showClientPicker) {
             ClientPickerSheet(clients: clients) { client in
@@ -885,7 +888,8 @@ struct DocumentEditorView: View {
                                         saveDocument()
                                     }
                                 ),
-                                maximumFractionDigits: 8
+                                maximumFractionDigits: 8,
+                                format: dataStore.companyInfo.formatNombre
                             )
                             .density(.regular)
                             .frame(maxWidth: 140)

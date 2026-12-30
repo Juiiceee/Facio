@@ -23,6 +23,9 @@ struct TimeField: View {
     var focusRequest: TimeFieldFocusRequest? = nil
 
     @State private var text: String = ""
+    /// Dernier texte affiché ou déjà traité : un texte différent vient d'une
+    /// frappe, seul cas où le champ écrit dans `value` (comme `DecimalField`).
+    @State private var handledText: String = ""
     @State private var validationError: String?
     @FocusState private var isFocused: Bool
 
@@ -40,19 +43,15 @@ struct TimeField: View {
             .onAppear {
                 syncTextFromValue()
             }
+            .onChange(of: text) { commitTyping() }
             .onChange(of: isFocused) {
                 if !isFocused {
-                    applyValue()
+                    finishEditing()
                 } else {
                     validationError = nil
                 }
             }
-            .onChange(of: mode) {
-                validationError = nil
-                if !isFocused {
-                    syncTextFromValue()
-                }
-            }
+            .onChange(of: mode) { syncTextFromValue() }
             .onChange(of: value) {
                 if !isFocused {
                     syncTextFromValue()
@@ -63,36 +62,37 @@ struct TimeField: View {
                 isFocused = true
             }
             .onSubmit {
-                applyValue()
+                finishEditing()
             }
     }
 
     private func syncTextFromValue() {
-        text = value == 0 ? "" : formatForDisplay(value)
+        validationError = nil
+        handledText = value == 0 ? "" : formatForDisplay(value)
+        text = handledText
     }
 
-    private func applyValue() {
-        let trimmed = text.trimmingCharacters(in: .whitespacesAndNewlines)
+    /// Enregistre chaque frappe valide : changer de période en cours de saisie
+    /// ne perd rien.
+    private func commitTyping() {
+        guard text != handledText else { return }
+        let typed = TimesheetHourInputParser.typedValue(text, shown: handledText, mode: mode)
+        handledText = text
+        validationError = nil
+        if let typed, typed != value { value = typed }
+    }
 
-        guard !trimmed.isEmpty else {
-            value = 0
-            text = ""
-            validationError = nil
-            return
-        }
-
-        let decimal = TimesheetHourInputParser.parse(trimmed, mode: mode)
-
-        guard let decimal else {
+    /// Fin de saisie : reformate ou signale l'erreur, mais n'écrit rien.
+    /// L'affichage est arrondi (7,33 pour 7 h 20) : le relire modifiait les
+    /// heures d'un champ simplement traversé.
+    private func finishEditing() {
+        guard TimesheetHourInputParser.parse(text, mode: mode) != nil else {
             validationError = mode == .decimal
                 ? L10n.hourInputInvalidDecimal(lang)
                 : L10n.hourInputInvalidTime(lang)
             return
         }
-
-        value = decimal
-        text = formatForDisplay(decimal)
-        validationError = nil
+        syncTextFromValue()
     }
 
     private func formatForDisplay(_ d: Decimal) -> String {

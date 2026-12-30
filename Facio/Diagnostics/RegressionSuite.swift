@@ -102,6 +102,8 @@ enum FacioRegressionSuite {
     private static let cases: [RegressionCase] = [
         RegressionCase(name: "decimal hour input keeps decimal fractions", run: decimalHourInputKeepsDecimalFractions),
         RegressionCase(name: "decimal input is read whole or rejected", run: decimalInputIsReadWholeOrRejected),
+        RegressionCase(name: "hour field left untouched keeps full precision", run: hourFieldLeftUntouchedKeepsFullPrecision),
+        RegressionCase(name: "english thousands are read as thousands in rates", run: englishThousandsAreReadAsThousandsInRates),
         RegressionCase(name: "time hour input requires explicit time syntax for minutes", run: timeHourInputRequiresExplicitTimeSyntaxForMinutes),
         RegressionCase(name: "hour input formatting matches selected mode and language", run: hourInputFormattingMatchesSelectedModeAndLanguage),
         RegressionCase(name: "hour input placeholder stays empty", run: hourInputPlaceholderStaysEmpty),
@@ -1590,6 +1592,30 @@ enum FacioRegressionSuite {
         let longData = PDFGenerator(document: long, company: company).generate()
         let longDoc = try require(PDFDocument(data: longData), "long invoice PDF should parse")
         try expect(longDoc.pageCount >= 2, "a 60-line invoice should span at least 2 pages, got \(longDoc.pageCount)")
+    }
+
+    /// 7 h 20 s'affiche « 7,33 » : relire cet affichage ferait perdre des heures.
+    private static func hourFieldLeftUntouchedKeepsFullPrecision() throws {
+        let stored = try require(TimesheetHourInputParser.parse("7h20", mode: .time), "7h20 should parse")
+        for mode in TimesheetHourInputMode.allCases {
+            let shown = TimesheetHourInputParser.format(stored, mode: mode, lang: .fr)
+            try expect(
+                TimesheetHourInputParser.typedValue(shown, shown: shown, mode: mode) == nil,
+                "an untouched hour field must not write its rounded text back"
+            )
+        }
+        try expectDecimal(TimesheetHourInputParser.typedValue("7,5", shown: "7,33", mode: .decimal), equals: "7.5")
+        try expectDecimal(TimesheetHourInputParser.typedValue("", shown: "7,33", mode: .decimal), equals: "0")
+        try expect(
+            TimesheetHourInputParser.typedValue("7:", shown: "7", mode: .time) == nil,
+            "an unfinished duration must not be written"
+        )
+    }
+
+    private static func englishThousandsAreReadAsThousandsInRates() throws {
+        try expectDecimal(DecimalInputParser.parse("1,200", format: .en, maximumFractionDigits: 4), equals: "1200")
+        try expectDecimal(DecimalInputParser.parse("81.25", format: .en, maximumFractionDigits: 4), equals: "81.25")
+        try expectDecimal(DecimalInputParser.parse("1,200", format: .fr, maximumFractionDigits: 4), equals: "1.2")
     }
 
     private static func decimalHourInputKeepsDecimalFractions() throws {

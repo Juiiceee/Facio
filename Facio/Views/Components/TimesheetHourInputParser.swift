@@ -13,6 +13,12 @@ enum TimesheetHourInputParser {
         }
     }
 
+    /// La valeur tapée, ou `nil` si le texte est encore celui affiché ou s'il est
+    /// invalide. L'affichage est arrondi : le relire changerait la valeur.
+    static func typedValue(_ text: String, shown: String, mode: TimesheetHourInputMode) -> Decimal? {
+        text == shown ? nil : parse(text, mode: mode)
+    }
+
     static func format(_ value: Decimal, mode: TimesheetHourInputMode, lang: AppLanguage) -> String {
         switch mode {
         case .decimal:

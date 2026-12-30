@@ -240,6 +240,9 @@ struct ClientDetailPane: View {
                     onSelectDocument: onSelectDocument,
                     onCreateDocument: createDocument
                 )
+                // Sans identité propre, passer d'un client à l'autre changeait
+                // tous les champs suivis et enregistrait le second comme modifié.
+                .id(client.id)
             } else {
                 FacioEmptyState(
                     title: L10n.noClientSelected(lang),

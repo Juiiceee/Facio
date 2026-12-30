@@ -107,9 +107,9 @@ private struct PrestationRow: View {
                         }
                     ),
                     // Une prestation peut être tarifée en crypto.
-                    maximumFractionDigits: 8
+                    maximumFractionDigits: 8,
+                    format: numberFormat
                 )
-                .format(numberFormat)
                 .frame(width: 80)
 
                 Picker(L10n.vatLabel(lang), selection: Binding(
