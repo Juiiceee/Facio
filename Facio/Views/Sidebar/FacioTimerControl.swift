@@ -20,6 +20,7 @@ struct FacioTimerControl: View {
     var onOpen: () -> Void
 
     @Environment(DataStore.self) private var dataStore
+    @Environment(ToastCenter.self) private var toastCenter
 
     private var lang: AppLanguage { dataStore.companyInfo.langueParDefaut }
 
@@ -41,22 +42,69 @@ struct FacioTimerControl: View {
 
     /// Une invitation sobre — pas « 00:00:00 » en 28 pt, qui faisait du zéro
     /// l'élément le plus fort de l'écran.
+    ///
+    /// Une entrée de minuteur appartient à une période, donc à un client. Avec
+    /// une seule période en cours, le clic démarre ; avec plusieurs, il demande
+    /// pour qui ; sans aucune, il mène là où on en crée une.
+    @ViewBuilder
     private var idle: some View {
-        Button(action: onOpen) {
-            HStack(spacing: FacioLayout.space8) {
-                Image(systemName: "timer")
-                    .font(FacioFont.label)
-                    .foregroundStyle(Color.textTertiary)
-                Text(L10n.timerIdleInvitation(lang))
-                    .font(FacioFont.label)
-                    .foregroundStyle(Color.textTertiary)
-                    .lineLimit(1)
-                Spacer(minLength: 0)
+        let periods = startablePeriods
+        if periods.count > 1 {
+            Menu {
+                ForEach(periods) { period in
+                    Button(name(of: period)) { start(in: period) }
+                }
+            } label: {
+                idleLabel
             }
-            .contentShape(Rectangle())
+            .menuStyle(.button)
+            .buttonStyle(.plain)
+            .menuIndicator(.hidden)
+            .accessibilityLabel(L10n.timerIdleInvitation(lang))
+        } else {
+            Button {
+                if let period = periods.first {
+                    start(in: period)
+                } else {
+                    onOpen()
+                    toastCenter.show(L10n.timerNeedsPeriod(lang), tone: .info)
+                }
+            } label: {
+                idleLabel
+            }
+            .buttonStyle(.plain)
+            .accessibilityLabel(L10n.timerIdleInvitation(lang))
         }
-        .buttonStyle(.plain)
-        .accessibilityLabel(L10n.timerIdleInvitation(lang))
+    }
+
+    private var idleLabel: some View {
+        HStack(spacing: FacioLayout.space8) {
+            Image(systemName: "timer")
+                .font(FacioFont.label)
+                .foregroundStyle(Color.textTertiary)
+            Text(L10n.timerIdleInvitation(lang))
+                .font(FacioFont.label)
+                .foregroundStyle(Color.textTertiary)
+                .lineLimit(1)
+            Spacer(minLength: 0)
+        }
+        .contentShape(Rectangle())
+    }
+
+    /// Les périodes non facturées qui couvrent aujourd'hui.
+    private var startablePeriods: [TimesheetPeriod] {
+        let today = TimeEntry.dateString(for: Date())
+        return dataStore.timesheets.filter { !$0.hasGeneratedInvoice && $0.isBillableDateString(today) }
+    }
+
+    private func name(of period: TimesheetPeriod) -> String {
+        let client = period.clientDisplayName
+        let label = period.periodLabel(for: lang)
+        return client.isEmpty ? label : "\(client) — \(label)"
+    }
+
+    private func start(in period: TimesheetPeriod) {
+        _ = dataStore.startTimeEntry(in: period, projectName: "", taskName: "", notes: "")
     }
 
     // MARK: En cours
