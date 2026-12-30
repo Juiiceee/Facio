@@ -1278,6 +1278,9 @@ enum FacioRegressionSuite {
         // « Relancer » est une action, pas un changement d'état : elle ne doit
         // pas prétendre en être un.
         try expect(DocumentTransition.remind.target == nil, "a reminder must not change the status")
+
+        // Un envoi hors email (courrier, portail) doit rester possible.
+        try expect(DocumentStatusFlow.secondary(for: .brouillon, isOverdue: false).contains(.markSent), "a draft can be marked as sent without an email")
     }
 
     /// Le taux de TVA d'une ligne est libre : il était figé sur le barème
