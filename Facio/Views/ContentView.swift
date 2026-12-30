@@ -388,6 +388,11 @@ struct ContentView: View {
                 selectedSection = .temps
                 timeShowsAllActivity = false
                 selectedTimesheetId = timesheet.id
+            } onOpenSettings: { tab in
+                selectedSection = .parametres
+                selectedSettingsTab = tab
+            } onNewClient: {
+                newClient()
             }
         case .parametres:
             SettingsInlineView(selectedTab: $selectedSettingsTab)

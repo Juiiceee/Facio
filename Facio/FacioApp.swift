@@ -11,7 +11,6 @@ struct FacioApp: App {
     @State private var toastCenter = ToastCenter()
     @State private var privacyMode = PrivacyMode()
     @State private var appLock = AppLock()
-    @State private var showFirstLaunch = false
 
     init() {
         #if FACIO_REGRESSION_TESTS
@@ -59,13 +58,6 @@ struct FacioApp: App {
                 .environment(\.facioAccent, Color.accent(from: dataStore.companyInfo))
                 .tint(Color.appPrimary(from: dataStore.companyInfo))
                 .frame(minWidth: FacioLayout.windowMinWidth, minHeight: FacioLayout.windowMinHeight)
-                .alert(L10n.firstLaunchTitle(lang), isPresented: $showFirstLaunch) {
-                    Button(L10n.understood(lang)) {
-                        UserDefaults.standard.set(true, forKey: "facio_has_launched")
-                    }
-                } message: {
-                    Text(L10n.firstLaunchMessage(lang))
-                }
                 .alert(
                     L10n.updateAvailableTitle(lang),
                     isPresented: Binding(
@@ -84,9 +76,6 @@ struct FacioApp: App {
                     authService.language = lang
                     syncService.language = lang
                     appLock.start()
-                    if !UserDefaults.standard.bool(forKey: "facio_has_launched") {
-                        showFirstLaunch = true
-                    }
                     dataStore.syncService = syncService
                     syncService.authService = authService
 

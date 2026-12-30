@@ -6,6 +6,8 @@ struct DashboardView: View {
 
     var onSelectDocument: (Document) -> Void = { _ in }
     var onSelectTimesheet: (TimesheetPeriod) -> Void = { _ in }
+    var onOpenSettings: (Int) -> Void = { _ in }
+    var onNewClient: () -> Void = {}
 
     @Environment(DataStore.self) private var dataStore
     @Environment(PrivacyMode.self) private var privacy
@@ -116,12 +118,22 @@ struct DashboardView: View {
     var body: some View {
         ScrollView {
             VStack(alignment: .leading, spacing: FacioLayout.sectionSpacing) {
-                dashboardHeader
+                // Sans document ni période, le tableau de bord n'aurait que des
+                // zéros à montrer : il guide vers la première facture.
+                if dataStore.documents.isEmpty && dataStore.timesheets.isEmpty {
+                    GettingStartedView(
+                        onOpenSettings: onOpenSettings,
+                        onNewClient: onNewClient,
+                        onNewInvoice: { onSelectDocument(dataStore.createDocument(type: .facture)) }
+                    )
+                } else {
+                    dashboardHeader
 
-                // L'ORDRE VIENT DES RÉGLAGES. L'écran imposait le même à tout
-                // le monde ; ce qu'on ouvre le matin dépend du métier.
-                ForEach(dataStore.companyInfo.visibleDashboardSections) { section in
-                    dashboardSection(section)
+                    // L'ORDRE VIENT DES RÉGLAGES. L'écran imposait le même à tout
+                    // le monde ; ce qu'on ouvre le matin dépend du métier.
+                    ForEach(dataStore.companyInfo.visibleDashboardSections) { section in
+                        dashboardSection(section)
+                    }
                 }
             }
             .padding(FacioLayout.screenPadding)

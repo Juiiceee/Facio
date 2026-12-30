@@ -184,22 +184,12 @@ struct SidebarView: View {
             guard count > 0 else { return nil }
             return (count, .info, L10n.sidebarToBillBadge(lang, count: count))
         case .parametres:
-            let count = missingLegalDetails
+            let count = dataStore.companyInfo.missingLegalDetails
             guard count > 0 else { return nil }
             return (count, .warning, L10n.sidebarSettingsBadge(lang, count: count))
         case .dashboard, .clients:
             return nil
         }
-    }
-
-    /// Mentions sans lesquelles une facture française n'est pas valide — et sans
-    /// lesquelles l'export Factur-X est refusé, aujourd'hui seulement au moment
-    /// de l'export, par une alerte.
-    private var missingLegalDetails: Int {
-        let company = dataStore.companyInfo
-        return [company.nom, company.adresse, company.siret]
-            .filter { $0.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty }
-            .count
     }
 
     // MARK: Sync
