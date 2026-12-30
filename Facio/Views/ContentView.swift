@@ -318,7 +318,7 @@ struct ContentView: View {
         switch selectedSection {
         case .ventes:
             if let doc = selectedDocument {
-                DocumentEditorView(document: doc)
+                DocumentEditorView(document: doc, onOpenDocument: { openDocument($0) })
             } else {
                 FacioEmptyState(
                     title: L10n.noDocumentSelected(lang),

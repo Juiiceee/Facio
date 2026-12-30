@@ -2,6 +2,8 @@ import SwiftUI
 
 struct DocumentEditorView: View {
     var document: Document
+    /// Ouvrir un autre document — la facture tirée d'un devis.
+    var onOpenDocument: (Document) -> Void = { _ in }
 
     @Environment(DataStore.self) private var dataStore
 
@@ -299,7 +301,7 @@ struct DocumentEditorView: View {
     /// avec le hero.
     private var heroActions: some View {
         HStack(spacing: FacioLayout.space8) {
-            if let primary = DocumentStatusFlow.primary(for: document.status, isOverdue: document.isOverdue) {
+            if let primary = DocumentStatusFlow.primary(for: document.status, type: document.type, isOverdue: document.isOverdue) {
                 FacioButton(
                     primary.label(for: lang),
                     systemImage: primary.systemImage,
@@ -310,7 +312,7 @@ struct DocumentEditorView: View {
             }
 
             Menu {
-                ForEach(DocumentStatusFlow.secondary(for: document.status, isOverdue: document.isOverdue)) { transition in
+                ForEach(DocumentStatusFlow.secondary(for: document.status, type: document.type, isOverdue: document.isOverdue)) { transition in
                     Button(role: transition.isDestructive ? .destructive : nil) {
                         request(transition)
                     } label: {
@@ -383,6 +385,11 @@ struct DocumentEditorView: View {
         // l'état appelle.
         guard transition != .remind else {
             envoyerParEmail()
+            return
+        }
+
+        guard transition != .convertToInvoice else {
+            convertirEnFacture()
             return
         }
 
@@ -1046,6 +1053,8 @@ struct DocumentEditorView: View {
         )
         dataStore.addDocument(facture)
         reportCopyFailures(dataStore.duplicateAttachments(from: document, to: facture))
+        onOpenDocument(facture)
+        toastCenter.show(L10n.invoiceCreatedToast(lang, number: facture.number))
     }
 
     private func reportCopyFailures(_ result: (copied: Int, failed: Int)) {
