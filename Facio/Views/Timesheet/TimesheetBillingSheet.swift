@@ -108,7 +108,7 @@ struct TimesheetBillingSheet: View {
                 .font(FacioFont.fieldLabel)
                 .foregroundStyle(Color.textSecondary)
 
-            Picker("", selection: $source) {
+            Picker(L10n.billingSource(lang), selection: $source) {
                 ForEach(TimesheetBillingSource.allCases) { candidate in
                     Text(candidate.label(for: lang)).tag(candidate)
                 }
@@ -127,7 +127,7 @@ struct TimesheetBillingSheet: View {
 
             switch source {
             case .grid:
-                Picker("", selection: $detailMode) {
+                Picker(L10n.billingDetailLevel(lang), selection: $detailMode) {
                     ForEach(TimesheetInvoiceDetailMode.allCases) { mode in
                         Text(mode.label(for: lang)).tag(mode)
                     }
@@ -135,7 +135,7 @@ struct TimesheetBillingSheet: View {
                 .labelsHidden()
                 .pickerStyle(.segmented)
             case .timerEntries:
-                Picker("", selection: $grouping) {
+                Picker(L10n.billingDetailLevel(lang), selection: $grouping) {
                     Text(L10n.billingGroupingDetailed(lang)).tag(TimeEntryInvoiceGrouping.detailed)
                     Text(L10n.billingGroupingByProject(lang)).tag(TimeEntryInvoiceGrouping.byProject)
                     Text(L10n.billingGroupingSingleLine(lang)).tag(TimeEntryInvoiceGrouping.singleLine)

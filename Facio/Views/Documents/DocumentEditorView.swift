@@ -273,6 +273,7 @@ struct DocumentEditorView: View {
             .textFieldStyle(.plain)
             .lineLimit(1)
             .facioField(error: duplicateNumberError)
+            .facioFieldName(L10n.number(lang))
 
             Text(document.clientNom.isEmpty ? L10n.noClient(lang) : document.clientNom)
                 .font(FacioFont.screenSubtitle)
@@ -603,7 +604,7 @@ struct DocumentEditorView: View {
 
 
                 LabeledField(L10n.language(lang)) {
-                    Picker("", selection: Binding(
+                    Picker(L10n.language(lang), selection: Binding(
                         get: { document.langue },
                         set: { newLang in
                             document.langue = newLang
@@ -669,7 +670,7 @@ struct DocumentEditorView: View {
             } else {
                 ForEach(document.paiementsPartiels) { payment in
                     HStack(spacing: FacioLayout.space12) {
-                        DatePicker("", selection: paymentDateBinding(payment), displayedComponents: .date)
+                        DatePicker(L10n.paymentDate(lang), selection: paymentDateBinding(payment), displayedComponents: .date)
                             .labelsHidden()
                             .tint(.intentInfo)
                         HStack(spacing: FacioLayout.space8) {
@@ -680,6 +681,7 @@ struct DocumentEditorView: View {
                                 format: dataStore.companyInfo.formatNombre
                             )
                             .density(.regular)
+                            .facioFieldName(L10n.amount(lang))
                             .frame(maxWidth: 140)
                             Text(document.currency.label)
                                 .foregroundStyle(Color.textSecondary)
@@ -1025,6 +1027,7 @@ struct DocumentEditorView: View {
                 get: { document.notes },
                 set: { document.notes = $0; scheduleSave() }
             ))
+            .accessibilityLabel(L10n.notes(lang))
             .frame(minHeight: 60, maxHeight: 120)
             .font(FacioFont.body)
             .padding(FacioLayout.space4)

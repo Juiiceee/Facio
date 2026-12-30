@@ -121,6 +121,7 @@ struct LineItemRowView: View {
             }
         ))
         .facioField(density: .compact)
+        .facioFieldName(L10n.designationLabel(lang))
         .frame(maxWidth: .infinity)
     }
 
@@ -265,6 +266,7 @@ struct DecimalField: View {
 
     var body: some View {
         TextField(placeholder, text: $text)
+            .accessibilityLabel(placeholder)
             .multilineTextAlignment(.trailing)
             .focused($isFocused)
             .facioField(error: validationError, density: density)

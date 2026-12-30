@@ -260,7 +260,7 @@ struct ContentView: View {
 
     private var salesList: some View {
         VStack(spacing: 0) {
-            Picker("", selection: $salesType) {
+            Picker(L10n.sidebarSales(lang), selection: $salesType) {
                 Text(L10n.sidebarInvoices(lang)).tag(DocumentType.facture)
                 Text(L10n.sidebarQuotes(lang)).tag(DocumentType.devis)
             }

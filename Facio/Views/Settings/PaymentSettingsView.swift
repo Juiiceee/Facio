@@ -108,6 +108,7 @@ private struct BankAccountRow: View {
                         set: { setAccountValue(\.label, to: $0) }
                     ))
                     .facioField()
+                    .facioFieldName(L10n.accountName(lang))
                     .frame(maxWidth: 220)
 
                     TextField(L10n.bankNamePlaceholder(lang), text: Binding(
@@ -115,6 +116,7 @@ private struct BankAccountRow: View {
                         set: { setAccountValue(\.bankName, to: $0) }
                     ))
                     .facioField()
+                    .facioFieldName(L10n.bankName(lang))
 
                     Button {
                         company.bankAccounts.removeAll { $0.id == accountId }
@@ -226,6 +228,7 @@ private struct WalletRow: View {
                         }
                     ))
                     .facioField()
+                    .facioFieldName(L10n.walletName(lang))
                     .frame(maxWidth: 200)
 
                     Button {
@@ -249,6 +252,7 @@ private struct WalletRow: View {
                     }
                 ))
                 .facioField()
+                .facioFieldName(L10n.walletAddressPlaceholder(lang))
 
                 if walletAddress.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty {
                     HStack(spacing: FacioLayout.space6) {

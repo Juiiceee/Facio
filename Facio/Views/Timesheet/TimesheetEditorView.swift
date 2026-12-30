@@ -379,7 +379,7 @@ struct TimesheetEditorView: View {
                 .font(FacioFont.fieldLabel)
                 .foregroundStyle(Color.textSecondary)
 
-            Picker("", selection: $hourInputMode) {
+            Picker(L10n.hourInputMode(lang), selection: $hourInputMode) {
                 Text(L10n.hourInputDecimalMode(lang)).tag(TimesheetHourInputMode.decimal)
                 Text(L10n.hourInputTimeMode(lang)).tag(TimesheetHourInputMode.time)
             }
@@ -475,6 +475,9 @@ struct TimesheetEditorView: View {
                                 focusID: jour.id,
                                 focusRequest: hourFieldFocusRequest
                             )
+                            .facioFieldName(jour.date.formatted(
+                                .dateTime.weekday(.wide).day().month(.wide).locale(Locale(identifier: lang == .fr ? "fr_FR" : "en_US"))
+                            ))
                             .disabled(hasTimerEntries)
                             .help(hasTimerEntries ? L10n.hoursManagedByTimer(lang) : L10n.hourInputHelp(lang, mode: hourInputMode))
                             .opacity(estDansMois ? 1.0 : 0.5)
@@ -642,6 +645,7 @@ struct TimesheetEditorView: View {
             // 4 décimales : le coefficient par défaut est 0,756.
             DecimalField(placeholder: placeholder, value: value, maximumFractionDigits: 4)
                 .density(.regular)
+                .facioFieldName(label)
         }
     }
 
