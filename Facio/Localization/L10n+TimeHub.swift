@@ -19,10 +19,8 @@ extension L10n {
     static func periodMonth(_ l: AppLanguage) -> String { l == .fr ? "Mois" : "Month" }
     static func thisMonth(_ l: AppLanguage) -> String { l == .fr ? "Ce mois" : "This month" }
     static func billableTime(_ l: AppLanguage) -> String { l == .fr ? "Temps facturable" : "Billable time" }
-    static func nonBillableTime(_ l: AppLanguage) -> String { l == .fr ? "Temps non facturable" : "Non-billable time" }
     static func uninvoicedTime(_ l: AppLanguage) -> String { l == .fr ? "Temps non facturé" : "Uninvoiced time" }
     static func uninvoicedEntries(_ l: AppLanguage) -> String { l == .fr ? "Entrées non facturées" : "Uninvoiced entries" }
-    static func activeTasks(_ l: AppLanguage) -> String { l == .fr ? "Tâches en cours" : "Active tasks" }
     static func byClient(_ l: AppLanguage) -> String { l == .fr ? "Par client" : "By client" }
     static func byProject(_ l: AppLanguage) -> String { l == .fr ? "Par projet" : "By project" }
     static func toInvoice(_ l: AppLanguage) -> String { l == .fr ? "À facturer" : "To invoice" }

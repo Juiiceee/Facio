@@ -288,12 +288,9 @@ struct DocumentRowView: View {
     private var lang: AppLanguage { dataStore.companyInfo.langueParDefaut }
     private var dateFormat: AppLanguage { dataStore.companyInfo.formatDate }
     private var numberFormat: AppLanguage { dataStore.companyInfo.formatNombre }
-    private var rowTone: Color {
-        document.isOverdue ? Color.intentDanger : Color.statusColor(for: document.status)
-    }
 
     var body: some View {
-        FacioListRow(tone: rowTone) {
+        FacioListRow {
             // Une information par ligne : numéro, statut et date partageaient
             // la largeur avec le montant, et se coupaient tous (« Factur… »).
             VStack(alignment: .leading, spacing: FacioLayout.space4) {

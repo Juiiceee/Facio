@@ -142,11 +142,12 @@ struct TimesheetEditorView: View {
 
                 // Variante empilée : titre puis rangée stats + badge
                 VStack(alignment: .leading, spacing: FacioLayout.space10) {
-                    heroTitleBlock
-                    HStack(alignment: .center, spacing: FacioLayout.space16) {
-                        heroStatsRow(heures: heures, brut: brut, net: net)
+                    HStack(alignment: .top, spacing: FacioLayout.space16) {
+                        heroTitleBlock
+                        Spacer(minLength: 0)
                         heroInvoiceBadge
                     }
+                    heroStatsRow(heures: heures, brut: brut, net: net)
                 }
                 .frame(maxWidth: .infinity, alignment: .leading)
             }
@@ -182,6 +183,8 @@ struct TimesheetEditorView: View {
             Text(value)
                 .font(FacioFont.amountEmphasis)
         }
+        .lineLimit(1)
+        .fixedSize()
     }
 
     /// Badge facturé / non facturé du hero.
@@ -197,33 +200,40 @@ struct TimesheetEditorView: View {
             .clipShape(Capsule())
     }
 
+    @ViewBuilder
+    private var rangeDatePickers: some View {
+        DatePicker(L10n.startDate(lang), selection: $editedStartDate, displayedComponents: .date)
+            .datePickerStyle(.compact)
+            .fixedSize()
+        DatePicker(L10n.endDate(lang), selection: $editedEndDate, displayedComponents: .date)
+            .datePickerStyle(.compact)
+            .fixedSize()
+    }
+
+    private var rangeUpdateButton: some View {
+        Button {
+            requestRangeUpdate()
+        } label: {
+            Label(L10n.updatePeriodDates(lang), systemImage: "calendar.badge.clock")
+        }
+        .buttonStyle(.facio(.primary))
+        .fixedSize()
+        .disabled(!rangeDraftHasChanges || rangeDraftOverlaps)
+    }
+
     private var periodRangeSection: some View {
         SectionPanel(L10n.periodDates(lang), systemImage: "calendar") {
             VStack(alignment: .leading, spacing: FacioLayout.space10) {
-                HStack(alignment: .center, spacing: FacioLayout.space12) {
-                    DatePicker(
-                        L10n.startDate(lang),
-                        selection: $editedStartDate,
-                        displayedComponents: .date
-                    )
-                    .datePickerStyle(.compact)
-
-                    DatePicker(
-                        L10n.endDate(lang),
-                        selection: $editedEndDate,
-                        displayedComponents: .date
-                    )
-                    .datePickerStyle(.compact)
-
-                    Spacer()
-
-                    Button {
-                        requestRangeUpdate()
-                    } label: {
-                        Label(L10n.updatePeriodDates(lang), systemImage: "calendar.badge.clock")
+                ViewThatFits(in: .horizontal) {
+                    HStack(spacing: FacioLayout.space12) {
+                        rangeDatePickers
+                        Spacer()
+                        rangeUpdateButton
                     }
-                    .buttonStyle(.facio(.primary))
-                    .disabled(!rangeDraftHasChanges || rangeDraftOverlaps)
+                    VStack(alignment: .leading, spacing: FacioLayout.space10) {
+                        HStack(spacing: FacioLayout.space12) { rangeDatePickers }
+                        rangeUpdateButton
+                    }
                 }
 
                 if rangeDraftOverlaps {
@@ -324,50 +334,28 @@ struct TimesheetEditorView: View {
         let net = brut * timesheet.coefficientNet
 
         return SectionPanel("\(L10n.summary(lang)) — \(timesheet.periodLabel(for: lang))", systemImage: "sum") {
-            LazyVGrid(columns: [
-                GridItem(.adaptive(minimum: 150, maximum: 230))
-            ], spacing: FacioLayout.space12) {
+            MetricGrid {
                 MetricTile(
                     title: L10n.totalHours(lang),
-                    value: "\(heuresMois.formatted2Decimals(for: numberFormat))h",
-                    systemImage: "clock",
-                    intent: .accent(from: dataStore.companyInfo)
+                    value: "\(heuresMois.formatted2Decimals(for: numberFormat))h"
                 )
                 MetricTile(
                     title: L10n.normalHours(lang),
                     value: "\(heuresNorm.formatted2Decimals(for: numberFormat))h",
-                    systemImage: "clock.badge.checkmark",
-                    intent: .info
+                    subtitle: "\(L10n.normalCost(lang)) : \(privacy.formatNumber(coutNorm, lang: numberFormat))"
                 )
                 MetricTile(
                     title: L10n.overtimeHours(lang),
                     value: "\(heuresSup.formatted2Decimals(for: numberFormat))h",
-                    systemImage: "clock.badge.exclamationmark",
-                    intent: heuresSup > 0 ? .warning : .neutral
-                )
-                MetricTile(
-                    title: L10n.normalCost(lang),
-                    value: privacy.formatNumber(coutNorm, lang: numberFormat),
-                    systemImage: "banknote",
-                    intent: .neutral
-                )
-                MetricTile(
-                    title: L10n.overtimeCost(lang),
-                    value: privacy.formatNumber(coutSup, lang: numberFormat),
-                    systemImage: "banknote",
-                    intent: .neutral
+                    subtitle: "\(L10n.overtimeCost(lang)) : \(privacy.formatNumber(coutSup, lang: numberFormat))"
                 )
                 MetricTile(
                     title: L10n.grossTotal(lang),
-                    value: privacy.formatNumber(brut, lang: numberFormat),
-                    systemImage: "sum",
-                    intent: .success
+                    value: privacy.formatNumber(brut, lang: numberFormat)
                 )
                 MetricTile(
                     title: L10n.netTotal(lang),
-                    value: privacy.formatNumber(net, lang: numberFormat),
-                    systemImage: "checkmark.seal",
-                    intent: .success
+                    value: privacy.formatNumber(net, lang: numberFormat)
                 )
             }
         }
@@ -549,6 +537,8 @@ struct TimesheetEditorView: View {
                 .fontWeight(.semibold)
                 .foregroundStyle(Color.intentSuccess)
         }
+        .lineLimit(1)
+        .fixedSize()
     }
 
     // MARK: - Parametres

@@ -116,21 +116,39 @@ struct TimeHubView: View {
                     billableFilterPicker
                     invoicedFilterPicker
                 }
+                // La valeur se lit seule (« Tous les clients ») ; le libellé
+                // reste annoncé par VoiceOver.
+                .labelsHidden()
 
                 // Recherche + ajout manuel : pleine largeur sous la grille de filtres.
-                HStack(spacing: FacioLayout.space10) {
-                    TextField(L10n.searchTimeHub(lang), text: $filters.searchText)
-                        .accessibilityLabel(L10n.searchTimeHub(lang))
-                        .facioField()
-
-                    Button {
-                        showManualEntrySheet = true
-                    } label: {
-                        Label(L10n.timeHubAddManualEntry(lang), systemImage: "plus")
+                ViewThatFits(in: .horizontal) {
+                    HStack(spacing: FacioLayout.space10) {
+                        searchField
+                        addEntryButton
+                    }
+                    VStack(alignment: .leading, spacing: FacioLayout.space10) {
+                        searchField
+                        addEntryButton
                     }
                 }
             }
         }
+    }
+
+    private var searchField: some View {
+        TextField(L10n.searchTimeHub(lang), text: $filters.searchText)
+            .accessibilityLabel(L10n.searchTimeHub(lang))
+            .facioField()
+            .frame(minWidth: 260)
+    }
+
+    private var addEntryButton: some View {
+        Button {
+            showManualEntrySheet = true
+        } label: {
+            Label(L10n.timeHubAddManualEntry(lang), systemImage: "plus")
+        }
+        .fixedSize()
     }
 
     /// Bloc titre + sous-titre de période, partagé entre les variantes du header.
@@ -161,12 +179,12 @@ struct TimeHubView: View {
         }
         .labelsHidden()
         .pickerStyle(.segmented)
-        .frame(width: 260)
+        .frame(width: 200)
     }
 
     /// Navigation temporelle précédent / aujourd'hui / suivant, partagée.
     private var periodNavigation: some View {
-        HStack(spacing: FacioLayout.space12) {
+        HStack(spacing: FacioLayout.space8) {
             Button {
                 anchorDate = periodMode.shiftedAnchor(from: anchorDate, value: -1)
             } label: {
@@ -177,6 +195,7 @@ struct TimeHubView: View {
             Button(L10n.today(lang)) {
                 anchorDate = Date()
             }
+            .fixedSize()
 
             Button {
                 anchorDate = periodMode.shiftedAnchor(from: anchorDate, value: 1)
@@ -217,44 +236,29 @@ struct TimeHubView: View {
     }
 
     private func statsGrid(stats: TimeHubStats) -> some View {
-        LazyVGrid(columns: [GridItem(.adaptive(minimum: 150, maximum: 230))], spacing: FacioLayout.space12) {
-            MetricTile(
-                title: periodMode == .day ? L10n.today(lang) : L10n.trackedTime(lang),
-                value: formatDuration(stats.totalSeconds),
-                systemImage: "clock",
-                intent: .info
-            )
-            MetricTile(
-                title: L10n.billableTime(lang),
-                value: formatDuration(stats.billableSeconds),
-                systemImage: "dollarsign.circle",
-                intent: .success
-            )
-            MetricTile(
-                title: L10n.estimatedAmount(lang),
-                value: privacy.format(stats.estimatedAmount, currency, lang: numberFormat),
-                systemImage: "banknote",
-                intent: .accent(from: dataStore.companyInfo)
-            )
-            MetricTile(
-                title: L10n.uninvoicedTime(lang),
-                value: formatDuration(stats.uninvoicedSeconds),
-                subtitle: L10n.entriesCount(lang, count: stats.entriesCount),
-                systemImage: "tray.full",
-                intent: .warning
-            )
-            MetricTile(
-                title: L10n.nonBillableTime(lang),
-                value: formatDuration(stats.nonBillableSeconds),
-                systemImage: "clock.badge.xmark",
-                intent: .neutral
-            )
-            MetricTile(
-                title: L10n.activeTasks(lang),
-                value: "\(stats.activeTasksCount)",
-                systemImage: "play.circle",
-                intent: .danger
-            )
+        SectionPanel {
+            MetricGrid {
+                MetricTile(
+                    title: periodMode == .day ? L10n.today(lang) : L10n.trackedTime(lang),
+                    value: formatDuration(stats.totalSeconds),
+                    subtitle: L10n.entriesCount(lang, count: stats.entriesCount)
+                )
+                MetricTile(
+                    title: L10n.billableTime(lang),
+                    value: formatDuration(stats.billableSeconds),
+                    subtitle: stats.nonBillableSeconds > 0
+                        ? "\(L10n.nonBillable(lang)) : \(formatDuration(stats.nonBillableSeconds))"
+                        : nil
+                )
+                MetricTile(
+                    title: L10n.uninvoicedTime(lang),
+                    value: formatDuration(stats.uninvoicedSeconds)
+                )
+                MetricTile(
+                    title: L10n.estimatedAmount(lang),
+                    value: privacy.format(stats.estimatedAmount, currency, lang: numberFormat)
+                )
+            }
         }
     }
 

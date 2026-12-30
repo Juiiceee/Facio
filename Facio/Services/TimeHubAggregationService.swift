@@ -100,7 +100,6 @@ struct TimeHubStats {
     var uninvoicedSeconds: Int = 0
     var estimatedAmount: Decimal = 0
     var entriesCount: Int = 0
-    var activeTasksCount: Int = 0
 }
 
 struct TimeHubDayGroup: Identifiable {
@@ -161,7 +160,6 @@ enum TimeHubAggregationService {
     static func stats(for contexts: [TimeHubEntryContext], now: Date) -> TimeHubStats {
         var stats = TimeHubStats()
         stats.entriesCount = contexts.count
-        stats.activeTasksCount = contexts.filter { $0.entry.isRunning }.count
 
         for context in contexts {
             let seconds = context.durationSeconds(at: now)

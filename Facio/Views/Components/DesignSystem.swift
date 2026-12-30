@@ -369,85 +369,73 @@ extension SectionPanel where Accessory == EmptyView {
     }
 }
 
+/// Chiffres clés alignés en colonnes, à poser dans UN panneau.
+struct MetricGrid<Content: View>: View {
+    @ViewBuilder let content: Content
+
+    var body: some View {
+        // Une rangée à colonnes égales si tout tient ; sinon la grille revient
+        // à la ligne. La largeur idéale fixe empêche une précision longue de
+        // décider seule du passage à la ligne.
+        Group(subviews: content) { tiles in
+            ViewThatFits(in: .horizontal) {
+                HStack(alignment: .top, spacing: FacioLayout.space24) {
+                    ForEach(tiles) { tile in
+                        tile.frame(minWidth: Self.tileWidth, idealWidth: Self.tileWidth, maxWidth: .infinity)
+                    }
+                }
+                LazyVGrid(
+                    columns: [GridItem(
+                        .adaptive(minimum: Self.tileWidth), spacing: FacioLayout.space24, alignment: .topLeading
+                    )],
+                    alignment: .leading,
+                    spacing: FacioLayout.space16
+                ) {
+                    ForEach(tiles) { $0 }
+                }
+            }
+        }
+    }
+
+    private static var tileWidth: CGFloat { 130 }
+}
+
+/// Un chiffre clé : libellé, valeur, précision. Ni carte, ni filet, ni icône :
+/// ils étaient les mêmes partout et ne disaient rien que le libellé ne dise.
 struct MetricTile: View {
     let title: String
     let value: String
     var subtitle: String?
-    let systemImage: String
-    /// La tuile prend une intention, plus une couleur nue : le filet et l'icône
-    /// sont des marques (valeur vive), la pastille d'icône un fond teinté.
-    /// Auparavant une seule couleur servait aux trois, dont un fond à 10 % d'un
-    /// aplat sombre — un gris sale.
-    let intent: FacioIntent
     /// Tendance optionnelle vs période précédente.
     var trend: MetricTrend?
-    // `emphasized` a disparu : la refonte typographique a fusionné `heroValue`
-    // et `metricValue` sur le même pas de 28 pt, le drapeau ne changeait donc
-    // plus rien — et aucune vue ne l'utilisait.
 
     var body: some View {
-        HStack(alignment: .top, spacing: FacioLayout.space12) {
-            RoundedRectangle(cornerRadius: FacioLayout.space4)
-                .fill(intent.glyph)
-                .frame(width: 3)
-                .padding(.vertical, FacioLayout.space4)
+        VStack(alignment: .leading, spacing: FacioLayout.space4) {
+            Text(title)
+                .font(FacioFont.secondary)
+                .foregroundStyle(Color.textSecondary)
+                .lineLimit(2)
 
-            VStack(alignment: .leading, spacing: FacioLayout.space8) {
-                // L'ICÔNE VIT SUR LA LIGNE DU TITRE, pas à côté de la tuile
-                // entière. Placée dans la rangée horizontale extérieure, elle
-                // amputait la largeur du montant sur toute la hauteur : la
-                // valeur ne disposait que de ~108 pt pour ~187 pt de texte, et
-                // « 22 895,00 € » s'affichait « 22 895… ». Ici elle ne prend sa
-                // largeur que sur la ligne du titre, et le montant dispose de
-                // toute la tuile.
-                HStack(alignment: .top, spacing: FacioLayout.space8) {
-                    Text(title)
-                        .font(FacioFont.secondary)
-                        .foregroundStyle(Color.textSecondary)
-                        .lineLimit(2)
+            Text(value)
+                .font(FacioFont.metric)
+                .foregroundStyle(Color.textPrimary)
+                .lineLimit(1)
+                // Un montant ne s'abrège pas : mieux vaut deux points de
+                // corps en moins qu'un chiffre remplacé par « … ».
+                .minimumScaleFactor(0.5)
+                .allowsTightening(true)
 
-                    Spacer(minLength: 0)
-
-                    Image(systemName: systemImage)
-                        .font(.title3)
-                        .foregroundStyle(intent.glyph)
-                        .frame(width: 30, height: 30)
-                        .background(intent.tint)
-                        .clipShape(RoundedRectangle(cornerRadius: FacioLayout.radiusMedium))
-                }
-
-                Text(value)
-                    .font(FacioFont.metric)
-                    .foregroundStyle(Color.textPrimary)
-                    .lineLimit(1)
-                    // Un montant ne s'abrège pas : mieux vaut deux points de
-                    // corps en moins qu'un chiffre remplacé par « … ».
-                    .minimumScaleFactor(0.5)
-                    .allowsTightening(true)
-                    .frame(maxWidth: .infinity, alignment: .leading)
-
-                if let trend {
-                    trend.label
-                } else if let subtitle, !subtitle.isEmpty {
-                    Text(subtitle)
-                        .font(FacioFont.label)
-                        .foregroundStyle(Color.textTertiary)
-                        .lineLimit(2)
-                        .minimumScaleFactor(0.85)
-                        .fixedSize(horizontal: false, vertical: true)
-                } else {
-                    Text(" ")
-                        .font(FacioFont.label)
-                        .lineLimit(2)
-                        .hidden()
-                }
+            if let trend {
+                trend.label
+            } else if let subtitle, !subtitle.isEmpty {
+                Text(subtitle)
+                    .font(FacioFont.label)
+                    .foregroundStyle(Color.textTertiary)
+                    .fixedSize(horizontal: false, vertical: true)
             }
         }
-        .padding(FacioLayout.tilePadding)
-        .frame(maxWidth: .infinity, minHeight: 128, maxHeight: 148, alignment: .topLeading)
-        .facioCardChrome(surface: .surfaceSunken)
-        // Le montant complet reste lisible à la souris même si la tuile est
-        // étroite au point de devoir réduire le corps.
+        .frame(maxWidth: .infinity, alignment: .topLeading)
+        .accessibilityElement(children: .combine)
         .help("\(title) : \(value)")
     }
 }
@@ -523,26 +511,15 @@ struct ActionTile: View {
 }
 
 struct FacioListRow<Content: View>: View {
-    var tone: Color = .primary
-    let content: Content
-
-    init(tone: Color = .textPrimary, @ViewBuilder content: () -> Content) {
-        self.tone = tone
-        self.content = content()
-    }
+    @ViewBuilder let content: Content
 
     var body: some View {
         HStack(spacing: FacioLayout.space12) {
-            // Le filet perdait 25 % d'opacité sur une surface non définie ; il
-            // porte maintenant sa couleur pleine sur un plan opaque.
-            RoundedRectangle(cornerRadius: FacioLayout.space4)
-                .fill(tone)
-                .frame(width: 3)
             content
         }
         .padding(FacioLayout.rowPadding)
         .frame(maxWidth: .infinity, alignment: .leading)
-        .facioHoverable(radius: FacioLayout.radiusMedium)
+        .facioHoverable(radius: FacioLayout.radiusMedium, resting: .clear)
     }
 }
 
