@@ -639,7 +639,8 @@ struct TimesheetEditorView: View {
                         .lineLimit(1)
                 }
             }
-            DecimalField(placeholder: placeholder, value: value)
+            // 4 décimales : le coefficient par défaut est 0,756.
+            DecimalField(placeholder: placeholder, value: value, maximumFractionDigits: 4)
                 .density(.regular)
         }
     }

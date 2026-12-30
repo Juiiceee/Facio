@@ -131,7 +131,9 @@ struct LineItemRowView: View {
                 set: { newVal in
                     if let i = safeIndex() { document.lignes[i].quantite = newVal; onUpdate() }
                 }
-            )
+            ),
+            // Le temps du minuteur donne des quantités comme 3,3333 h.
+            maximumFractionDigits: 4
         )
         .format(numberFormat)
     }
@@ -247,57 +249,63 @@ struct DecimalField: View {
     /// `.compact` par défaut (lignes de tableau) ; passer en `.regular` via
     /// `.density(.regular)` dans les formulaires.
     var density: FacioFieldDensity = .compact
+    @Environment(DataStore.self) private var dataStore
     @State private var text: String = ""
+    /// Dernier texte déjà traité. Un `text` différent vient donc d'une frappe :
+    /// c'est le SEUL cas où le champ a le droit d'écrire dans `value`.
+    @State private var handledText: String = ""
+    @State private var validationError: String?
     @FocusState private var isFocused: Bool
 
     var body: some View {
         TextField(placeholder, text: $text)
             .multilineTextAlignment(.trailing)
             .focused($isFocused)
-            .facioField(density: density)
-            .onAppear {
-                text = value == 0 ? "" : formatDecimal(value)
-            }
+            .facioField(error: validationError, density: density)
+            .onAppear { showValue() }
             // Resynchronise le texte quand la valeur liée change de l'extérieur —
             // typiquement quand SwiftUI réutilise cette vue pour un autre document
             // (l'éditeur de facture n'est pas recréé au changement de sélection).
-            // Sans ceci, le champ garderait la valeur du document précédent (et
-            // pourrait la réécrire sur le document courant). On n'écrase jamais une
-            // saisie en cours (champ focus).
-            .onChange(of: value) { _, newValue in
-                guard !isFocused else { return }
-                let formatted = newValue == 0 ? "" : formatDecimal(newValue)
-                if formatted != text { text = formatted }
+            // On n'écrase jamais une saisie en cours (champ focus).
+            .onChange(of: value) {
+                if !isFocused { showValue() }
             }
             // Commit à chaque frappe (sans reformater) : si la vue est détruite
             // pendant la saisie (bascule compact/large au franchissement du
             // breakpoint), aucune saisie n'est perdue.
-            .onChange(of: text) {
-                let cleaned = text.replacingOccurrences(of: ",", with: ".").trimmingCharacters(in: .whitespaces)
-                if let parsed = Decimal(string: cleaned) {
-                    value = parsed
-                } else if cleaned.isEmpty {
-                    value = 0
-                }
-            }
+            .onChange(of: text) { commitTyping() }
             .onChange(of: isFocused) {
-                if !isFocused {
-                    let cleaned = text.replacingOccurrences(of: ",", with: ".").trimmingCharacters(in: .whitespaces)
-                    if let parsed = Decimal(string: cleaned) {
-                        value = parsed
-                        text = formatDecimal(parsed)
-                    } else if text.isEmpty {
-                        value = 0
-                    }
-                }
+                if !isFocused { finishEditing() }
             }
-            .onSubmit {
-                let cleaned = text.replacingOccurrences(of: ",", with: ".").trimmingCharacters(in: .whitespaces)
-                if let parsed = Decimal(string: cleaned) {
-                    value = parsed
-                    text = formatDecimal(parsed)
-                }
-            }
+            .onSubmit { finishEditing() }
+    }
+
+    private func commitTyping() {
+        guard text != handledText else { return }
+        handledText = text
+        validationError = nil
+        if let parsed = parsedText, parsed != value { value = parsed }
+    }
+
+    /// Fin de saisie : reformate ou signale l'erreur, mais n'écrit rien —
+    /// chaque frappe valide est déjà enregistrée.
+    private func finishEditing() {
+        guard parsedText != nil else {
+            validationError = L10n.invalidNumber(dataStore.companyInfo.langueParDefaut)
+            return
+        }
+        // Un « 0 » tapé reste affiché, au lieu de redevenir un champ vide.
+        if value != 0 || text.isEmpty { showValue() }
+    }
+
+    private func showValue() {
+        validationError = nil
+        handledText = value == 0 ? "" : formatDecimal(value)
+        text = handledText
+    }
+
+    private var parsedText: Decimal? {
+        DecimalInputParser.parse(text, format: format, maximumFractionDigits: maximumFractionDigits)
     }
 
     func format(_ format: AppLanguage) -> Self {

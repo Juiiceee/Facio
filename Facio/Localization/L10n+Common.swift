@@ -20,6 +20,7 @@ extension L10n {
     static func understood(_ l: AppLanguage) -> String { l == .fr ? "Compris" : "Got it" }
 
     // Champs communs
+    static func invalidNumber(_ l: AppLanguage) -> String { l == .fr ? "Nombre invalide" : "Invalid number" }
     static func name(_ l: AppLanguage) -> String { l == .fr ? "Nom" : "Name" }
     static func address(_ l: AppLanguage) -> String { l == .fr ? "Adresse" : "Address" }
     static func postalCode(_ l: AppLanguage) -> String { l == .fr ? "Code postal" : "Postal code" }

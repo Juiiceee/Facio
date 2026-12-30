@@ -104,7 +104,9 @@ private struct PrestationRow: View {
                         set: { newVal in
                             if let i = safeIndex() { company.prestations[i].prixUnitaire = newVal; dataStore.companyUpdated() }
                         }
-                    )
+                    ),
+                    // Une prestation peut être tarifée en crypto.
+                    maximumFractionDigits: 8
                 )
                 .format(numberFormat)
                 .frame(width: 80)

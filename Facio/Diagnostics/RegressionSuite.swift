@@ -101,6 +101,7 @@ enum FacioRegressionSuite {
 
     private static let cases: [RegressionCase] = [
         RegressionCase(name: "decimal hour input keeps decimal fractions", run: decimalHourInputKeepsDecimalFractions),
+        RegressionCase(name: "decimal input is read whole or rejected", run: decimalInputIsReadWholeOrRejected),
         RegressionCase(name: "time hour input requires explicit time syntax for minutes", run: timeHourInputRequiresExplicitTimeSyntaxForMinutes),
         RegressionCase(name: "hour input formatting matches selected mode and language", run: hourInputFormattingMatchesSelectedModeAndLanguage),
         RegressionCase(name: "hour input placeholder stays empty", run: hourInputPlaceholderStaysEmpty),
@@ -1550,6 +1551,37 @@ enum FacioRegressionSuite {
         try expect(TimesheetHourInputParser.parse("6:30", mode: .decimal) == nil, "6:30 must be rejected in decimal mode")
         try expect(TimesheetHourInputParser.parse("6h30", mode: .decimal) == nil, "6h30 must be rejected in decimal mode")
         try expect(TimesheetHourInputParser.parse("6,5,1", mode: .decimal) == nil, "multiple separators must be rejected")
+    }
+
+    /// « 1 200,50 » était enregistré comme 1, sans erreur.
+    private static func decimalInputIsReadWholeOrRejected() throws {
+        func parse(_ text: String, _ format: AppLanguage = .fr, digits: Int = 2) -> Decimal? {
+            DecimalInputParser.parse(text, format: format, maximumFractionDigits: digits)
+        }
+
+        for text in ["1200,50", "1200.50", "1 200,50", "1\u{00A0}200,50", "1\u{202F}200,50", "1.200,50", "1,200.50"] {
+            try expectDecimal(parse(text), equals: "1200.5")
+            try expectDecimal(parse(text, .en), equals: "1200.5")
+        }
+        try expectDecimal(parse("1.234.567"), equals: "1234567")
+        try expectDecimal(parse(""), equals: "0")
+        try expectDecimal(parse(",5"), equals: "0.5")
+        try expectDecimal(parse("12,"), equals: "12")
+        try expectDecimal(parse("-50"), equals: "-50")
+
+        // Un séparateur seul suivi de trois chiffres dépend du format choisi.
+        try expectDecimal(parse("1,200", .en), equals: "1200")
+        try expectDecimal(parse("1,200", .fr), equals: "1.2")
+        try expectDecimal(parse("0,756", .en, digits: 4), equals: "0.756")
+
+        // La précision demandée par le champ est respectée.
+        try expectDecimal(parse("0,756", digits: 4), equals: "0.756")
+        try expectDecimal(parse("0,1845", digits: 8), equals: "0.1845")
+        try expectDecimal(parse("12,346"), equals: "12.35")
+
+        for text in ["abc", "12x", "1,2,3", "1.20,50", "1.2.3", "-", ",", "12 €"] {
+            try expect(parse(text) == nil, "\(text) must be rejected, not partially read")
+        }
     }
 
     private static func timeHourInputRequiresExplicitTimeSyntaxForMinutes() throws {
