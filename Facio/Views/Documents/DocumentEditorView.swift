@@ -105,9 +105,11 @@ struct DocumentEditorView: View {
                         .transition(.move(edge: .trailing).combined(with: .opacity))
                 }
             }
-            .overlay(alignment: .topTrailing) {
+            .toolbar {
                 if !usesSideInspector {
-                    inspectorToggle
+                    ToolbarItem(id: FacioToolbarID.editorInspector, placement: .primaryAction) {
+                        inspectorToggle
+                    }
                 }
             }
             .animation(FacioMotion.respecting(FacioMotion.state, reduceMotion: reduceMotion), value: usesSideInspector)
@@ -467,20 +469,15 @@ struct DocumentEditorView: View {
         return Button {
             showInspectorDrawer.toggle()
         } label: {
-            HStack(spacing: FacioLayout.space4) {
-                Image(systemName: remaining == 0 ? "checkmark.seal" : "exclamationmark.triangle")
-                Text(L10n.inspectorToggle(lang))
-                if remaining > 0 {
-                    Text("\(remaining)")
-                        .foregroundStyle(FacioIntent.warning.onTint)
-                        .padding(.horizontal, FacioLayout.space4)
-                        .background(FacioIntent.warning.tint)
-                        .clipShape(Capsule())
-                }
-            }
+            Label(
+                remaining == 0 ? L10n.inspectorToggle(lang) : "\(L10n.inspectorToggle(lang)) (\(remaining))",
+                systemImage: remaining == 0 ? "checkmark.seal" : "exclamationmark.triangle"
+            )
+            .labelStyle(.titleAndIcon)
         }
-        .buttonStyle(.facio(.secondary))
-        .padding(FacioLayout.space12)
+        .help(remaining == 0
+            ? L10n.documentReadyToSend(lang)
+            : L10n.readinessProgress(lang, remaining: remaining, total: readinessChecks.count))
     }
 
     private var documentInspector: some View {

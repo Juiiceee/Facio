@@ -163,15 +163,6 @@ struct DocumentListView: View {
         }
         .navigationTitle(documentType == .devis ? L10n.sidebarQuotes(lang) : L10n.sidebarInvoices(lang))
         .searchable(text: $searchText, prompt: L10n.searchByNumberOrClient(lang))
-        .toolbar {
-            ToolbarItem(id: FacioToolbarID.documentsNew, placement: .primaryAction) {
-                Button {
-                    creerDocument()
-                } label: {
-                    Label(L10n.new(lang), systemImage: "plus")
-                }
-            }
-        }
         .overlay {
             if documents.isEmpty {
                 emptyState
