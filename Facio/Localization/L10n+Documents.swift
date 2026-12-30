@@ -12,6 +12,7 @@ extension L10n {
     static func datesSection(_ l: AppLanguage) -> String { "Dates" }
     static func creationDate(_ l: AppLanguage) -> String { l == .fr ? "Date de création" : "Creation date" }
     static func dueDateLabel(_ l: AppLanguage) -> String { l == .fr ? "Date d'échéance" : "Due date" }
+    static func dueShort(_ l: AppLanguage, date: String) -> String { l == .fr ? "Éch. \(date)" : "Due \(date)" }
     static func paymentDate(_ l: AppLanguage) -> String { l == .fr ? "Date de paiement" : "Payment date" }
     static func amountPaid(_ l: AppLanguage) -> String { l == .fr ? "Montant payé" : "Amount paid" }
     static func remainingToPay(_ l: AppLanguage) -> String { l == .fr ? "Reste à payer" : "Remaining to pay" }

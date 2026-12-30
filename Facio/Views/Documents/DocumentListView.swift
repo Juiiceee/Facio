@@ -303,44 +303,42 @@ struct DocumentRowView: View {
 
     var body: some View {
         FacioListRow(tone: rowTone) {
-            VStack(alignment: .leading, spacing: 4) {
-                HStack(spacing: 8) {
+            // Une information par ligne : numéro, statut et date partageaient
+            // la largeur avec le montant, et se coupaient tous (« Factur… »).
+            VStack(alignment: .leading, spacing: FacioLayout.space4) {
+                HStack(spacing: FacioLayout.space8) {
                     Text(document.number)
                         .font(.headline)
                         .lineLimit(1)
-                    StatusBadge(status: document.status, isOverdue: document.isOverdue, paidViaInstallments: document.isPaidViaInstallments)
+                        .truncationMode(.middle)
+                    Spacer(minLength: 0)
+                    MoneyText(amount: document.totalTTC, currency: document.currency, lang: numberFormat)
+                        .font(FacioFont.amount)
+                        .lineLimit(1)
+                        .layoutPriority(1)
                 }
 
-                HStack(spacing: 6) {
-                    Text(document.clientNom.isEmpty ? L10n.noClient(lang) : document.clientNom)
-                        .font(.subheadline)
-                        .foregroundStyle(document.clientNom.isEmpty ? .tertiary : .secondary)
-                        .lineLimit(1)
-                    Text("•")
-                        .font(.subheadline)
-                        .foregroundStyle(.secondary)
+                Text(document.clientNom.isEmpty ? L10n.noClient(lang) : document.clientNom)
+                    .font(.subheadline)
+                    .foregroundStyle(document.clientNom.isEmpty ? .tertiary : .secondary)
+                    .lineLimit(1)
+
+                HStack(spacing: FacioLayout.space8) {
+                    StatusBadge(status: document.status, isOverdue: document.isOverdue, paidViaInstallments: document.isPaidViaInstallments)
+                    Spacer(minLength: 0)
                     Text(dateSummary)
                         .font(FacioFont.caption)
                         .foregroundStyle(.secondary)
                         .lineLimit(1)
                 }
             }
-            .layoutPriority(1)
-
-            Spacer(minLength: 8)
-
-            MoneyText(amount: document.totalTTC, currency: document.currency, lang: numberFormat)
-                .font(FacioFont.amount)
-                .lineLimit(1)
-                .minimumScaleFactor(0.75)
-                .frame(minWidth: 86, maxWidth: 120, alignment: .trailing)
         }
         .frame(maxWidth: .infinity, alignment: .leading)
     }
 
     private var dateSummary: String {
         if document.type == .facture && (document.status == .envoyee || document.status == .partiel || document.isOverdue) {
-            return "\(L10n.dueDateLabel(lang)): \(document.dateEcheance.formattedDate(for: dateFormat))"
+            return L10n.dueShort(lang, date: document.dateEcheance.formattedDate(for: dateFormat))
         }
         return document.dateCreation.formattedDate(for: dateFormat)
     }
