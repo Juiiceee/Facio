@@ -1,5 +1,45 @@
 # Changelog
 
+## [2.7.1](https://github.com/Juiiceee/Facio/compare/Facio-v2.7.0...Facio-v2.7.1) (2026-12-30)
+
+
+### Corrections de bugs
+
+* add app commands to the menu bar and localize it ([fcf2d10](https://github.com/Juiiceee/Facio/commit/fcf2d10cbf0be191d6a4413b3377285a96402048))
+* add app commands to the menu bar and localize it ([eeade4d](https://github.com/Juiiceee/Facio/commit/eeade4d6ca59cf4e5f60dba1d5c06389b3299975)), closes [#128](https://github.com/Juiiceee/Facio/issues/128)
+* guide the first launch towards the first invoice ([2f981a1](https://github.com/Juiiceee/Facio/commit/2f981a1e903b869020e2197bff0415807b75fc40))
+* guide the first launch towards the first invoice ([8609b9f](https://github.com/Juiiceee/Facio/commit/8609b9f2acc8ce40cb3c101dd5e40e5a1f620a2b)), closes [#149](https://github.com/Juiiceee/Facio/issues/149)
+* keep the document editor inside the minimum window ([66fdd12](https://github.com/Juiiceee/Facio/commit/66fdd129eeb6e7bf04b8a1cbb45c411a65fbc71a))
+* keep the document editor inside the minimum window ([1519126](https://github.com/Juiiceee/Facio/commit/1519126a07246d39559b9ff7f47db8fa08dad9cd)), closes [#133](https://github.com/Juiiceee/Facio/issues/133)
+* keep the first-launch steps on the same page ([7d515cc](https://github.com/Juiiceee/Facio/commit/7d515ccfa1fe414e743430ecb6869bd1fde83c6e))
+* let quotes convert to invoices instead of being paid ([eccb3ef](https://github.com/Juiiceee/Facio/commit/eccb3ef71070cd3c7fb68b520e0396a0b9e31a16))
+* let quotes convert to invoices instead of being paid ([d5e297c](https://github.com/Juiiceee/Facio/commit/d5e297ce8fdcea5e8f313ea2bddeff0c0ad05c73)), closes [#137](https://github.com/Juiiceee/Facio/issues/137)
+* make secondary text and chart bars readable ([0ae4b71](https://github.com/Juiiceee/Facio/commit/0ae4b71648a8f9ca9aa01f40e5e72f2980318a50))
+* make secondary text and chart bars readable ([40a60b0](https://github.com/Juiiceee/Facio/commit/40a60b0b20d925b540062c4ebbd0e0d760b380ac)), closes [#139](https://github.com/Juiiceee/Facio/issues/139)
+* make Send open the email and warn about incomplete documents ([af31784](https://github.com/Juiiceee/Facio/commit/af31784fc33d4181ac92ccc114a3b1a9af637ef7))
+* make Send open the email and warn about incomplete documents ([83249f3](https://github.com/Juiiceee/Facio/commit/83249f3f426d0e7864f5680e1ad678ee39a4ee0b)), closes [#135](https://github.com/Juiiceee/Facio/issues/135)
+* make the sales list readable ([c91806c](https://github.com/Juiiceee/Facio/commit/c91806c691a2fc7bc895856970847f18ea74de0e))
+* make the sales list readable ([0ed37f1](https://github.com/Juiiceee/Facio/commit/0ed37f1510005384f37d4bda50d645229051abd8)), closes [#126](https://github.com/Juiiceee/Facio/issues/126)
+* mark weekends, today and timer-driven days in the week grid ([9c2eecf](https://github.com/Juiiceee/Facio/commit/9c2eecf30fb39b0b1b6abd8f2231394ba92fe906))
+* mark weekends, today and timer-driven days in the week grid ([033d942](https://github.com/Juiiceee/Facio/commit/033d942006e8d2caf15c2eaf754d466f2e8f3396)), closes [#147](https://github.com/Juiiceee/Facio/issues/147)
+* name fields and menus for VoiceOver ([e846e87](https://github.com/Juiiceee/Facio/commit/e846e879f8d38a310809dd0a1fd22363de755314))
+* name fields and menus for VoiceOver ([cd30eba](https://github.com/Juiiceee/Facio/commit/cd30ebad98561c0429871376ce5394a6b2764a48)), closes [#141](https://github.com/Juiiceee/Facio/issues/141)
+* never change hours, clients, invoices or rates without an edit ([66bfdcc](https://github.com/Juiiceee/Facio/commit/66bfdccb96e0510ece9ab1da48029df8c4b5b3b5))
+* never change hours, clients, invoices or rates without an edit ([44ba575](https://github.com/Juiiceee/Facio/commit/44ba57566fcbde6870998639dfef8a569c95bbc6)), closes [#153](https://github.com/Juiiceee/Facio/issues/153)
+* never cut off the main button label in the editor ([ac70cad](https://github.com/Juiiceee/Facio/commit/ac70cadb51464fcfe87fe8c4a64cebb8f08bb43c))
+* never cut off the main button label in the editor ([9dfd2aa](https://github.com/Juiiceee/Facio/commit/9dfd2aa532fae84465ac7db83221c5214db78002)), closes [#151](https://github.com/Juiiceee/Facio/issues/151)
+* offer Later while a first-launch step is incomplete ([36355fc](https://github.com/Juiiceee/Facio/commit/36355fc1d5e303fe7a9a147da065d7f5347726c3))
+* restore partial payments when undoing a status change ([52ac5b8](https://github.com/Juiiceee/Facio/commit/52ac5b8c41b609eb8b76d2f83ad4a3809d9ad33a))
+* restore partial payments when undoing a status change ([28f1b74](https://github.com/Juiiceee/Facio/commit/28f1b741dcb31f6e94df8bf9876a50bcd1a95ccf)), closes [#124](https://github.com/Juiiceee/Facio/issues/124)
+* simplify key figures and rows, and stop cutting off text ([16f3d0c](https://github.com/Juiiceee/Facio/commit/16f3d0c17b0729a02b03c9a4c69ecb6cb9142094))
+* simplify key figures and rows, and stop cutting off text ([325e14a](https://github.com/Juiiceee/Facio/commit/325e14a55da4a288ee5bc1dbed309213423c2b44)), closes [#145](https://github.com/Juiiceee/Facio/issues/145)
+* start the timer from the sidebar ([309bc06](https://github.com/Juiiceee/Facio/commit/309bc06d8b984a6a65a638e38b1efb8f96ece8c2))
+* start the timer from the sidebar ([955d2ce](https://github.com/Juiiceee/Facio/commit/955d2cec9b730d8fa021cd8346fe3752e9d9ef1e)), closes [#130](https://github.com/Juiiceee/Facio/issues/130)
+* stop numeric fields from silently changing saved amounts ([a9e8f28](https://github.com/Juiiceee/Facio/commit/a9e8f28f5a9d3cd26a5f1b54bd84de3769ddad57))
+* stop numeric fields from silently changing saved amounts ([87f300b](https://github.com/Juiiceee/Facio/commit/87f300b3b1a25f0b852d88c4a922fa99b8077d58)), closes [#122](https://github.com/Juiiceee/Facio/issues/122)
+* use a single + button and move compliance into the toolbar ([94bb6b9](https://github.com/Juiiceee/Facio/commit/94bb6b9f7e04bb565da0c7900028ce04046e95aa))
+* use a single + button and move compliance into the toolbar ([cc13c2b](https://github.com/Juiiceee/Facio/commit/cc13c2bac3abc6664de41de6bab2504c70c40df9)), closes [#143](https://github.com/Juiiceee/Facio/issues/143)
+
 ## [2.7.0](https://github.com/Juiiceee/Facio/compare/Facio-v2.6.0...Facio-v2.7.0) (2026-08-18)
 
 
