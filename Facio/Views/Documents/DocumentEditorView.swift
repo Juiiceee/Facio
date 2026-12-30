@@ -14,6 +14,8 @@ struct DocumentEditorView: View {
     @State private var showPDFExportAlert = false
     @State private var attachmentCopyFailures = 0
     @State private var showAttachmentCopyAlert = false
+    /// Envoi demandé sur un document incomplet, en attente de confirmation.
+    @State private var incompleteTransition: DocumentTransition?
     @State private var showEmailUnavailableAlert = false
     @State private var showFacturXAlert = false
     @State private var facturXAlertMessage = ""
@@ -143,6 +145,19 @@ struct DocumentEditorView: View {
             Button(L10n.understood(lang), role: .cancel) {}
         } message: {
             Text(L10n.cannotExportPDF(lang))
+        }
+        .alert(
+            L10n.incompleteTitle(lang),
+            isPresented: Binding(
+                get: { incompleteTransition != nil },
+                set: { if !$0 { incompleteTransition = nil } }
+            ),
+            presenting: incompleteTransition
+        ) { transition in
+            Button(L10n.continueAnyway(lang)) { apply(transition) }
+            Button(L10n.cancel(lang), role: .cancel) {}
+        } message: { _ in
+            Text(readinessChecks.filter { !$0.isComplete }.map(\.detail).joined(separator: "\n"))
         }
         .alert(L10n.emailUnavailableTitle(lang), isPresented: $showEmailUnavailableAlert) {
             Button(L10n.understood(lang), role: .cancel) {}
@@ -282,14 +297,14 @@ struct DocumentEditorView: View {
                     systemImage: primary.systemImage,
                     role: .primary
                 ) {
-                    apply(primary)
+                    request(primary)
                 }
             }
 
             Menu {
                 ForEach(DocumentStatusFlow.secondary(for: document.status, isOverdue: document.isOverdue)) { transition in
                     Button(role: transition.isDestructive ? .destructive : nil) {
-                        apply(transition)
+                        request(transition)
                     } label: {
                         Label(transition.label(for: lang), systemImage: transition.systemImage)
                     }
@@ -313,7 +328,11 @@ struct DocumentEditorView: View {
                 }
                 .keyboardShortcut("p", modifiers: .command)
                 Button { envoyerParEmail() } label: {
-                    Label(L10n.sendByEmail(lang), systemImage: "paperplane")
+                    // Le PDF d'un brouillon porte un filigrane : le libellé le dit.
+                    Label(
+                        document.status == .brouillon ? L10n.sendDraftByEmail(lang) : L10n.sendByEmail(lang),
+                        systemImage: "paperplane"
+                    )
                 }
                 Divider()
                 Button { dupliquer() } label: {
@@ -340,6 +359,15 @@ struct DocumentEditorView: View {
     }
 
     // MARK: - Transitions
+
+    /// Marquer envoyé un document incomplet reste possible, mais plus en silence.
+    private func request(_ transition: DocumentTransition) {
+        if transition.target == .envoyee, hasReadinessIssues {
+            incompleteTransition = transition
+        } else {
+            apply(transition)
+        }
+    }
 
     /// Applique une transition : un geste nommé, un toast, et « Rétablir ».
     private func apply(_ transition: DocumentTransition) {
@@ -373,10 +401,20 @@ struct DocumentEditorView: View {
             _ = document.freezePaymentSnapshot(from: company)
         }
         prepareAccountingConversionIfNeeded()
+
+        // Le statut change AVANT l'email : le PDF d'un brouillon porte un
+        // filigrane. Sans messagerie, rien n'est parti : on revient en arrière.
+        if transition == .send, !composerEmail() {
+            document.restore(previous)
+            saveDocument()
+            return
+        }
         saveDocument()
 
         toastCenter.show(
-            L10n.statusChangedToast(lang, status: target.label(for: lang)),
+            transition == .send
+                ? L10n.sentToast(lang)
+                : L10n.statusChangedToast(lang, status: target.label(for: lang)),
             tone: target == .annulee ? .warning : .success,
             actionTitle: L10n.undo(lang)
         ) {
@@ -1113,6 +1151,14 @@ struct DocumentEditorView: View {
     }
 
     private func envoyerParEmail() {
+        if composerEmail() {
+            toastCenter.show(L10n.toastEmailComposed(lang), icon: "paperplane")
+        }
+    }
+
+    /// Ouvre l'email prérempli. `false` si rien n'a pu être préparé — l'alerte
+    /// correspondante est alors déjà affichée.
+    private func composerEmail() -> Bool {
         if document.trustedPaymentSnapshot == nil {
             if document.freezePaymentSnapshot(from: company) {
                 saveDocument()
@@ -1122,7 +1168,7 @@ struct DocumentEditorView: View {
         let pdfData = PDFGenerator(document: document, company: company).generate()
         guard !pdfData.isEmpty else {
             showPDFGenerationAlert = true
-            return
+            return false
         }
 
         let attachments = dataStore.emailAttachments(for: document)
@@ -1134,9 +1180,10 @@ struct DocumentEditorView: View {
         )
         switch result {
         case .composed:
-            toastCenter.show(L10n.toastEmailComposed(lang), icon: "paperplane")
+            return true
         case .unavailable:
             showEmailUnavailableAlert = true
+            return false
         }
     }
 }

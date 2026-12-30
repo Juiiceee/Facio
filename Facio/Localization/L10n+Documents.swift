@@ -128,7 +128,13 @@ extension L10n {
     // Chaque transition est un bouton nommé, plus une valeur dans un menu
     // déroulant : le statut pilote le CA, le retard et les encaissements, il ne
     // peut pas rester une cellule de formulaire au même poids que « Langue ».
-    static func actionSend(_ l: AppLanguage) -> String { l == .fr ? "Envoyer" : "Send" }
+    static func actionSend(_ l: AppLanguage) -> String { l == .fr ? "Envoyer…" : "Send…" }
+    static func actionMarkSent(_ l: AppLanguage) -> String { l == .fr ? "Marquer comme envoyée" : "Mark as sent" }
+    static func sentToast(_ l: AppLanguage) -> String {
+        l == .fr ? "Email préparé, document marqué comme envoyé" : "Email drafted, document marked as sent"
+    }
+    static func incompleteTitle(_ l: AppLanguage) -> String { l == .fr ? "Ce document est incomplet" : "This document is incomplete" }
+    static func continueAnyway(_ l: AppLanguage) -> String { l == .fr ? "Continuer quand même" : "Continue anyway" }
     static func actionMarkPaid(_ l: AppLanguage) -> String { l == .fr ? "Marquer payée" : "Mark as paid" }
     static func actionRecordDeposit(_ l: AppLanguage) -> String { l == .fr ? "Enregistrer un acompte" : "Record a part-payment" }
     static func actionRemind(_ l: AppLanguage) -> String { l == .fr ? "Relancer" : "Send a reminder" }

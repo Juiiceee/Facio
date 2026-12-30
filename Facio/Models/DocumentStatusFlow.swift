@@ -13,8 +13,10 @@ import Foundation
 /// Chaque transition devient un **bouton nommé**, avec sa conséquence écrite,
 /// annulable, et confirmé par un toast.
 enum DocumentTransition: String, Identifiable, CaseIterable {
-    /// Brouillon → Envoyée.
+    /// Brouillon → Envoyée, en ouvrant l'email prêt à partir.
     case send
+    /// Brouillon → Envoyée, sans email : remise en main propre, portail client…
+    case markSent
     /// Envoyée / Partiel → Payée.
     case markPaid
     /// Ouvre la saisie d'un acompte. Ne crée AUCUN versement de lui-même :
@@ -35,7 +37,7 @@ enum DocumentTransition: String, Identifiable, CaseIterable {
     /// d'état mais une action que cet état appelle.
     var target: DocumentStatus? {
         switch self {
-        case .send: return .envoyee
+        case .send, .markSent: return .envoyee
         case .markPaid: return .payee
         // PAS de cible : « Enregistrer un acompte » ouvre une saisie. Le
         // passage en « Partiel » n'en est qu'une conséquence, et depuis
@@ -50,6 +52,7 @@ enum DocumentTransition: String, Identifiable, CaseIterable {
     var systemImage: String {
         switch self {
         case .send: return "paperplane"
+        case .markSent: return "checkmark"
         case .markPaid: return "checkmark.circle"
         case .recordDeposit: return "circle.lefthalf.filled"
         case .remind: return "bell"
@@ -63,6 +66,7 @@ enum DocumentTransition: String, Identifiable, CaseIterable {
     func label(for lang: AppLanguage) -> String {
         switch self {
         case .send: return L10n.actionSend(lang)
+        case .markSent: return L10n.actionMarkSent(lang)
         case .markPaid: return L10n.actionMarkPaid(lang)
         case .recordDeposit: return L10n.actionRecordDeposit(lang)
         case .remind: return L10n.actionRemind(lang)
@@ -95,7 +99,7 @@ enum DocumentStatusFlow {
     static func secondary(for status: DocumentStatus, isOverdue: Bool) -> [DocumentTransition] {
         switch status {
         case .brouillon:
-            return [.cancelDocument]
+            return [.markSent, .cancelDocument]
         case .envoyee:
             return isOverdue
                 ? [.markPaid, .recordDeposit, .cancelDocument]

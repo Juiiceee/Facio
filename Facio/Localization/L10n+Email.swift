@@ -54,6 +54,9 @@ extension L10n {
 
     // Envoi par email
     static func sendByEmail(_ l: AppLanguage) -> String { l == .fr ? "Envoyer par email" : "Send by email" }
+    static func sendDraftByEmail(_ l: AppLanguage) -> String {
+        l == .fr ? "Envoyer le brouillon par email" : "Send draft by email"
+    }
     static func emailUnavailableTitle(_ l: AppLanguage) -> String { l == .fr ? "Envoi indisponible" : "Send unavailable" }
     static func emailUnavailableMessage(_ l: AppLanguage) -> String {
         l == .fr
