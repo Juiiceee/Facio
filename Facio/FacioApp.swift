@@ -114,6 +114,7 @@ struct FacioApp: App {
         .windowStyle(.titleBar)
         .defaultSize(width: FacioLayout.windowIdealWidth, height: FacioLayout.windowIdealHeight)
         .commands {
+            ShellCommands(lang: dataStore.companyInfo.langueParDefaut, privacy: privacyMode)
             CommandGroup(after: .appVisibility) {
                 Button(L10n.lockNow(dataStore.companyInfo.langueParDefaut)) {
                     appLock.lockNow()
