@@ -233,9 +233,9 @@ private struct AttachmentRowView: View {
                         get: { attachment.montant },
                         set: { newVal in update { $0.montant = newVal } }
                     ),
-                    maximumFractionDigits: document.currency.maximumFractionDigits
+                    maximumFractionDigits: document.currency.maximumFractionDigits,
+                    format: numberFormat
                 )
-                .format(numberFormat)
                 .frame(width: 110)
 
                 Picker(L10n.attachmentAmount(lang), selection: Binding(

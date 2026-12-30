@@ -54,12 +54,10 @@ struct ClientFilterPanel: View {
                     .font(FacioFont.captionSmall)
                     .foregroundStyle(Color.textSecondary)
                 HStack(spacing: FacioLayout.space8) {
-                    DecimalField(placeholder: L10n.filterMin(lang), value: $filter.invoicedMin, maximumFractionDigits: 2)
-                        .format(numberFormat)
+                    DecimalField(placeholder: L10n.filterMin(lang), value: $filter.invoicedMin, maximumFractionDigits: 2, format: numberFormat)
                         .density(.regular)
                     Text("–").foregroundStyle(Color.textSecondary)
-                    DecimalField(placeholder: L10n.filterMax(lang), value: $filter.invoicedMax, maximumFractionDigits: 2)
-                        .format(numberFormat)
+                    DecimalField(placeholder: L10n.filterMax(lang), value: $filter.invoicedMax, maximumFractionDigits: 2, format: numberFormat)
                         .density(.regular)
                 }
             }

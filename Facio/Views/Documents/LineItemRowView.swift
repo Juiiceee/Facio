@@ -136,9 +136,9 @@ struct LineItemRowView: View {
                 }
             ),
             // Le temps du minuteur donne des quantités comme 3,3333 h.
-            maximumFractionDigits: 4
+            maximumFractionDigits: 4,
+            format: numberFormat
         )
-        .format(numberFormat)
     }
 
     /// Prix unitaire
@@ -151,9 +151,9 @@ struct LineItemRowView: View {
                     if let i = safeIndex() { document.lignes[i].prixUnitaire = newVal; onUpdate() }
                 }
             ),
-            maximumFractionDigits: document.currency.maximumFractionDigits
+            maximumFractionDigits: document.currency.maximumFractionDigits,
+            format: numberFormat
         )
-        .format(numberFormat)
     }
 
     /// TVA — saisie libre.
@@ -252,7 +252,8 @@ struct DecimalField: View {
     let placeholder: String
     @Binding var value: Decimal
     var maximumFractionDigits: Int = 2
-    var format: AppLanguage = .fr
+    /// Sans valeur par défaut : un oubli faisait lire « 1,200 » comme 1,2.
+    let format: AppLanguage
     /// `.compact` par défaut (lignes de tableau) ; passer en `.regular` via
     /// `.density(.regular)` dans les formulaires.
     var density: FacioFieldDensity = .compact
@@ -314,12 +315,6 @@ struct DecimalField: View {
 
     private var parsedText: Decimal? {
         DecimalInputParser.parse(text, format: format, maximumFractionDigits: maximumFractionDigits)
-    }
-
-    func format(_ format: AppLanguage) -> Self {
-        var copy = self
-        copy.format = format
-        return copy
     }
 
     func density(_ density: FacioFieldDensity) -> Self {

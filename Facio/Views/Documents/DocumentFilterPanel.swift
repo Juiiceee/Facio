@@ -180,12 +180,10 @@ struct DocumentFilterPanel: View {
 
     private var amountRow: some View {
         HStack(spacing: FacioLayout.space8) {
-            DecimalField(placeholder: L10n.filterMin(lang), value: $filter.amountMin, maximumFractionDigits: 2)
-                .format(numberFormat)
+            DecimalField(placeholder: L10n.filterMin(lang), value: $filter.amountMin, maximumFractionDigits: 2, format: numberFormat)
                 .density(.regular)
             Text("–").foregroundStyle(Color.textSecondary)
-            DecimalField(placeholder: L10n.filterMax(lang), value: $filter.amountMax, maximumFractionDigits: 2)
-                .format(numberFormat)
+            DecimalField(placeholder: L10n.filterMax(lang), value: $filter.amountMax, maximumFractionDigits: 2, format: numberFormat)
                 .density(.regular)
         }
     }

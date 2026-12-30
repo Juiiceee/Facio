@@ -346,7 +346,10 @@ struct ContentView: View {
         switch selectedSection {
         case .ventes:
             if let doc = selectedDocument {
+                // `.id` : un champ en cours de saisie ne suit pas la sélection
+                // vers un autre document.
                 DocumentEditorView(document: doc, onOpenDocument: { openDocument($0) })
+                    .id(doc.id)
             } else {
                 FacioEmptyState(
                     title: L10n.noDocumentSelected(lang),
@@ -370,6 +373,7 @@ struct ContentView: View {
                 TimesheetEditorView(timesheet: ts) { invoice in
                     openInvoice(invoice)
                 }
+                .id(ts.id)
             } else {
                 FacioEmptyState(
                     title: L10n.noPeriodSelected(lang),
