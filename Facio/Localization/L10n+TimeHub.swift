@@ -69,6 +69,11 @@ extension L10n {
     static func timerIdleInvitation(_ l: AppLanguage) -> String {
         l == .fr ? "Démarrer un suivi du temps" : "Start tracking time"
     }
+    static func timerNeedsPeriod(_ l: AppLanguage) -> String {
+        l == .fr
+            ? "Aucune période en cours. Créez-en une avec + pour lancer le minuteur."
+            : "No current period. Create one with + to start the timer."
+    }
     static func timerRunningAccessibility(_ l: AppLanguage, subject: String) -> String {
         l == .fr ? "Suivi en cours — \(subject). Ouvrir la saisie." : "Tracking — \(subject). Open the entry."
     }
