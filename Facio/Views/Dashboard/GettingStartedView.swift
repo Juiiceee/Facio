@@ -2,87 +2,59 @@ import SwiftUI
 
 /// Accueil affiché tant qu'il n'existe ni document ni période.
 ///
+/// Les étapes s'ouvrent sur place, avec les formulaires des Réglages et de la
+/// fiche client : on n'a jamais à retrouver le chemin du tableau de bord.
 /// Rien n'est mémorisé : chaque étape se coche d'après les vraies données.
 struct GettingStartedView: View {
-    let onOpenSettings: (Int) -> Void
-    let onNewClient: () -> Void
     let onNewInvoice: () -> Void
 
+    private enum Step: Int, CaseIterable {
+        case company, payment, client, invoice
+    }
+
     @Environment(DataStore.self) private var dataStore
+    @State private var openStep: Step?
+    /// Client en cours de saisie, ajouté au carnet dès qu'il porte un nom.
+    @State private var draftClient = ClientInfo()
 
     private var company: CompanyInfo { dataStore.companyInfo }
     private var lang: AppLanguage { company.langueParDefaut }
-
-    private struct Step {
-        let title: String
-        let hint: String
-        let actionTitle: String
-        let isComplete: Bool
-        let action: () -> Void
-    }
-
-    private var steps: [Step] {
-        [
-            Step(
-                title: L10n.startCompanyTitle(lang),
-                hint: L10n.startCompanyHint(lang),
-                actionTitle: L10n.startFillIn(lang),
-                isComplete: company.missingLegalDetails == 0,
-                action: { onOpenSettings(0) }
-            ),
-            Step(
-                title: L10n.startPaymentTitle(lang),
-                hint: L10n.startPaymentHint(lang),
-                actionTitle: L10n.startFillIn(lang),
-                isComplete: company.bankAccounts.contains { !$0.trimmedIBAN.isEmpty }
-                    || company.wallets.contains { !$0.address.isEmpty },
-                action: { onOpenSettings(2) }
-            ),
-            Step(
-                title: L10n.startClientTitle(lang),
-                hint: L10n.startClientHint(lang),
-                actionTitle: L10n.quickCreateClient(lang),
-                isComplete: !dataStore.clients.isEmpty,
-                action: onNewClient
-            ),
-            Step(
-                title: L10n.startInvoiceTitle(lang),
-                hint: L10n.startInvoiceHint(lang),
-                actionTitle: L10n.quickCreateInvoice(lang),
-                isComplete: false,
-                action: onNewInvoice
-            )
-        ]
-    }
+    private var client: ClientInfo { dataStore.clients.first ?? draftClient }
 
     var body: some View {
-        let steps = steps
-        let next = steps.firstIndex { !$0.isComplete }
+        if let openStep {
+            stepPage(openStep)
+        } else {
+            overview
+        }
+    }
 
-        VStack(alignment: .leading, spacing: FacioLayout.sectionSpacing) {
-            HStack(alignment: .top, spacing: FacioLayout.space16) {
-                VStack(alignment: .leading, spacing: FacioLayout.space4) {
-                    Text(L10n.firstLaunchTitle(lang))
-                        .font(FacioFont.screenTitle)
-                    Text(L10n.firstLaunchMessage(lang))
-                        .font(FacioFont.screenSubtitle)
-                        .foregroundStyle(Color.textSecondary)
-                        .fixedSize(horizontal: false, vertical: true)
+    // MARK: - Liste des étapes
+
+    private var overview: some View {
+        let next = Step.allCases.first { !isComplete($0) }
+
+        return ScrollView {
+            VStack(alignment: .leading, spacing: FacioLayout.sectionSpacing) {
+                HStack(alignment: .top, spacing: FacioLayout.space16) {
+                    header(title: L10n.firstLaunchTitle(lang), subtitle: L10n.firstLaunchMessage(lang))
+                    Spacer()
+                    languagePicker
                 }
-                Spacer()
-                languagePicker
-            }
 
-            SectionPanel {
-                VStack(spacing: FacioLayout.space12) {
-                    ForEach(steps.indices, id: \.self) { index in
-                        if index > 0 { Divider() }
-                        row(steps[index], isNext: index == next)
+                SectionPanel {
+                    VStack(spacing: FacioLayout.space12) {
+                        ForEach(Step.allCases, id: \.self) { step in
+                            if step != .company { Divider() }
+                            row(step, isNext: step == next)
+                        }
                     }
                 }
             }
+            .padding(FacioLayout.screenPadding)
+            .frame(maxWidth: FacioLayout.contentMaxWidth)
+            .frame(maxWidth: .infinity)
         }
-        .frame(maxWidth: FacioLayout.contentMaxWidth, alignment: .leading)
     }
 
     /// L'app démarre en français : le choix doit être visible dès l'accueil.
@@ -99,19 +71,140 @@ struct GettingStartedView: View {
 
     private func row(_ step: Step, isNext: Bool) -> some View {
         HStack(spacing: FacioLayout.space16) {
-            ChecklistRow(title: step.title, detail: step.hint, isComplete: step.isComplete)
+            ChecklistRow(title: title(step), detail: hint(step), isComplete: isComplete(step))
                 .accessibilityElement(children: .combine)
-            if step.isComplete {
-                Text(L10n.startStepDone(lang))
-                    .font(FacioFont.secondary)
-                    .foregroundStyle(Color.textSecondary)
-            } else {
-                // Un seul bouton plein : la prochaine étape.
-                FacioButton(step.actionTitle, role: isNext ? .primary : .secondary, action: step.action)
-                    .fixedSize()
-                    .accessibilityHint(step.title)
-            }
+                .accessibilityValue(isComplete(step) ? L10n.startStepDone(lang) : "")
+            // Un seul bouton plein : la prochaine étape.
+            FacioButton(actionTitle(step), role: isNext ? .primary : .secondary) { open(step) }
+                .fixedSize()
+                .accessibilityHint(title(step))
         }
-        .frame(minHeight: FacioLayout.density.controlHeight)
+    }
+
+    // MARK: - Une étape
+
+    private func stepPage(_ step: Step) -> some View {
+        VStack(spacing: 0) {
+            ScrollView {
+                VStack(alignment: .leading, spacing: 0) {
+                    VStack(alignment: .leading, spacing: FacioLayout.space4) {
+                        Text(L10n.startStepCount(lang, step: step.rawValue + 1, total: Step.allCases.count))
+                            .font(FacioFont.secondary)
+                            .foregroundStyle(Color.textSecondary)
+                        header(title: title(step), subtitle: hint(step))
+                    }
+                    .padding([.horizontal, .top], FacioLayout.screenPadding)
+
+                    form(step)
+                }
+                .frame(maxWidth: FacioLayout.contentMaxWidth)
+                .frame(maxWidth: .infinity)
+            }
+            // Chaque étape s'ouvre en haut de page.
+            .id(step)
+
+            Divider()
+            HStack {
+                FacioButton(L10n.startBackToSteps(lang), role: .secondary) { openStep = nil }
+                    .keyboardShortcut(.cancelAction)
+                Spacer()
+                if let next = Step(rawValue: step.rawValue + 1) {
+                    FacioButton(next == .invoice ? actionTitle(next) : L10n.startNext(lang)) { open(next) }
+                }
+            }
+            .padding(.horizontal, FacioLayout.screenPadding)
+            .padding(.vertical, FacioLayout.space12)
+        }
+    }
+
+    @ViewBuilder
+    private func form(_ step: Step) -> some View {
+        switch step {
+        case .company:
+            CompanySettingsView()
+        case .payment:
+            PaymentSettingsView()
+        case .client:
+            ClientInformationSection(client: client)
+                .padding(FacioLayout.screenPadding)
+                .onChange(of: [
+                    client.nom, client.adresse, client.codePostal, client.ville,
+                    client.email, client.siret, client.tva, client.ape
+                ]) { saveClient() }
+        case .invoice:
+            EmptyView()
+        }
+    }
+
+    // MARK: - Contenu
+
+    private func header(title: String, subtitle: String) -> some View {
+        VStack(alignment: .leading, spacing: FacioLayout.space4) {
+            Text(title)
+                .font(FacioFont.screenTitle)
+            Text(subtitle)
+                .font(FacioFont.screenSubtitle)
+                .foregroundStyle(Color.textSecondary)
+                .fixedSize(horizontal: false, vertical: true)
+        }
+    }
+
+    private func title(_ step: Step) -> String {
+        switch step {
+        case .company: L10n.startCompanyTitle(lang)
+        case .payment: L10n.startPaymentTitle(lang)
+        case .client: L10n.startClientTitle(lang)
+        case .invoice: L10n.startInvoiceTitle(lang)
+        }
+    }
+
+    private func hint(_ step: Step) -> String {
+        switch step {
+        case .company: L10n.startCompanyHint(lang)
+        case .payment: L10n.startPaymentHint(lang)
+        case .client: L10n.startClientHint(lang)
+        case .invoice: L10n.startInvoiceHint(lang)
+        }
+    }
+
+    private func actionTitle(_ step: Step) -> String {
+        if step == .invoice { return L10n.quickCreateInvoice(lang) }
+        return isComplete(step) ? L10n.startEdit(lang) : L10n.startFillIn(lang)
+    }
+
+    private func isComplete(_ step: Step) -> Bool {
+        switch step {
+        case .company:
+            company.missingLegalDetails == 0
+        case .payment:
+            company.bankAccounts.contains { !$0.trimmedIBAN.isEmpty }
+                || company.wallets.contains { !$0.address.isEmpty }
+        case .client:
+            dataStore.clients.contains { !isBlank($0.nom) }
+        case .invoice:
+            false
+        }
+    }
+
+    // MARK: - Actions
+
+    private func open(_ step: Step) {
+        if step == .invoice {
+            onNewInvoice()
+        } else {
+            openStep = step
+        }
+    }
+
+    private func saveClient() {
+        if dataStore.clients.contains(client) {
+            dataStore.clientUpdated(client)
+        } else if !isBlank(client.nom) {
+            dataStore.addClient(client)
+        }
+    }
+
+    private func isBlank(_ text: String) -> Bool {
+        text.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty
     }
 }

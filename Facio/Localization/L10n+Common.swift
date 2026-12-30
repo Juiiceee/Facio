@@ -97,7 +97,13 @@ extension L10n {
         l == .fr ? "Elle reste en brouillon tant que vous ne l'envoyez pas." : "It stays a draft until you send it."
     }
     static func startFillIn(_ l: AppLanguage) -> String { l == .fr ? "Renseigner" : "Fill in" }
+    static func startEdit(_ l: AppLanguage) -> String { l == .fr ? "Modifier" : "Edit" }
     static func startStepDone(_ l: AppLanguage) -> String { l == .fr ? "Fait" : "Done" }
+    static func startStepCount(_ l: AppLanguage, step: Int, total: Int) -> String {
+        l == .fr ? "Étape \(step) sur \(total)" : "Step \(step) of \(total)"
+    }
+    static func startNext(_ l: AppLanguage) -> String { l == .fr ? "Suivant" : "Next" }
+    static func startBackToSteps(_ l: AppLanguage) -> String { l == .fr ? "Retour aux étapes" : "Back to steps" }
     static func updateAvailableTitle(_ l: AppLanguage) -> String { l == .fr ? "Nouvelle version disponible" : "New version available" }
     static func updateAvailableMessage(_ l: AppLanguage, version: String) -> String {
         l == .fr ? "Facio \(version) est disponible. Téléchargez la dernière version sur GitHub."
