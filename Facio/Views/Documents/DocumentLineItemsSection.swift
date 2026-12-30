@@ -110,7 +110,7 @@ struct DocumentLineItemsSection: View {
 
             if document.lignes.isEmpty {
                 Text(L10n.noLines(lang))
-                    .foregroundStyle(.tertiary)
+                    .foregroundStyle(Color.textTertiary)
                     .frame(maxWidth: .infinity, alignment: .center)
                     .padding(.vertical, FacioLayout.space12)
             }
@@ -160,7 +160,7 @@ struct DocumentLineItemsSection: View {
                                 Text(preset.designation)
                                 Spacer()
                                 Text("\(privacy.format(preset.prixUnitaire, document.currency, lang: company.formatNombre))/\(L10n.unitShort(lang))")
-                                    .foregroundStyle(.secondary)
+                                    .foregroundStyle(Color.textSecondary)
                             }
                         }
                     }

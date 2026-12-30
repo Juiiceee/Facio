@@ -21,13 +21,13 @@ struct SecuritySettingsView: View {
                             .fill(statusColor)
                             .frame(width: FacioLayout.space8, height: FacioLayout.space8)
                         Text(statusLabel)
-                            .foregroundStyle(.secondary)
+                            .foregroundStyle(Color.textSecondary)
                         Spacer()
                     }
 
                     Text(L10n.appLockDescription(lang))
                         .font(FacioFont.caption)
-                        .foregroundStyle(.secondary)
+                        .foregroundStyle(Color.textSecondary)
                         .fixedSize(horizontal: false, vertical: true)
 
                     HStack(spacing: FacioLayout.space12) {
@@ -60,7 +60,7 @@ struct SecuritySettingsView: View {
 
                     Text(L10n.appLockSecurityNote(lang))
                         .font(FacioFont.captionSmall)
-                        .foregroundStyle(.tertiary)
+                        .foregroundStyle(Color.textTertiary)
                         .fixedSize(horizontal: false, vertical: true)
                 }
             }
@@ -81,7 +81,7 @@ struct SecuritySettingsView: View {
 
                         Text(L10n.autoLockHint(lang))
                             .font(FacioFont.caption)
-                            .foregroundStyle(.secondary)
+                            .foregroundStyle(Color.textSecondary)
                             .fixedSize(horizontal: false, vertical: true)
 
                         Divider()
@@ -89,7 +89,7 @@ struct SecuritySettingsView: View {
                         Toggle(L10n.lockOnBackgroundLabel(lang), isOn: $lock.lockOnBackground)
                         Text(L10n.lockOnBackgroundHint(lang))
                             .font(FacioFont.caption)
-                            .foregroundStyle(.secondary)
+                            .foregroundStyle(Color.textSecondary)
                             .fixedSize(horizontal: false, vertical: true)
                     }
                 }
@@ -98,7 +98,7 @@ struct SecuritySettingsView: View {
                     VStack(alignment: .leading, spacing: FacioLayout.space16) {
                         Text(L10n.bruteForceExplanation(lang, attempts: AppLockPolicy.attemptsBeforeLockout))
                             .font(FacioFont.caption)
-                            .foregroundStyle(.secondary)
+                            .foregroundStyle(Color.textSecondary)
                             .fixedSize(horizontal: false, vertical: true)
 
                         // Barème dérivé de la politique elle-même : impossible
@@ -107,7 +107,7 @@ struct SecuritySettingsView: View {
                             ForEach(Array(AppLockPolicy.lockoutSchedule.enumerated()), id: \.offset) { index, delay in
                                 HStack {
                                     Text(scheduleLabel(at: index))
-                                        .foregroundStyle(.secondary)
+                                        .foregroundStyle(Color.textSecondary)
                                     Spacer()
                                     Text(DurationFormatter.countdown(delay, lang: lang))
                                         .monospacedDigit()
@@ -120,7 +120,7 @@ struct SecuritySettingsView: View {
 
                         Text(bruteForceStatus)
                             .font(FacioFont.caption)
-                            .foregroundStyle(lock.failedAttempts > 0 ? Color.intentWarning : .secondary)
+                            .foregroundStyle(lock.failedAttempts > 0 ? Color.intentWarning : Color.textSecondary)
                             .fixedSize(horizontal: false, vertical: true)
                     }
                 }
@@ -132,7 +132,7 @@ struct SecuritySettingsView: View {
                         } else {
                             Text(L10n.biometricsUnavailable(lang))
                                 .font(FacioFont.caption)
-                                .foregroundStyle(.secondary)
+                                .foregroundStyle(Color.textSecondary)
                         }
                     }
                 }

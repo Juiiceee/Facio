@@ -160,7 +160,7 @@ struct TimesheetEditorView: View {
                 .font(FacioFont.heroTitle)
             Text(timesheet.clientDisplayName.isEmpty ? L10n.noClient(lang) : timesheet.clientDisplayName)
                 .font(FacioFont.screenSubtitle)
-                .foregroundStyle(timesheet.clientDisplayName.isEmpty ? .tertiary : .secondary)
+                .foregroundStyle(timesheet.clientDisplayName.isEmpty ? Color.textTertiary : Color.textSecondary)
         }
     }
 
@@ -178,7 +178,7 @@ struct TimesheetEditorView: View {
         VStack(alignment: .trailing, spacing: FacioLayout.space4) {
             Text(title)
                 .font(FacioFont.caption)
-                .foregroundStyle(.secondary)
+                .foregroundStyle(Color.textSecondary)
             Text(value)
                 .font(FacioFont.amountEmphasis)
         }
@@ -186,14 +186,14 @@ struct TimesheetEditorView: View {
 
     /// Badge facturé / non facturé du hero.
     private var heroInvoiceBadge: some View {
-        let invoiceTone: Color = timesheet.hasGeneratedInvoice ? .intentSuccess : .intentWarning
+        let intent: FacioIntent = timesheet.hasGeneratedInvoice ? .success : .warning
         return Text(timesheet.hasGeneratedInvoice ? L10n.invoiced(lang) : L10n.notInvoiced(lang))
             .font(FacioFont.caption)
             .fontWeight(.medium)
             .padding(.horizontal, FacioLayout.space8)
             .padding(.vertical, FacioLayout.space4)
-            .background(invoiceTone.opacity(0.14))
-            .foregroundStyle(invoiceTone)
+            .background(intent.tint)
+            .foregroundStyle(intent.onTint)
             .clipShape(Capsule())
     }
 
@@ -292,7 +292,7 @@ struct TimesheetEditorView: View {
                         timesheet.clientDisplayName.isEmpty ? L10n.noClient(lang) : timesheet.clientDisplayName,
                         systemImage: "person.crop.circle"
                     )
-                    .foregroundStyle(timesheet.clientDisplayName.isEmpty ? .secondary : .primary)
+                    .foregroundStyle(timesheet.clientDisplayName.isEmpty ? Color.textSecondary : Color.textPrimary)
 
                     Spacer()
 
@@ -377,7 +377,7 @@ struct TimesheetEditorView: View {
         HStack(spacing: FacioLayout.space12) {
             Label(L10n.hourInputMode(lang), systemImage: "clock.badge")
                 .font(FacioFont.fieldLabel)
-                .foregroundStyle(.secondary)
+                .foregroundStyle(Color.textSecondary)
 
             Picker("", selection: $hourInputMode) {
                 Text(L10n.hourInputDecimalMode(lang)).tag(TimesheetHourInputMode.decimal)
@@ -438,7 +438,7 @@ struct TimesheetEditorView: View {
                             HStack(spacing: FacioLayout.space4) {
                                 Text(jour.jourSemaine.shortLabel(for: lang))
                                     .font(FacioFont.captionSmall)
-                                    .foregroundStyle(.secondary)
+                                    .foregroundStyle(Color.textSecondary)
                                 // Le jour piloté par le minuteur porte son glyphe :
                                 // il était seulement grisé, donc impossible à
                                 // distinguer d'un champ désactivé par erreur — et
@@ -452,7 +452,7 @@ struct TimesheetEditorView: View {
                             }
                             Text("\(jour.jourDuMois)")
                                 .font(FacioFont.monoCaption)
-                                .foregroundStyle(estDansMois ? .primary : .tertiary)
+                                .foregroundStyle(estDansMois ? Color.textPrimary : Color.textTertiary)
                             TimeField(
                                 placeholder: L10n.hourInputPlaceholder(lang, mode: hourInputMode),
                                 value: Binding(
@@ -520,7 +520,7 @@ struct TimesheetEditorView: View {
             .font(FacioFont.sectionTitle)
             Text(week.label(for: lang))
                 .font(FacioFont.caption)
-                .foregroundStyle(.secondary)
+                .foregroundStyle(Color.textSecondary)
         }
     }
 
@@ -626,7 +626,7 @@ struct TimesheetEditorView: View {
             HStack(spacing: FacioLayout.space4) {
                 Text(label)
                     .font(FacioFont.fieldLabel)
-                    .foregroundStyle(.secondary)
+                    .foregroundStyle(Color.textSecondary)
                     .lineLimit(1)
                 if let hint {
                     FacioInfoHint(hint, label: label)
@@ -635,7 +635,7 @@ struct TimesheetEditorView: View {
                 if let caption {
                     Text(caption)
                         .font(FacioFont.metaValue)
-                        .foregroundStyle(.tertiary)
+                        .foregroundStyle(Color.textTertiary)
                         .lineLimit(1)
                 }
             }

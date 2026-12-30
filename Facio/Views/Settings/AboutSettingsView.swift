@@ -43,11 +43,11 @@ struct AboutSettingsView: View {
 
                         Text(L10n.version(lang, value: appVersion))
                             .font(FacioFont.screenSubtitle)
-                            .foregroundStyle(.secondary)
+                            .foregroundStyle(Color.textSecondary)
 
                         Text(L10n.professionalInvoices(lang))
                             .font(FacioFont.caption)
-                            .foregroundStyle(.tertiary)
+                            .foregroundStyle(Color.textTertiary)
                     }
 
                     Spacer()
@@ -167,7 +167,7 @@ struct AboutSettingsView: View {
 
                     Text(L10n.irreversibleWarning(lang))
                         .font(FacioFont.caption)
-                        .foregroundStyle(.tertiary)
+                        .foregroundStyle(Color.textTertiary)
                 }
             }
 

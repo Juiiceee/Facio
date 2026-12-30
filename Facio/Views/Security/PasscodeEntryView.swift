@@ -226,7 +226,7 @@ private struct PasscodeKeyStyle: ButtonStyle {
 
     func makeBody(configuration: Configuration) -> some View {
         configuration.label
-            .foregroundStyle(.primary)
+            .foregroundStyle(Color.textPrimary)
             .background(fill(pressed: configuration.isPressed))
             .overlay(Circle().strokeBorder(isHovering ? Color.borderHover : Color.borderSubtle, lineWidth: 1))
             .clipShape(Circle())

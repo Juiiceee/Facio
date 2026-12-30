@@ -40,7 +40,7 @@ struct CustomisationSettingsView: View {
                 VStack(alignment: .leading, spacing: FacioLayout.space8) {
                     Text(L10n.dashboardLayoutHint(lang))
                         .font(FacioFont.caption)
-                        .foregroundStyle(.secondary)
+                        .foregroundStyle(Color.textSecondary)
                         .fixedSize(horizontal: false, vertical: true)
 
                     ForEach(Array(company.dashboardSectionOrder.enumerated()), id: \.element) { index, section in
@@ -76,16 +76,16 @@ struct CustomisationSettingsView: View {
                         ZStack {
                             RoundedRectangle(cornerRadius: FacioLayout.radiusPanel)
                                 .strokeBorder(style: StrokeStyle(lineWidth: 2, dash: [6]))
-                                .foregroundStyle(isDropTargeted ? Color.intentInfo : .secondary.opacity(0.5))
+                                .foregroundStyle(isDropTargeted ? Color.intentInfo : Color.textSecondary.opacity(0.5))
                                 .frame(height: 80)
 
                             VStack(spacing: FacioLayout.space4) {
                                 Image(systemName: "photo.badge.plus")
                                     .font(.title2)
-                                    .foregroundStyle(.secondary)
+                                    .foregroundStyle(Color.textSecondary)
                                 Text(L10n.dragImageHere(lang))
                                     .font(FacioFont.caption)
-                                    .foregroundStyle(.secondary)
+                                    .foregroundStyle(Color.textSecondary)
                             }
                         }
                         .onDrop(of: [.fileURL], isTargeted: $isDropTargeted) { providers in
@@ -116,7 +116,7 @@ struct CustomisationSettingsView: View {
                                 company.couleurAccentHex = nil
                                 dataStore.companyUpdated()
                             }
-                            .foregroundStyle(.secondary)
+                            .foregroundStyle(Color.textSecondary)
                         }
                     }
 
@@ -124,7 +124,7 @@ struct CustomisationSettingsView: View {
                     VStack(alignment: .leading, spacing: FacioLayout.space6) {
                         Text(L10n.colorPreview(lang))
                             .font(FacioFont.fieldLabel)
-                            .foregroundStyle(.secondary)
+                            .foregroundStyle(Color.textSecondary)
 
                         HStack(spacing: FacioLayout.space12) {
                             colorSwatch(L10n.colorHeader(lang), color: Color(nsColor: company.accentNSColor))
@@ -153,7 +153,7 @@ struct CustomisationSettingsView: View {
                 )
             Text(label)
                 .font(FacioFont.captionSmall)
-                .foregroundStyle(.secondary)
+                .foregroundStyle(Color.textSecondary)
         }
     }
 

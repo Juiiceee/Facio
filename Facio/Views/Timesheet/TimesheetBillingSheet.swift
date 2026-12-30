@@ -97,7 +97,7 @@ struct TimesheetBillingSheet: View {
             Spacer()
             Text(timesheet.clientDisplayName)
                 .font(FacioFont.caption)
-                .foregroundStyle(.secondary)
+                .foregroundStyle(Color.textSecondary)
         }
         .padding(FacioLayout.screenPadding)
     }
@@ -106,7 +106,7 @@ struct TimesheetBillingSheet: View {
         VStack(alignment: .leading, spacing: FacioLayout.space8) {
             Text(L10n.billingSource(lang))
                 .font(FacioFont.fieldLabel)
-                .foregroundStyle(.secondary)
+                .foregroundStyle(Color.textSecondary)
 
             Picker("", selection: $source) {
                 ForEach(TimesheetBillingSource.allCases) { candidate in
@@ -123,7 +123,7 @@ struct TimesheetBillingSheet: View {
         VStack(alignment: .leading, spacing: FacioLayout.space8) {
             Text(L10n.billingDetailLevel(lang))
                 .font(FacioFont.fieldLabel)
-                .foregroundStyle(.secondary)
+                .foregroundStyle(Color.textSecondary)
 
             switch source {
             case .grid:
@@ -153,17 +153,17 @@ struct TimesheetBillingSheet: View {
                 HStack {
                     Text(L10n.billingPreview(lang))
                         .font(FacioFont.fieldLabel)
-                        .foregroundStyle(.secondary)
+                        .foregroundStyle(Color.textSecondary)
                     Spacer()
                     Text(L10n.billingLineCount(lang, count: lines.count))
                         .font(FacioFont.metaValue)
-                        .foregroundStyle(.secondary)
+                        .foregroundStyle(Color.textSecondary)
                 }
 
                 if lines.isEmpty {
                     Text(L10n.billingNothingToBill(lang))
                         .font(FacioFont.caption)
-                        .foregroundStyle(.secondary)
+                        .foregroundStyle(Color.textSecondary)
                 } else {
                     ForEach(lines) { line in
                         HStack(alignment: .firstTextBaseline, spacing: FacioLayout.space12) {
@@ -174,7 +174,7 @@ struct TimesheetBillingSheet: View {
                             Spacer(minLength: FacioLayout.space12)
                             Text("\(line.quantite.formatted2Decimals(for: numberFormat)) h")
                                 .font(FacioFont.metaValue)
-                                .foregroundStyle(.secondary)
+                                .foregroundStyle(Color.textSecondary)
                             Text(privacy.formatNumber(line.totalLigne, lang: numberFormat))
                                 .font(FacioFont.rowValue)
                         }
@@ -185,11 +185,11 @@ struct TimesheetBillingSheet: View {
                     HStack {
                         Text(L10n.totalHTLabel(lang))
                             .font(FacioFont.caption)
-                            .foregroundStyle(.secondary)
+                            .foregroundStyle(Color.textSecondary)
                         Spacer()
                         Text("\(totalHours.formatted2Decimals(for: numberFormat)) h")
                             .font(FacioFont.metaValue)
-                            .foregroundStyle(.secondary)
+                            .foregroundStyle(Color.textSecondary)
                         Text(privacy.formatNumber(totalHT, lang: numberFormat))
                             .font(FacioFont.amountEmphasis)
                     }
@@ -202,7 +202,7 @@ struct TimesheetBillingSheet: View {
         HStack(spacing: FacioLayout.space12) {
             Text(L10n.billingDraftNotice(lang))
                 .font(FacioFont.captionSmall)
-                .foregroundStyle(.secondary)
+                .foregroundStyle(Color.textSecondary)
 
             Spacer()
 

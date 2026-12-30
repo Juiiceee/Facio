@@ -995,6 +995,11 @@ enum FacioRegressionSuite {
         ]
 
         for scheme in [ColorScheme.light, .dark] {
+            let bar = ratio(.chartBarMuted, on: .surfaceRaised, scheme)
+            try expect(
+                bar >= 3,
+                "past-month bars must reach 3:1 in \(scheme), got \(String(format: "%.2f", Double(bar)))"
+            )
             for (iName, make) in intents {
                 let glyph = make().glyph
                 for (sName, surface) in surfaces {

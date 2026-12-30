@@ -325,7 +325,7 @@ struct CommandPaletteView: View {
 
     private var emptyRow: some View {
         Text(L10n.noCommandResults(lang))
-            .foregroundStyle(.secondary)
+            .foregroundStyle(Color.textSecondary)
             .frame(maxWidth: .infinity, alignment: .leading)
             .padding(.vertical, FacioLayout.space8)
     }
@@ -335,7 +335,7 @@ struct CommandPaletteView: View {
             Text(title)
                 .font(FacioFont.caption)
                 .fontWeight(.semibold)
-                .foregroundStyle(.secondary)
+                .foregroundStyle(Color.textSecondary)
                 .textCase(.uppercase)
             content()
         }
@@ -350,12 +350,12 @@ struct CommandPaletteView: View {
             VStack(alignment: .leading, spacing: FacioLayout.space2) {
                 Text(title)
                     .fontWeight(.medium)
-                    .foregroundStyle(.primary)
+                    .foregroundStyle(Color.textPrimary)
                     .lineLimit(1)
                 if !subtitle.isEmpty {
                     Text(subtitle)
                         .font(FacioFont.caption)
-                        .foregroundStyle(.secondary)
+                        .foregroundStyle(Color.textSecondary)
                         .lineLimit(1)
                 }
             }

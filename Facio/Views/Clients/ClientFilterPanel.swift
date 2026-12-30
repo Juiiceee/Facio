@@ -52,12 +52,12 @@ struct ClientFilterPanel: View {
             VStack(alignment: .leading, spacing: FacioLayout.space6) {
                 Text(L10n.sortTotalInvoiced(lang).uppercased())
                     .font(FacioFont.captionSmall)
-                    .foregroundStyle(.secondary)
+                    .foregroundStyle(Color.textSecondary)
                 HStack(spacing: FacioLayout.space8) {
                     DecimalField(placeholder: L10n.filterMin(lang), value: $filter.invoicedMin, maximumFractionDigits: 2)
                         .format(numberFormat)
                         .density(.regular)
-                    Text("–").foregroundStyle(.secondary)
+                    Text("–").foregroundStyle(Color.textSecondary)
                     DecimalField(placeholder: L10n.filterMax(lang), value: $filter.invoicedMax, maximumFractionDigits: 2)
                         .format(numberFormat)
                         .density(.regular)

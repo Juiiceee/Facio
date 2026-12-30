@@ -25,7 +25,7 @@ struct DocumentSignaturesSection: View {
         Group {
             if document.transactionSignatures.isEmpty {
                 Text(L10n.noSignatures(lang))
-                    .foregroundStyle(.tertiary)
+                    .foregroundStyle(Color.textTertiary)
                     .padding(.vertical, FacioLayout.space8)
             } else {
                 ForEach(document.transactionSignatures) { signature in
@@ -69,10 +69,10 @@ private struct SignatureRowView: View {
                         .clipShape(Capsule())
                     Text(signature.date.formattedDate(for: dateFormat))
                         .font(FacioFont.captionSmall)
-                        .foregroundStyle(.secondary)
+                        .foregroundStyle(Color.textSecondary)
                     MoneyText(amount: signature.montant, currency: document.currency, lang: numberFormat)
                         .font(FacioFont.captionSmall)
-                        .foregroundStyle(.secondary)
+                        .foregroundStyle(Color.textSecondary)
                 }
             }
             Spacer()

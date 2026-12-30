@@ -90,7 +90,7 @@ struct DefaultsSettingsView: View {
                     HStack {
                         Text(L10n.defaultDelay(lang))
                             .font(FacioFont.fieldLabel)
-                            .foregroundStyle(.secondary)
+                            .foregroundStyle(Color.textSecondary)
                         Spacer()
                         Stepper(
                             L10n.days(lang, count: company.delaiPaiementJours),

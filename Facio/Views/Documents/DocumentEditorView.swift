@@ -276,7 +276,7 @@ struct DocumentEditorView: View {
 
             Text(document.clientNom.isEmpty ? L10n.noClient(lang) : document.clientNom)
                 .font(FacioFont.screenSubtitle)
-                .foregroundStyle(document.clientNom.isEmpty ? .tertiary : .secondary)
+                .foregroundStyle(document.clientNom.isEmpty ? Color.textTertiary : Color.textSecondary)
                 .lineLimit(1)
         }
         .frame(minWidth: 180, maxWidth: .infinity, alignment: .leading)
@@ -286,7 +286,7 @@ struct DocumentEditorView: View {
         VStack(alignment: .trailing, spacing: FacioLayout.space4) {
             Text(L10n.totalTTC(lang))
                 .font(FacioFont.caption)
-                .foregroundStyle(.secondary)
+                .foregroundStyle(Color.textSecondary)
             MoneyText(amount: document.totalTTC, currency: document.currency, lang: dataStore.companyInfo.formatNombre)
                 .font(FacioFont.heroTotal)
                 .lineLimit(1)
@@ -628,7 +628,7 @@ struct DocumentEditorView: View {
     private func subsectionHeader(_ title: String) -> some View {
         Text(title)
             .font(FacioFont.subsectionTitle)
-            .foregroundStyle(.secondary)
+            .foregroundStyle(Color.textSecondary)
     }
 
     // MARK: - Dates
@@ -665,7 +665,7 @@ struct DocumentEditorView: View {
             if document.paiementsPartiels.isEmpty {
                 Text(L10n.noPartialPayments(lang))
                     .font(FacioFont.caption)
-                    .foregroundStyle(.secondary)
+                    .foregroundStyle(Color.textSecondary)
             } else {
                 ForEach(document.paiementsPartiels) { payment in
                     HStack(spacing: FacioLayout.space12) {
@@ -682,7 +682,7 @@ struct DocumentEditorView: View {
                             .density(.regular)
                             .frame(maxWidth: 140)
                             Text(document.currency.label)
-                                .foregroundStyle(.secondary)
+                                .foregroundStyle(Color.textSecondary)
                         }
                         Button(role: .destructive) {
                             document.paiementsPartiels.removeAll { $0.id == payment.id }
@@ -691,7 +691,7 @@ struct DocumentEditorView: View {
                             Image(systemName: "trash")
                         }
                         .buttonStyle(.borderless)
-                        .foregroundStyle(.secondary)
+                        .foregroundStyle(Color.textSecondary)
                         .help(L10n.delete(lang))
                     }
                 }
@@ -862,7 +862,7 @@ struct DocumentEditorView: View {
                     LabeledField(L10n.exchangeRate(lang)) {
                         HStack(spacing: FacioLayout.space8) {
                             Text(L10n.exchangeRatePrefix(lang, source: document.currency.label))
-                                .foregroundStyle(.secondary)
+                                .foregroundStyle(Color.textSecondary)
                             DecimalField(
                                 placeholder: L10n.exchangeRateHint(
                                     lang,
@@ -888,7 +888,7 @@ struct DocumentEditorView: View {
                             .density(.regular)
                             .frame(maxWidth: 140)
                             Text(referenceCurrency.label)
-                                .foregroundStyle(.secondary)
+                                .foregroundStyle(Color.textSecondary)
                         }
                     }
 
@@ -917,7 +917,7 @@ struct DocumentEditorView: View {
                 HStack {
                     Text(L10n.clientInfo(lang))
                         .font(FacioFont.fieldLabel)
-                        .foregroundStyle(.secondary)
+                        .foregroundStyle(Color.textSecondary)
                     Spacer()
                     Button {
                         showClientPicker = true

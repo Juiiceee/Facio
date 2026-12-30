@@ -101,7 +101,7 @@ struct LineItemRowView: View {
                 VStack(alignment: .trailing, spacing: FacioLayout.space2) {
                     MoneyText(amount: currentLigne.totalLigne, currency: document.currency, lang: numberFormat)
                         .font(FacioFont.caption)
-                        .foregroundStyle(.secondary)
+                        .foregroundStyle(Color.textSecondary)
                     totalTTCText(for: currentLigne)
                 }
                 .lineLimit(1)

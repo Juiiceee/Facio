@@ -39,7 +39,7 @@ struct DocumentPaymentInfoView: View {
     private func bankAccountPicker(_ accounts: [BankAccountEntry]) -> some View {
         HStack {
             Label(L10n.bankAccount(lang), systemImage: "building.columns")
-                .foregroundStyle(.secondary)
+                .foregroundStyle(Color.textSecondary)
             Picker("", selection: Binding(
                 get: {
                     accounts.first { $0.id == document.selectedBankAccountId }?.id ?? accounts.first?.id ?? UUID()
@@ -71,13 +71,13 @@ struct DocumentPaymentInfoView: View {
             if !account.trimmedBankName.isEmpty || !account.trimmedLabel.isEmpty {
                 HStack {
                     Label(account.displayName.isEmpty ? L10n.bankAccount(lang) : account.displayName, systemImage: "building.columns")
-                        .foregroundStyle(.secondary)
+                        .foregroundStyle(Color.textSecondary)
                 }
             }
 
             HStack {
                 Label(L10n.iban(lang), systemImage: "number")
-                    .foregroundStyle(.secondary)
+                    .foregroundStyle(Color.textSecondary)
                 Text(account.trimmedIBAN)
                     .font(FacioFont.mono)
                     .textSelection(.enabled)
@@ -86,7 +86,7 @@ struct DocumentPaymentInfoView: View {
             if !account.trimmedBIC.isEmpty {
                 HStack {
                     Label(L10n.bic(lang), systemImage: "building.columns.fill")
-                        .foregroundStyle(.secondary)
+                        .foregroundStyle(Color.textSecondary)
                     Text(account.trimmedBIC)
                         .font(FacioFont.mono)
                 }
@@ -95,7 +95,7 @@ struct DocumentPaymentInfoView: View {
             if !account.trimmedAccountHolder.isEmpty {
                 HStack {
                     Label(L10n.accountHolderLabel(lang), systemImage: "person")
-                        .foregroundStyle(.secondary)
+                        .foregroundStyle(Color.textSecondary)
                     Text(account.trimmedAccountHolder)
                 }
             }
@@ -110,7 +110,7 @@ struct DocumentPaymentInfoView: View {
 
                     HStack {
                         Label(L10n.network(lang), systemImage: "link")
-                            .foregroundStyle(.secondary)
+                            .foregroundStyle(Color.textSecondary)
                         Text(chain.label)
                             .fontWeight(.medium)
                     }
@@ -133,7 +133,7 @@ struct DocumentPaymentInfoView: View {
     private func walletPicker(_ wallets: [WalletEntry]) -> some View {
         HStack {
             Label(L10n.wallet(lang), systemImage: "wallet.pass")
-                .foregroundStyle(.secondary)
+                .foregroundStyle(Color.textSecondary)
             Picker("", selection: Binding(
                 get: {
                     wallets.first { $0.id == document.selectedWalletId }?.id ?? wallets.first?.id ?? UUID()
@@ -162,14 +162,14 @@ struct DocumentPaymentInfoView: View {
                 .lineLimit(1)
                 .truncationMode(.middle)
                 .textSelection(.enabled)
-                .foregroundStyle(.secondary)
+                .foregroundStyle(Color.textSecondary)
         }
     }
 
     private func walletAddressRow(_ wallet: WalletEntry) -> some View {
         HStack {
             Label(wallet.label.isEmpty ? L10n.wallet(lang) : wallet.label, systemImage: "wallet.pass")
-                .foregroundStyle(.secondary)
+                .foregroundStyle(Color.textSecondary)
             Text(document.paymentAddress(for: wallet))
                 .font(FacioFont.monoCaption)
                 .lineLimit(1)

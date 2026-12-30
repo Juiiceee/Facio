@@ -263,7 +263,7 @@ struct TimesheetListView: View {
             HStack(spacing: FacioLayout.space12) {
                 Text(L10n.selectClientForPeriod(lang))
                     .font(FacioFont.fieldLabel)
-                    .foregroundStyle(.secondary)
+                    .foregroundStyle(Color.textSecondary)
                 Spacer()
                 Picker(L10n.selectClientForPeriod(lang), selection: $selectedClientId) {
                     Text(L10n.selectClientForPeriod(lang))
@@ -375,17 +375,17 @@ private struct TimesheetRowView: View {
                         Text(privacy.formatNumber(brut, lang: numberFormat))
                             .font(FacioFont.rowValue)
                             .fontWeight(.medium)
-                            .foregroundStyle(.secondary)
+                            .foregroundStyle(Color.textSecondary)
                     }
                 }
                 HStack(spacing: FacioLayout.space8) {
                     Text(timesheet.clientDisplayName.isEmpty ? L10n.noClient(lang) : timesheet.clientDisplayName)
                         .font(FacioFont.caption)
-                        .foregroundStyle(timesheet.clientDisplayName.isEmpty ? .tertiary : .secondary)
+                        .foregroundStyle(timesheet.clientDisplayName.isEmpty ? Color.textTertiary : Color.textSecondary)
                         .lineLimit(1)
                     Text("\(heuresMois.formatted2Decimals(for: numberFormat))h")
                         .font(FacioFont.metaValue)
-                        .foregroundStyle(.secondary)
+                        .foregroundStyle(Color.textSecondary)
                     if heuresSup > 0 {
                         Text(L10n.overtimeHoursShort(lang, value: heuresSup.formatted2Decimals(for: numberFormat)))
                             .font(FacioFont.caption)
