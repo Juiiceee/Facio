@@ -422,6 +422,8 @@ struct TimesheetEditorView: View {
                     ForEach(Array(week.jours.enumerated()), id: \.offset) { dayIndex, jour in
                         let estDansMois = timesheet.isBillableDay(jour)
                         let hasTimerEntries = timesheet.hasTimeEntries(on: jour.dateString)
+                        let isToday = Calendar.current.isDateInToday(jour.date)
+                        let isWeekend = jour.jourSemaine == .samedi || jour.jourSemaine == .dimanche
                         VStack(spacing: FacioLayout.space4) {
                             HStack(spacing: FacioLayout.space4) {
                                 Text(jour.jourSemaine.shortLabel(for: lang))
@@ -440,35 +442,47 @@ struct TimesheetEditorView: View {
                             }
                             Text("\(jour.jourDuMois)")
                                 .font(FacioFont.monoCaption)
-                                .foregroundStyle(estDansMois ? Color.textPrimary : Color.textTertiary)
-                            TimeField(
-                                placeholder: L10n.hourInputPlaceholder(lang, mode: hourInputMode),
-                                value: Binding(
-                                    get: {
-                                        guard weekIndex < timesheet.semaines.count,
-                                              dayIndex < timesheet.semaines[weekIndex].jours.count
-                                        else { return 0 }
-                                        return timesheet.semaines[weekIndex].jours[dayIndex].heures
-                                    },
-                                    set: { newVal in
-                                        guard weekIndex < timesheet.semaines.count,
-                                              dayIndex < timesheet.semaines[weekIndex].jours.count
-                                        else { return }
-                                        timesheet.semaines[weekIndex].jours[dayIndex].heures = newVal
-                                        dataStore.timesheetUpdated(timesheet, syncSharedWeeks: true)
-                                    }
-                                ),
-                                mode: hourInputMode,
-                                lang: lang,
-                                focusID: jour.id,
-                                focusRequest: hourFieldFocusRequest
-                            )
-                            .facioFieldName(jour.date.formatted(
-                                .dateTime.weekday(.wide).day().month(.wide).locale(Locale(identifier: lang == .fr ? "fr_FR" : "en_US"))
-                            ))
-                            .disabled(hasTimerEntries)
-                            .help(hasTimerEntries ? L10n.hoursManagedByTimer(lang) : L10n.hourInputHelp(lang, mode: hourInputMode))
-                            .opacity(estDansMois ? 1.0 : 0.5)
+                                .foregroundStyle(isToday ? Color.textOnAccent : estDansMois ? Color.textPrimary : Color.textTertiary)
+                                .padding(.horizontal, FacioLayout.space6)
+                                .background(isToday ? Color.accent : .clear, in: Capsule())
+                                .accessibilityLabel(isToday ? "\(jour.jourDuMois), \(L10n.today(lang))" : "\(jour.jourDuMois)")
+                            // Un jour piloté par le minuteur ne se saisit pas : sa
+                            // valeur est un texte, pas un champ grisé.
+                            if hasTimerEntries {
+                                Text(TimesheetHourInputParser.format(jour.heures, mode: hourInputMode, lang: lang))
+                                    .foregroundStyle(Color.textPrimary)
+                                    .padding(.horizontal, FacioLayout.space8)
+                                    .frame(maxWidth: .infinity, minHeight: FacioLayout.density.controlHeight, alignment: .trailing)
+                                    .accessibilityLabel(dayName(jour))
+                                    .accessibilityValue(TimesheetHourInputParser.format(jour.heures, mode: hourInputMode, lang: lang))
+                                    .help(L10n.hoursManagedByTimer(lang))
+                            } else {
+                                TimeField(
+                                    placeholder: L10n.hourInputPlaceholder(lang, mode: hourInputMode),
+                                    value: Binding(
+                                        get: {
+                                            guard weekIndex < timesheet.semaines.count,
+                                                  dayIndex < timesheet.semaines[weekIndex].jours.count
+                                            else { return 0 }
+                                            return timesheet.semaines[weekIndex].jours[dayIndex].heures
+                                        },
+                                        set: { newVal in
+                                            guard weekIndex < timesheet.semaines.count,
+                                                  dayIndex < timesheet.semaines[weekIndex].jours.count
+                                            else { return }
+                                            timesheet.semaines[weekIndex].jours[dayIndex].heures = newVal
+                                            dataStore.timesheetUpdated(timesheet, syncSharedWeeks: true)
+                                        }
+                                    ),
+                                    mode: hourInputMode,
+                                    lang: lang,
+                                    focusID: jour.id,
+                                    focusRequest: hourFieldFocusRequest
+                                )
+                                .facioFieldName(dayName(jour))
+                                .help(L10n.hourInputHelp(lang, mode: hourInputMode))
+                                .opacity(estDansMois ? 1.0 : 0.5)
+                            }
                         }
                         .padding(.vertical, FacioLayout.space4)
                         .frame(maxWidth: .infinity)
@@ -476,10 +490,11 @@ struct TimesheetEditorView: View {
                         // données différente, pas un contrôle indisponible.
                         .background(
                             RoundedRectangle(cornerRadius: FacioLayout.radiusField)
-                                .fill(hasTimerEntries ? Color.intentInfo.opacity(0.10) : Color.clear)
+                                .fill(hasTimerEntries ? Color.accentTint : isWeekend ? Color.surfaceSunken : .clear)
                         )
                         .contentShape(Rectangle())
                         .onTapGesture {
+                            guard !hasTimerEntries else { return }
                             hourFieldFocusNonce += 1
                             hourFieldFocusRequest = TimeFieldFocusRequest(id: jour.id, nonce: hourFieldFocusNonce)
                         }
@@ -499,6 +514,13 @@ struct TimesheetEditorView: View {
                 }
             }
         }
+    }
+
+    /// « vendredi 4 décembre », annoncé par VoiceOver.
+    private func dayName(_ jour: TimesheetDay) -> String {
+        jour.date.formatted(
+            .dateTime.weekday(.wide).day().month(.wide).locale(Locale(identifier: lang == .fr ? "fr_FR" : "en_US"))
+        )
     }
 
     /// Bloc titre d'une semaine (numéro + plage), partagé par les variantes ViewThatFits.
